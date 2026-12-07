@@ -19,8 +19,8 @@ export const ProfitChart: React.FC<ProfitChartProps> = ({
   visibleCount,
 }) => {
   const width = 760;
-  const height = 304;
-  const pad = { top: 20, right: 24, bottom: 48, left: 60 };
+  const height = 288;
+  const pad = { top: 18, right: 20, bottom: 44, left: 56 };
   const plotW = width - pad.left - pad.right;
   const plotH = height - pad.top - pad.bottom;
 
@@ -28,7 +28,6 @@ export const ProfitChart: React.FC<ProfitChartProps> = ({
     visibleCount !== undefined ? points.slice(0, Math.max(2, visibleCount)) : points;
   const maxHand = points.length > 0 ? points[points.length - 1].hand : 100;
 
-  // Gather all Y values to compute a clean vertical scale
   const yValues: number[] = [0];
   for (const p of activePoints) {
     if (mode === 'cumulative') {
@@ -143,7 +142,6 @@ export const ProfitChart: React.FC<ProfitChartProps> = ({
         role="img"
         aria-label="Simulations-Verlaufskurve"
       >
-        {/* Horizontal grid lines */}
         {tickValues.map((val, i) => {
           const y = yScale(val);
           return (
@@ -153,14 +151,14 @@ export const ProfitChart: React.FC<ProfitChartProps> = ({
                 x2={width - pad.right}
                 y1={y}
                 y2={y}
-                stroke="rgba(148, 163, 184, 0.12)"
+                stroke="#e5e7eb"
                 strokeWidth="1"
               />
               <text
                 x={pad.left - 10}
                 y={y + 4}
                 textAnchor="end"
-                className="fill-slate-400 text-[11px] font-mono"
+                className="fill-neutral-500 text-[11px] font-mono"
               >
                 {formatY(val)}
               </text>
@@ -168,89 +166,79 @@ export const ProfitChart: React.FC<ProfitChartProps> = ({
           );
         })}
 
-        {/* Zero baseline */}
         {zeroY >= pad.top && zeroY <= height - pad.bottom && (
           <line
             x1={pad.left}
             x2={width - pad.right}
             y1={zeroY}
             y2={zeroY}
-            stroke="rgba(148, 163, 184, 0.35)"
-            strokeWidth="1.2"
+            stroke="#a3a3a3"
+            strokeWidth="1"
           />
         )}
 
-        {/* X axis ticks */}
-        {xTicks.map((hand, i) => {
-          const x = xScale(hand);
-          return (
-            <text
-              key={i}
-              x={x}
-              y={height - 24}
-              textAnchor="middle"
-              className="fill-slate-400 text-[11px] font-mono"
-            >
-              {hand.toLocaleString('de-DE')}
-            </text>
-          );
-        })}
+        {xTicks.map((hand, i) => (
+          <text
+            key={i}
+            x={xScale(hand)}
+            y={height - 20}
+            textAnchor="middle"
+            className="fill-neutral-500 text-[11px] font-mono"
+          >
+            {hand.toLocaleString('de-DE')}
+          </text>
+        ))}
 
-        {/* Axis title */}
         <text
           x={pad.left + plotW / 2}
-          y={height - 5}
+          y={height - 3}
           textAnchor="middle"
-          className="fill-slate-500 text-[10px] uppercase tracking-wider"
+          className="fill-neutral-400 text-[11px]"
         >
           Gespielte Hände
         </text>
 
-        {/* Exact theoretical lines (dashed) */}
         {brTheoryPath && (
           <path
             d={brTheoryPath}
             fill="none"
-            stroke="#f59e0b"
-            strokeOpacity="0.55"
-            strokeWidth="1.6"
-            strokeDasharray="6 5"
+            stroke="#d97706"
+            strokeOpacity="0.45"
+            strokeWidth="1.5"
+            strokeDasharray="5 4"
           />
         )}
         <path
           d={gtoTheoryPath}
           fill="none"
-          stroke="#34d399"
-          strokeOpacity="0.65"
-          strokeWidth="1.8"
-          strokeDasharray="6 5"
+          stroke="#15803d"
+          strokeOpacity="0.5"
+          strokeWidth="1.5"
+          strokeDasharray="5 4"
         />
 
-        {/* Best Response empirical curve */}
         {brPath && (
           <path
             d={brPath}
             fill="none"
-            stroke="#fbbf24"
+            stroke="#d97706"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        )}
+
+        {gtoPath && (
+          <path
+            d={gtoPath}
+            fill="none"
+            stroke="#15803d"
             strokeWidth="2.4"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
         )}
 
-        {/* GTO empirical curve */}
-        {gtoPath && (
-          <path
-            d={gtoPath}
-            fill="none"
-            stroke="#10b981"
-            strokeWidth="2.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        )}
-
-        {/* End dots */}
         {lastPoint && (
           <>
             <circle
@@ -258,9 +246,9 @@ export const ProfitChart: React.FC<ProfitChartProps> = ({
               cy={yScale(
                 mode === 'cumulative' ? lastPoint.gtoCumProfit : lastPoint.gtoAvgEv
               )}
-              r="4.5"
-              className="fill-emerald-400 stroke-slate-950"
-              strokeWidth="2"
+              r="3.5"
+              className="fill-emerald-700 stroke-white"
+              strokeWidth="1.5"
             />
             {showBestResponse && lastPoint.brCumProfit !== undefined && (
               <circle
@@ -270,35 +258,30 @@ export const ProfitChart: React.FC<ProfitChartProps> = ({
                     ? lastPoint.brCumProfit
                     : lastPoint.brAvgEv ?? 0
                 )}
-                r="4.5"
-                className="fill-amber-400 stroke-slate-950"
-                strokeWidth="2"
+                r="3.5"
+                className="fill-amber-600 stroke-white"
+                strokeWidth="1.5"
               />
             )}
           </>
         )}
       </svg>
 
-      {/* Legend */}
-      <div className="mt-2 flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-xs text-slate-300">
+      <div className="mt-3 flex flex-wrap items-center justify-center gap-x-6 gap-y-1.5 text-xs text-neutral-600">
         <span className="inline-flex items-center gap-2">
-          <span className="h-0.5 w-5 rounded bg-emerald-400" />
+          <span className="h-0.5 w-4 bg-emerald-700" />
           GTO-Bot (Simulation)
         </span>
         <span className="inline-flex items-center gap-2">
-          <span className="h-0 w-5 border-t-2 border-dashed border-emerald-400/80" />
-          GTO Exakter EV ({gtoTheoreticalEv >= 0 ? '+' : ''}
+          <span className="h-0 w-4 border-t-2 border-dashed border-emerald-700/60" />
+          GTO Theoretisch ({gtoTheoreticalEv >= 0 ? '+' : ''}
           {gtoTheoreticalEv.toFixed(3)}/Hand)
         </span>
         {showBestResponse && brTheoreticalEv !== undefined && (
           <>
             <span className="inline-flex items-center gap-2">
-              <span className="h-0.5 w-5 rounded bg-amber-400" />
-              Best Response (Exploitative)
-            </span>
-            <span className="inline-flex items-center gap-2">
-              <span className="h-0 w-5 border-t-2 border-dashed border-amber-400/80" />
-              BR Exakter EV ({brTheoreticalEv >= 0 ? '+' : ''}
+              <span className="h-0.5 w-4 bg-amber-600" />
+              Best Response ({brTheoreticalEv >= 0 ? '+' : ''}
               {brTheoreticalEv.toFixed(3)}/Hand)
             </span>
           </>

@@ -1,16 +1,4 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import {
-  Brain,
-  ChevronDown,
-  ChevronUp,
-  Coins,
-  Eye,
-  EyeOff,
-  History as HistoryIcon,
-  RotateCcw,
-  Sparkles,
-  TrendingUp,
-} from 'lucide-react';
 import type {
   Action,
   BotDecisionDetail,
@@ -87,7 +75,7 @@ export const PlayTab: React.FC<PlayTabProps> = ({ gtoAlpha }) => {
         history: '',
         botDecisions: [],
         humanEvaluations: [],
-        actionLog: ['Beide zahlen 1 Chip Ante (Pot: 2)'],
+        actionLog: [],
         finished: false,
         humanDelta: 0,
       };
@@ -109,7 +97,6 @@ export const PlayTab: React.FC<PlayTabProps> = ({ gtoAlpha }) => {
     return () => clearBotTimer();
   }, []);
 
-  // Automatically trigger bot move whenever it is the bot's turn
   useEffect(() => {
     if (hand.finished || isTerminalHistory(hand.history)) return;
     const acting = getActingPlayer(hand.history);
@@ -130,7 +117,7 @@ export const PlayTab: React.FC<PlayTabProps> = ({ gtoAlpha }) => {
         const nextHistory = applyAction(prev.history, decision.chosenAction);
         const nextLog = [
           ...prev.actionLog,
-          `GTO-Bot wählt ${ACTION_LABEL[decision.chosenAction]}`,
+          `Bot: ${ACTION_LABEL[decision.chosenAction]}`,
         ];
         const nextBotDecisions = [...prev.botDecisions, decision];
 
@@ -167,7 +154,7 @@ export const PlayTab: React.FC<PlayTabProps> = ({ gtoAlpha }) => {
           actionLog: nextLog,
         };
       });
-    }, 440);
+    }, 420);
   }, [hand.finished, hand.history, hand.humanRole, gtoBot, gtoAlpha]);
 
   const handleHumanAction = useCallback(
@@ -187,7 +174,7 @@ export const PlayTab: React.FC<PlayTabProps> = ({ gtoAlpha }) => {
         gtoAlpha
       );
       const nextHistory = applyAction(hand.history, action);
-      const nextLog = [...hand.actionLog, `Du wählst ${ACTION_LABEL[action]}`];
+      const nextLog = [...hand.actionLog, `Du: ${ACTION_LABEL[action]}`];
       const nextEvals = [...hand.humanEvaluations, evaluation];
 
       if (isTerminalHistory(nextHistory)) {
@@ -239,7 +226,6 @@ export const PlayTab: React.FC<PlayTabProps> = ({ gtoAlpha }) => {
     setHand(startNewHand(1));
   };
 
-  // Keyboard shortcuts for smooth live demo
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) {
@@ -281,166 +267,101 @@ export const PlayTab: React.FC<PlayTabProps> = ({ gtoAlpha }) => {
     hand.finished &&
     (isShowdown(hand.history as TerminalHistory) || mathMode);
 
-  // Session statistics
   const totalHands = records.length;
   const totalProfit = records.reduce((acc, r) => acc + r.humanDelta, 0);
   const avgEv = totalHands > 0 ? totalProfit / totalHands : 0;
-  const wins = records.filter((r) => r.humanDelta > 0).length;
-  const totalEvLoss = records.reduce(
-    (acc, r) => acc + r.humanEvaluations.reduce((s, ev) => s + ev.evLoss, 0),
-    0
-  );
 
-  // Sparkline points (chronological)
-  const sparkPoints = useMemo(() => {
-    const chrono = [...records].reverse();
-    let cum = 0;
-    const pts = [0];
-    for (const r of chrono) {
-      cum += r.humanDelta;
-      pts.push(cum);
-    }
-    return pts;
-  }, [records]);
-
-  const outcomeHeadline = useMemo(() => {
+  const outcomeLine = useMemo(() => {
     if (!hand.finished) return '';
     const h = hand.history as TerminalHistory;
     if (hand.humanDelta > 0) {
       return isShowdown(h)
-        ? `Showdown gewonnen! (+${hand.humanDelta} ${hand.humanDelta === 1 ? 'Chip' : 'Chips'})`
-        : `Bot foldet — Du gewinnst den Pot! (+${hand.humanDelta} Chip)`;
+        ? `Du gewinnst den Showdown (+${hand.humanDelta})`
+        : `Bot foldet (+${hand.humanDelta})`;
     }
     return isShowdown(h)
-      ? `Bot gewinnt den Showdown (${hand.humanDelta} ${hand.humanDelta === -1 ? 'Chip' : 'Chips'})`
-      : `Du foldest — Bot nimmt den Pot (${hand.humanDelta} Chip)`;
+      ? `Bot gewinnt den Showdown (${hand.humanDelta})`
+      : `Du foldest (${hand.humanDelta})`;
   }, [hand]);
 
-  const wasBotBluff =
-    hand.finished &&
-    botCard === 'J' &&
-    hand.botDecisions.some((d) => d.chosenAction === 'bet');
-
   return (
-    <div className="space-y-5">
-      {/* Compact KPI Row */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <div className="rounded-2xl bg-slate-900/80 border border-slate-800/90 px-4 py-3.5">
-          <div className="text-xs font-medium text-slate-400">Deine Bilanz</div>
-          <div
-            className={`mt-1 text-2xl font-bold font-mono ${
-              totalProfit > 0
-                ? 'text-emerald-400'
-                : totalProfit < 0
-                ? 'text-rose-400'
-                : 'text-slate-100'
-            }`}
-          >
-            {formatSigned(totalProfit)} <span className="text-sm font-sans font-normal text-slate-400">Chips</span>
-          </div>
-        </div>
-
-        <div className="rounded-2xl bg-slate-900/80 border border-slate-800/90 px-4 py-3.5">
-          <div className="text-xs font-medium text-slate-400">Dein Ø EV / Hand</div>
-          <div
-            className={`mt-1 text-2xl font-bold font-mono ${
-              avgEv > 0.001
-                ? 'text-emerald-400'
-                : avgEv < -0.001
-                ? 'text-rose-400'
-                : 'text-slate-100'
-            }`}
-          >
-            {totalHands > 0 ? formatSigned(avgEv, 3) : '0,000'}
-          </div>
-          <div className="text-[11px] text-slate-500 mt-0.5">
-            GTO-Limit gegen Mensch: ≤ 0,000
-          </div>
-        </div>
-
-        <div className="rounded-2xl bg-slate-900/80 border border-slate-800/90 px-4 py-3.5">
-          <div className="text-xs font-medium text-slate-400">Gespielte Hände</div>
-          <div className="mt-1 text-2xl font-bold font-mono text-slate-100">
-            {totalHands}
-            {totalHands > 0 && (
-              <span className="ml-2 text-xs font-sans font-medium text-slate-400">
-                ({Math.round((wins / totalHands) * 100)}% gewonnen)
-              </span>
-            )}
-          </div>
-          <div className="text-[11px] text-slate-500 mt-0.5">
-            Position wechselt jede Hand
-          </div>
-        </div>
-
-        <div className="rounded-2xl bg-slate-900/80 border border-slate-800/90 px-4 py-3.5 flex flex-col justify-between">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-slate-400">Mathe-Blick</span>
-            <button
-              type="button"
-              onClick={() => setMathMode((v) => !v)}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition-all ${
-                mathMode
-                  ? 'bg-amber-400/20 text-amber-300 border border-amber-400/50 shadow-[0_0_16px_rgba(251,191,36,0.2)]'
-                  : 'bg-slate-800 text-slate-300 border border-slate-700 hover:border-slate-600'
+    <div className="max-w-3xl mx-auto space-y-5">
+      {/* Compact Stats Bar */}
+      <div className="bg-white border border-neutral-200 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center gap-6">
+          <div>
+            <div className="text-xs text-neutral-500">Bilanz</div>
+            <div
+              className={`text-lg font-semibold font-mono ${
+                totalProfit > 0
+                  ? 'text-emerald-700'
+                  : totalProfit < 0
+                  ? 'text-rose-600'
+                  : 'text-neutral-900'
               }`}
             >
-              {mathMode ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
-              {mathMode ? 'AN' : 'AUS'}
+              {formatSigned(totalProfit)} Chips
+            </div>
+          </div>
+
+          <div className="h-7 w-px bg-neutral-200 hidden sm:block" />
+
+          <div>
+            <div className="text-xs text-neutral-500">Ø EV / Hand</div>
+            <div className="text-lg font-semibold font-mono text-neutral-900">
+              {totalHands > 0 ? formatSigned(avgEv, 3) : '0,000'}
+            </div>
+          </div>
+
+          <div className="h-7 w-px bg-neutral-200 hidden sm:block" />
+
+          <div>
+            <div className="text-xs text-neutral-500">Hände</div>
+            <div className="text-lg font-semibold font-mono text-neutral-900">
+              {totalHands}
+            </div>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setMathMode((v) => !v)}
+            className={`rounded-lg px-3 py-1.5 text-xs font-medium border transition-colors ${
+              mathMode
+                ? 'bg-neutral-900 text-white border-neutral-900'
+                : 'bg-white text-neutral-700 border-neutral-300 hover:bg-neutral-50'
+            }`}
+          >
+            Mathe-Blick: {mathMode ? 'An' : 'Aus'}
+          </button>
+
+          {totalHands > 0 && (
+            <button
+              type="button"
+              onClick={handleResetSession}
+              className="text-xs text-neutral-500 hover:text-neutral-900 transition-colors"
+            >
+              Zurücksetzen
             </button>
-          </div>
-          <div className="text-[11px] text-slate-400 mt-1.5">
-            {mathMode
-              ? `EV-Fehler gesamt: −${totalEvLoss.toFixed(2).replace('.', ',')} Chips`
-              : 'Zeigt Bot-Wahrscheinlichkeiten & Zug-Bewertung'}
-          </div>
+          )}
         </div>
       </div>
 
-      {/* Main Felt Table */}
-      <div className="felt-surface relative rounded-3xl border border-amber-400/25 p-5 sm:p-8 overflow-hidden">
-        {/* Decorative inner felt ring */}
-        <div className="pointer-events-none absolute inset-3 sm:inset-5 rounded-[20px] border border-emerald-200/10" />
-
-        {/* Table Header */}
-        <div className="relative flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/10">
-          <div className="flex items-center gap-2.5">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-950/70 border border-emerald-400/30 px-3 py-1 text-xs font-semibold text-emerald-300">
-              <Brain className="w-3.5 h-3.5" />
-              Hand #{hand.handNumber}
-            </span>
-            <span className="text-xs text-emerald-100/70 hidden sm:inline">
-              GTO-Bot (α = {(gtoAlpha * 100).toFixed(1).replace('.', ',')}%)
-            </span>
-          </div>
-
-          <button
-            type="button"
-            onClick={handleResetSession}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-slate-950/60 hover:bg-slate-950/85 border border-white/10 px-2.5 py-1.5 text-xs font-medium text-slate-300 transition"
-          >
-            <RotateCcw className="w-3.5 h-3.5" />
-            Session zurücksetzen
-          </button>
+      {/* Minimalist Table */}
+      <div className="felt-surface rounded-2xl p-6 sm:p-8 text-white">
+        <div className="flex items-center justify-between text-xs text-emerald-100/70 pb-4 border-b border-white/10">
+          <span>Hand #{hand.handNumber}</span>
+          <span>Pot: {pot} Chips</span>
         </div>
 
-        {/* Table Body: Bot -> Center Pot -> Human */}
-        <div className="relative py-6 sm:py-8 flex flex-col items-center gap-6">
-          {/* Bot Area */}
+        <div className="py-6 flex flex-col items-center gap-6">
+          {/* Bot */}
           <div className="flex flex-col items-center gap-2.5">
-            <div className="flex items-center gap-2">
-              <span className="text-sm font-semibold text-white">GTO-Bot</span>
-              <span className="rounded-full bg-slate-950/70 border border-white/15 px-2.5 py-0.5 text-[11px] font-medium text-amber-200">
-                {botRole === 'P1' ? 'Spieler 1 · Anspieler' : 'Spieler 2 · Nachspieler'}
-              </span>
-              {botThinking && (
-                <span className="inline-flex items-center gap-1 text-xs text-emerald-300 animate-pulse">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  rechnet…
-                </span>
-              )}
+            <div className="text-xs text-emerald-100/80">
+              GTO-Bot · {botRole === 'P1' ? 'Spieler 1' : 'Spieler 2'}
+              {botThinking && ' · überlegt…'}
             </div>
-
             <PlayingCard
               card={botCard}
               hidden={!revealBotCard}
@@ -451,53 +372,29 @@ export const PlayTab: React.FC<PlayTabProps> = ({ gtoAlpha }) => {
                     : 'loss'
                   : 'none'
               }
-              size="md"
             />
-
-            {hand.finished && wasBotBluff && revealBotCard && (
-              <span className="rounded-full bg-amber-400/20 border border-amber-400/50 px-3 py-0.5 text-xs font-semibold text-amber-200">
-                Bluff mit Bube aufgedeckt!
-              </span>
-            )}
           </div>
 
-          {/* Center Pot & Action Feed */}
-          <div className="w-full max-w-md flex flex-col items-center gap-2.5">
-            <div className="inline-flex items-center gap-2 rounded-full bg-slate-950/85 border border-amber-400/40 px-5 py-2 shadow-lg">
-              <Coins className="w-4 h-4 text-amber-400" />
-              <span className="text-sm font-semibold text-slate-200">Pot:</span>
-              <span className="font-mono text-lg font-bold text-amber-300">
-                {pot} Chips
-              </span>
-            </div>
-
-            {/* Action trace */}
-            <div className="flex flex-wrap items-center justify-center gap-1.5">
-              {hand.actionLog.map((entry, i) => (
-                <span
-                  key={i}
-                  className="rounded-md bg-slate-950/55 border border-white/10 px-2.5 py-1 text-xs text-emerald-50/90"
-                >
-                  {entry}
-                </span>
-              ))}
-            </div>
-
-            {/* Result Banner */}
-            {hand.finished && (
-              <div
-                className={`mt-1 w-full rounded-xl border px-4 py-2.5 text-center text-sm font-semibold ${
-                  hand.humanDelta > 0
-                    ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-200'
-                    : 'bg-rose-500/20 border-rose-400/50 text-rose-200'
+          {/* Center Status */}
+          <div className="min-h-[24px] text-center text-sm">
+            {hand.finished ? (
+              <span
+                className={`font-medium ${
+                  hand.humanDelta > 0 ? 'text-emerald-200' : 'text-rose-200'
                 }`}
               >
-                {outcomeHeadline}
-              </div>
+                {outcomeLine}
+              </span>
+            ) : (
+              <span className="text-emerald-100/80">
+                {hand.actionLog.length > 0
+                  ? hand.actionLog.join(' → ')
+                  : 'Ante: je 1 Chip · Du beginnst'}
+              </span>
             )}
           </div>
 
-          {/* Human Area */}
+          {/* Human */}
           <div className="flex flex-col items-center gap-3 w-full">
             <PlayingCard
               card={humanCard}
@@ -508,66 +405,46 @@ export const PlayTab: React.FC<PlayTabProps> = ({ gtoAlpha }) => {
                     : 'loss'
                   : 'none'
               }
-              size="md"
             />
-
-            <div className="flex items-center gap-2">
-              <span className="text-sm font-semibold text-white">Du</span>
-              <span className="rounded-full bg-slate-950/70 border border-white/15 px-2.5 py-0.5 text-[11px] font-medium text-emerald-200">
-                {hand.humanRole === 'P1'
-                  ? 'Spieler 1 · Anspieler'
-                  : 'Spieler 2 · Nachspieler'}
-              </span>
+            <div className="text-xs text-emerald-100/80">
+              Du · {hand.humanRole === 'P1' ? 'Spieler 1' : 'Spieler 2'}
             </div>
 
-            {/* Action Buttons */}
-            <div className="mt-1 flex flex-wrap items-center justify-center gap-3 w-full max-w-md">
+            <div className="pt-1 flex items-center justify-center gap-3 w-full max-w-xs">
               {!hand.finished && legalActions ? (
                 <>
                   <button
                     type="button"
                     disabled={!isHumanTurn}
                     onClick={() => handleHumanAction(legalActions[0])}
-                    className={`flex-1 min-w-[140px] rounded-xl px-5 py-3.5 text-base font-bold transition-all border ${
+                    className={`flex-1 rounded-lg px-4 py-2.5 text-sm font-medium transition-colors ${
                       isHumanTurn
-                        ? legalActions[0] === 'fold'
-                          ? 'bg-rose-600/90 hover:bg-rose-500 border-rose-400/50 text-white shadow-lg active:scale-[0.98]'
-                          : 'bg-slate-900/90 hover:bg-slate-800 border-slate-600 text-white shadow-lg active:scale-[0.98]'
-                        : 'bg-slate-900/40 border-slate-800 text-slate-500 cursor-not-allowed'
+                        ? 'bg-white/15 hover:bg-white/25 text-white border border-white/20'
+                        : 'bg-white/5 text-white/35 border border-white/10 cursor-not-allowed'
                     }`}
                   >
                     {ACTION_LABEL[legalActions[0]]}
-                    <span className="ml-2 text-xs font-mono opacity-60 hidden sm:inline">
-                      [1]
-                    </span>
                   </button>
-
                   <button
                     type="button"
                     disabled={!isHumanTurn}
                     onClick={() => handleHumanAction(legalActions[1])}
-                    className={`flex-1 min-w-[140px] rounded-xl px-5 py-3.5 text-base font-bold transition-all border ${
+                    className={`flex-1 rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors ${
                       isHumanTurn
-                        ? 'bg-gradient-to-b from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 border-amber-300 text-slate-950 shadow-[0_6px_22px_rgba(245,158,11,0.35)] active:scale-[0.98]'
-                        : 'bg-slate-900/40 border-slate-800 text-slate-500 cursor-not-allowed'
+                        ? 'bg-white text-neutral-900 hover:bg-neutral-100'
+                        : 'bg-white/20 text-white/40 cursor-not-allowed'
                     }`}
                   >
                     {ACTION_LABEL[legalActions[1]]}
-                    <span className="ml-2 text-xs font-mono opacity-60 hidden sm:inline">
-                      [2]
-                    </span>
                   </button>
                 </>
               ) : (
                 <button
                   type="button"
                   onClick={handleNextHand}
-                  className="w-full sm:w-auto min-w-[220px] rounded-xl bg-gradient-to-b from-emerald-400 to-emerald-500 hover:from-emerald-300 hover:to-emerald-400 text-slate-950 font-bold text-base px-8 py-3.5 shadow-[0_8px_24px_rgba(16,185,129,0.35)] transition active:scale-[0.98]"
+                  className="w-full rounded-lg bg-white text-neutral-900 hover:bg-neutral-100 font-semibold text-sm px-6 py-2.5 transition-colors"
                 >
-                  Nächste Hand austeilen
-                  <span className="ml-2 text-xs font-mono opacity-70 hidden sm:inline">
-                    [Leertaste]
-                  </span>
+                  Nächste Hand
                 </button>
               )}
             </div>
@@ -575,60 +452,32 @@ export const PlayTab: React.FC<PlayTabProps> = ({ gtoAlpha }) => {
         </div>
       </div>
 
-      {/* Toggleable "Mathe-Blick" Analysis Panel */}
+      {/* Simple "Mathe-Blick" Analysis */}
       {mathMode && hand.finished && (
-        <div className="rounded-2xl bg-slate-900/90 border border-amber-400/35 p-5 space-y-4 animate-deal">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-base font-bold text-amber-300 flex items-center gap-2">
-              <Eye className="w-4 h-4" />
-              Mathe-Blick · Hand #{hand.handNumber}
-            </h3>
-            <span className="text-xs font-mono text-slate-400">
+        <div className="bg-white border border-neutral-200 rounded-xl p-5 space-y-4">
+          <div className="flex items-center justify-between text-sm font-semibold text-neutral-900">
+            <span>Mathe-Blick · Hand #{hand.handNumber}</span>
+            <span className="font-mono text-xs font-normal text-neutral-500">
               Du: {CARD_NAME_DE[humanCard]} ({humanCard}) · Bot: {CARD_NAME_DE[botCard]} ({botCard})
             </span>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            {/* Bot Decision Breakdown */}
-            <div className="rounded-xl bg-slate-950/75 border border-slate-800 p-4 space-y-3">
-              <div className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
-                Entscheidung des GTO-Bots
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1 border-t border-neutral-100">
+            <div className="space-y-2">
+              <div className="text-xs font-medium text-neutral-500">
+                Bot-Strategie (GTO, α = {(gtoAlpha * 100).toFixed(1).replace('.', ',')}%)
               </div>
               {hand.botDecisions.length === 0 ? (
-                <p className="text-sm text-slate-400">
-                  Der Bot musste in dieser Hand keine Entscheidung treffen.
+                <p className="text-xs text-neutral-600">
+                  Keine Bot-Entscheidung in dieser Hand.
                 </p>
               ) : (
-                hand.botDecisions.map((d, idx) => (
-                  <div key={idx} className="space-y-2">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="font-mono text-amber-200">{d.formulaLabel}</span>
-                      <span className="text-slate-400 font-mono">
-                        u = {d.roll.toFixed(2)}
-                      </span>
+                hand.botDecisions.map((d, i) => (
+                  <div key={i} className="space-y-1">
+                    <div className="text-xs font-mono text-neutral-700">
+                      {d.formulaLabel}
                     </div>
-                    {/* Probability split bar */}
-                    <div className="h-2.5 w-full rounded-full bg-slate-800 overflow-hidden flex">
-                      <div
-                        className="bg-slate-500 transition-all"
-                        style={{ width: `${d.passiveProb * 100}%` }}
-                        title={`${ACTION_LABEL[d.passiveAction]}: ${(d.passiveProb * 100).toFixed(1)}%`}
-                      />
-                      <div
-                        className="bg-emerald-400 transition-all"
-                        style={{ width: `${d.aggressiveProb * 100}%` }}
-                        title={`${ACTION_LABEL[d.aggressiveAction]}: ${(d.aggressiveProb * 100).toFixed(1)}%`}
-                      />
-                    </div>
-                    <div className="flex justify-between text-[11px] text-slate-400 font-mono">
-                      <span>
-                        {ACTION_LABEL[d.passiveAction]}: {(d.passiveProb * 100).toFixed(1)}%
-                      </span>
-                      <span>
-                        {ACTION_LABEL[d.aggressiveAction]}: {(d.aggressiveProb * 100).toFixed(1)}%
-                      </span>
-                    </div>
-                    <p className="text-xs text-slate-300 leading-relaxed">
+                    <p className="text-xs text-neutral-600 leading-relaxed">
                       {d.explanation}
                     </p>
                   </div>
@@ -636,28 +485,23 @@ export const PlayTab: React.FC<PlayTabProps> = ({ gtoAlpha }) => {
               )}
             </div>
 
-            {/* Human Move Evaluation */}
-            <div className="rounded-xl bg-slate-950/75 border border-slate-800 p-4 space-y-3">
-              <div className="text-xs font-semibold uppercase tracking-wider text-amber-400">
-                Bewertung deiner Züge (gegen GTO)
+            <div className="space-y-2">
+              <div className="text-xs font-medium text-neutral-500">
+                Deine Züge
               </div>
-              {hand.humanEvaluations.map((ev, idx) => (
-                <div
-                  key={idx}
-                  className="rounded-lg bg-slate-900/90 border border-slate-800 p-3 space-y-1.5"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-semibold text-slate-200">
-                      Zug {idx + 1}: {ACTION_LABEL[ev.chosenAction]} mit{' '}
-                      {CARD_NAME_DE[ev.card]} ({ev.card})
+              {hand.humanEvaluations.map((ev, i) => (
+                <div key={i} className="space-y-1">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-medium text-neutral-800">
+                      {ACTION_LABEL[ev.chosenAction]} mit {CARD_NAME_DE[ev.card]}
                     </span>
                     <span
-                      className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                      className={`font-mono ${
                         ev.verdict === 'optimal'
-                          ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                          ? 'text-emerald-700'
                           : ev.verdict === 'indifferent'
-                          ? 'bg-sky-500/20 text-sky-300 border border-sky-500/40'
-                          : 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
+                          ? 'text-neutral-600'
+                          : 'text-rose-600'
                       }`}
                     >
                       {ev.verdict === 'optimal'
@@ -667,7 +511,7 @@ export const PlayTab: React.FC<PlayTabProps> = ({ gtoAlpha }) => {
                         : `−${ev.evLoss.toFixed(2).replace('.', ',')} EV`}
                     </span>
                   </div>
-                  <p className="text-xs text-slate-300 leading-relaxed">
+                  <p className="text-xs text-neutral-600 leading-relaxed">
                     {ev.explanation}
                   </p>
                 </div>
@@ -677,64 +521,45 @@ export const PlayTab: React.FC<PlayTabProps> = ({ gtoAlpha }) => {
         </div>
       )}
 
-      {/* Session Mini-Chart + Collapsible Hand Log */}
+      {/* Minimal History Toggle */}
       {records.length > 0 && (
-        <div className="rounded-2xl bg-slate-900/75 border border-slate-800 p-4 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2 text-sm font-semibold text-slate-200">
-              <TrendingUp className="w-4 h-4 text-emerald-400" />
-              Dein Session-Verlauf ({records.length}{' '}
-              {records.length === 1 ? 'Hand' : 'Hände'})
-            </div>
-
+        <div className="flex flex-col gap-3">
+          <div className="flex justify-end">
             <button
               type="button"
               onClick={() => setShowHistory((v) => !v)}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-300 hover:text-white transition"
+              className="text-xs text-neutral-500 hover:text-neutral-900 transition-colors"
             >
-              <HistoryIcon className="w-3.5 h-3.5" />
-              Handverlauf {showHistory ? 'ausblenden' : 'anzeigen'}
-              {showHistory ? (
-                <ChevronUp className="w-3.5 h-3.5" />
-              ) : (
-                <ChevronDown className="w-3.5 h-3.5" />
-              )}
+              {showHistory ? 'Verlauf ausblenden' : `Verlauf anzeigen (${records.length})`}
             </button>
           </div>
 
-          {/* Crisp Sparkline */}
-          <SessionSparkline values={sparkPoints} />
-
           {showHistory && (
-            <div className="overflow-x-auto pt-2 border-t border-slate-800">
+            <div className="bg-white border border-neutral-200 rounded-xl p-4 overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="text-slate-400 border-b border-slate-800">
+                <thead className="text-neutral-500 border-b border-neutral-200">
                   <tr>
-                    <th className="py-2 pr-3">#</th>
-                    <th className="py-2 pr-3">Position</th>
-                    <th className="py-2 pr-3">Deine Karte</th>
-                    <th className="py-2 pr-3">Bot-Karte</th>
-                    <th className="py-2 pr-3">Verlauf</th>
-                    <th className="py-2 text-right">Ergebnis</th>
+                    <th className="py-2 pr-3 font-medium">#</th>
+                    <th className="py-2 pr-3 font-medium">Rolle</th>
+                    <th className="py-2 pr-3 font-medium">Du</th>
+                    <th className="py-2 pr-3 font-medium">Bot</th>
+                    <th className="py-2 pr-3 font-medium">Folge</th>
+                    <th className="py-2 text-right font-medium">Ergebnis</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800/70 font-mono">
+                <tbody className="divide-y divide-neutral-100 font-mono">
                   {records.slice(0, 15).map((r) => (
-                    <tr key={r.handNumber} className="text-slate-300">
-                      <td className="py-2 pr-3 text-slate-500">#{r.handNumber}</td>
+                    <tr key={r.handNumber} className="text-neutral-700">
+                      <td className="py-2 pr-3 text-neutral-400">#{r.handNumber}</td>
                       <td className="py-2 pr-3 font-sans">{r.humanRole}</td>
+                      <td className="py-2 pr-3">{r.humanCard}</td>
                       <td className="py-2 pr-3">
-                        {r.humanCard} ({CARD_NAME_DE[r.humanCard]})
+                        {r.showdown || mathMode ? r.botCard : '—'}
                       </td>
-                      <td className="py-2 pr-3">
-                        {r.showdown || mathMode
-                          ? `${r.botCard} (${CARD_NAME_DE[r.botCard]})`
-                          : 'Verdeckt'}
-                      </td>
-                      <td className="py-2 pr-3 text-slate-400">{r.history}</td>
+                      <td className="py-2 pr-3 text-neutral-500">{r.history}</td>
                       <td
                         className={`py-2 text-right font-semibold ${
-                          r.humanDelta > 0 ? 'text-emerald-400' : 'text-rose-400'
+                          r.humanDelta > 0 ? 'text-emerald-700' : 'text-rose-600'
                         }`}
                       >
                         {formatSigned(r.humanDelta)}
@@ -748,52 +573,5 @@ export const PlayTab: React.FC<PlayTabProps> = ({ gtoAlpha }) => {
         </div>
       )}
     </div>
-  );
-};
-
-const SessionSparkline: React.FC<{ values: number[] }> = ({ values }) => {
-  const width = 640;
-  const height = 84;
-  const padX = 10;
-  const padY = 10;
-  const min = Math.min(0, ...values);
-  const max = Math.max(0, ...values);
-  const span = Math.max(2, max - min);
-
-  const x = (i: number) =>
-    padX + (values.length > 1 ? (i / (values.length - 1)) * (width - padX * 2) : 0);
-  const y = (v: number) => padY + ((max - v) / span) * (height - padY * 2);
-
-  const path = values
-    .map((v, i) => `${i === 0 ? 'M' : 'L'}${x(i).toFixed(1)},${y(v).toFixed(1)}`)
-    .join(' ');
-  const zeroY = y(0);
-  const latest = values[values.length - 1];
-
-  return (
-    <svg viewBox={`0 0 ${width} ${height}`} className="w-full h-20">
-      <line
-        x1={padX}
-        x2={width - padX}
-        y1={zeroY}
-        y2={zeroY}
-        stroke="rgba(148,163,184,0.28)"
-        strokeDasharray="4 4"
-      />
-      <path
-        d={path}
-        fill="none"
-        stroke={latest >= 0 ? '#34d399' : '#fb7185'}
-        strokeWidth="2.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <circle
-        cx={x(values.length - 1)}
-        cy={y(latest)}
-        r="4"
-        fill={latest >= 0 ? '#34d399' : '#fb7185'}
-      />
-    </svg>
   );
 };

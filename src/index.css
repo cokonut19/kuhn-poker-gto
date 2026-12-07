@@ -4,57 +4,36 @@
 
 @layer base {
   body {
-    background-color: #060b11;
-    background-image:
-      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(16, 185, 129, 0.12), transparent),
-      radial-gradient(ellipse 60% 40% at 100% 100%, rgba(245, 158, 11, 0.06), transparent);
+    background-color: #f7f8fa;
+    color: #171717;
     min-height: 100vh;
   }
 }
 
 .felt-surface {
-  background: radial-gradient(ellipse at 50% 45%, #114b3b 0%, #093025 58%, #041b15 100%);
-  box-shadow:
-    inset 0 0 70px rgba(0, 0, 0, 0.55),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 24px 55px rgba(0, 0, 0, 0.5);
+  background-color: #184435;
 }
 
-.card-back-pattern {
-  background-color: #0b2e24;
-  background-image:
-    repeating-linear-gradient(
-      45deg,
-      rgba(245, 158, 11, 0.14) 0px,
-      rgba(245, 158, 11, 0.14) 2px,
-      transparent 2px,
-      transparent 9px
-    ),
-    repeating-linear-gradient(
-      -45deg,
-      rgba(16, 185, 129, 0.16) 0px,
-      rgba(16, 185, 129, 0.16) 2px,
-      transparent 2px,
-      transparent 9px
-    );
+.card-back-simple {
+  background-color: #13382b;
 }
 
 @keyframes dealIn {
   from {
     opacity: 0;
-    transform: translateY(-10px) scale(0.95);
+    transform: translateY(-6px);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
 .animate-deal {
-  animation: dealIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: dealIn 0.2s ease-out both;
 }
 
-/* Custom sleek range slider */
+/* Minimalist range slider */
 input[type='range'] {
   -webkit-appearance: none;
   appearance: none;
@@ -63,24 +42,19 @@ input[type='range'] {
 }
 
 input[type='range']::-webkit-slider-runnable-track {
-  height: 6px;
+  height: 4px;
   border-radius: 9999px;
-  background: rgba(148, 163, 184, 0.2);
+  background: #d4d4d8;
 }
 
 input[type='range']::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 18px;
-  height: 18px;
-  margin-top: -6px;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
   border-radius: 9999px;
-  background: #10b981;
-  border: 2px solid #ecfdf5;
-  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.45);
-  transition: transform 0.15s ease;
-}
-
-input[type='range']::-webkit-slider-thumb:hover {
-  transform: scale(1.12);
+  background: #171717;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
 }
