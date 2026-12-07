@@ -267,7 +267,45 @@ export const PlayTab: React.FC<PlayTabProps> = ({ gtoAlpha }) => {
 
   const totalHands = records.length;
   const totalProfit = records.reduce((acc, r) => acc + r.humanDelta, 0);
+  const botProfit = -totalProfit;
   const avgEv = totalHands > 0 ? totalProfit / totalHands : 0;
+
+  const lastBotDecision =
+    hand.botDecisions.length > 0
+      ? hand.botDecisions[hand.botDecisions.length - 1]
+      : null;
+
+  const botActionBanner = useMemo(() => {
+    if (botThinking) {
+      return {
+        text: 'GTO-Bot überlegt…',
+        style: 'bg-white/15 text-white border border-white/25',
+      };
+    }
+    if (!lastBotDecision) return null;
+    switch (lastBotDecision.chosenAction) {
+      case 'bet':
+        return {
+          text: 'GTO-Bot setzt (+1 Chip)',
+          style: 'bg-amber-300 text-neutral-950 font-bold shadow-sm',
+        };
+      case 'call':
+        return {
+          text: 'GTO-Bot callt (+1 Chip)',
+          style: 'bg-white text-neutral-900 font-bold shadow-sm',
+        };
+      case 'check':
+        return {
+          text: 'GTO-Bot checkt',
+          style: 'bg-white text-neutral-900 font-bold shadow-sm',
+        };
+      case 'fold':
+        return {
+          text: 'GTO-Bot foldet',
+          style: 'bg-rose-200 text-rose-950 font-bold shadow-sm',
+        };
+    }
+  }, [botThinking, lastBotDecision]);
 
   const outcomeLine = useMemo(() => {
     if (!hand.finished) return '';
@@ -288,7 +326,7 @@ export const PlayTab: React.FC<PlayTabProps> = ({ gtoAlpha }) => {
       <div className="bg-white border border-neutral-200 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-6">
           <div>
-            <div className="text-xs text-neutral-500">Bilanz</div>
+            <div className="text-xs text-neutral-500">Deine Chips</div>
             <div
               className={`text-lg font-semibold font-mono ${
                 totalProfit > 0
@@ -298,7 +336,24 @@ export const PlayTab: React.FC<PlayTabProps> = ({ gtoAlpha }) => {
                   : 'text-neutral-900'
               }`}
             >
-              {formatSigned(totalProfit)} Chips
+              {formatSigned(totalProfit)}
+            </div>
+          </div>
+
+          <div className="h-7 w-px bg-neutral-200 hidden sm:block" />
+
+          <div>
+            <div className="text-xs text-neutral-500">Bot-Chips</div>
+            <div
+              className={`text-lg font-semibold font-mono ${
+                botProfit > 0
+                  ? 'text-emerald-700'
+                  : botProfit < 0
+                  ? 'text-rose-600'
+                  : 'text-neutral-900'
+              }`}
+            >
+              {formatSigned(botProfit)}
             </div>
           </div>
 
@@ -353,12 +408,24 @@ export const PlayTab: React.FC<PlayTabProps> = ({ gtoAlpha }) => {
           <span>{hand.humanRole === 'P1' ? 'Du beginnst' : 'Bot beginnt'}</span>
         </div>
 
-        <div className="py-6 flex flex-col items-center gap-5">
+        <div className="py-5 flex flex-col items-center gap-5">
           {/* Bot */}
           <div className="flex flex-col items-center gap-2.5">
-            <div className="text-xs text-emerald-100/80">
-              GTO-Bot · {botRole === 'P1' ? 'Spieler 1' : 'Spieler 2'}
-              {botThinking && ' · überlegt…'}
+            <div className="flex items-center gap-2.5 text-xs">
+              <span className="text-emerald-100/85 font-medium">
+                GTO-Bot · {botRole === 'P1' ? 'Spieler 1' : 'Spieler 2'}
+              </span>
+              <span
+                className={`rounded-full px-2.5 py-0.5 font-mono font-semibold border ${
+                  botProfit > 0
+                    ? 'bg-emerald-400/20 text-emerald-100 border-emerald-300/40'
+                    : botProfit < 0
+                    ? 'bg-rose-400/20 text-rose-100 border-rose-300/40'
+                    : 'bg-black/20 text-white/90 border-white/15'
+                }`}
+              >
+                {formatSigned(botProfit)} Chips
+              </span>
             </div>
             <PlayingCard
               card={botCard}
@@ -371,25 +438,36 @@ export const PlayTab: React.FC<PlayTabProps> = ({ gtoAlpha }) => {
                   : 'none'
               }
             />
+
+            {/* Prominent Bot Action Indicator */}
+            <div className="min-h-[34px] flex items-center justify-center">
+              {botActionBanner && (
+                <span
+                  className={`rounded-full px-4 py-1 text-sm transition-all animate-deal ${botActionBanner.style}`}
+                >
+                  {botActionBanner.text}
+                </span>
+              )}
+            </div>
           </div>
 
           {/* Center Pot Chips & Status */}
-          <div className="flex flex-col items-center gap-2 py-1">
+          <div className="flex flex-col items-center gap-2">
             <PotChips count={pot} />
             <div className="min-h-[20px] text-center text-sm">
               {hand.finished ? (
                 <span
-                  className={`font-medium ${
+                  className={`font-semibold ${
                     hand.humanDelta > 0 ? 'text-emerald-200' : 'text-rose-200'
                   }`}
                 >
                   {outcomeLine}
                 </span>
               ) : (
-                <span className="text-emerald-100/80">
+                <span className="text-emerald-100/80 text-xs">
                   {hand.actionLog.length > 0
                     ? hand.actionLog.join(' → ')
-                    : 'Ante: je 1 Chip'}
+                    : 'Ante: je 1 Chip · Du bist am Zug'}
                 </span>
               )}
             </div>
@@ -407,8 +485,21 @@ export const PlayTab: React.FC<PlayTabProps> = ({ gtoAlpha }) => {
                   : 'none'
               }
             />
-            <div className="text-xs text-emerald-100/80">
-              Du · {hand.humanRole === 'P1' ? 'Spieler 1' : 'Spieler 2'}
+            <div className="flex items-center gap-2.5 text-xs">
+              <span className="text-emerald-100/85 font-medium">
+                Du · {hand.humanRole === 'P1' ? 'Spieler 1' : 'Spieler 2'}
+              </span>
+              <span
+                className={`rounded-full px-2.5 py-0.5 font-mono font-semibold border ${
+                  totalProfit > 0
+                    ? 'bg-emerald-400/20 text-emerald-100 border-emerald-300/40'
+                    : totalProfit < 0
+                    ? 'bg-rose-400/20 text-rose-100 border-rose-300/40'
+                    : 'bg-black/20 text-white/90 border-white/15'
+                }`}
+              >
+                {formatSigned(totalProfit)} Chips
+              </span>
             </div>
 
             <div className="pt-1 flex items-center justify-center gap-3 w-full max-w-xs">
