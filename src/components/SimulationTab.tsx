@@ -342,7 +342,7 @@ export const SimulationTab: React.FC<SimulationTabProps> = ({
         </div>
       ) : (
         /* Minimax Matrix */
-        <div className="bg-white border border-neutral-200 rounded-xl p-5 sm:p-6 space-y-4">
+        <div className="bg-white border border-neutral-200 rounded-xl p-4 sm:p-5 space-y-3.5">
           <div className="space-y-1">
             <h2 className="text-base font-semibold text-neutral-900">
               Minimax-Auszahlungsmatrix
@@ -352,24 +352,39 @@ export const SimulationTab: React.FC<SimulationTabProps> = ({
             </p>
           </div>
 
-          <div className="overflow-x-auto">
-            <table className="w-full text-xs sm:text-sm border-collapse">
+          <div className="w-full">
+            <table className="w-full table-fixed text-[10px] sm:text-xs md:text-sm border-collapse">
               <thead>
-                <tr className="border-b border-neutral-200 text-neutral-500">
-                  <th className="py-2.5 pr-4 text-left font-medium">Strategie</th>
-                  {minimax.strategies.map((s) => (
-                    <th
-                      key={s.id}
-                      className="py-2.5 px-3 text-center font-medium whitespace-nowrap"
-                    >
-                      {s.shortName}
-                    </th>
-                  ))}
-                  <th className="py-2.5 px-3 text-center font-medium whitespace-nowrap border-l border-neutral-200">
-                    Worst-Case (Tabelle)
+                <tr className="border-b border-neutral-200 text-neutral-500 align-bottom">
+                  <th className="w-[18%] py-2 pr-2 text-left font-medium leading-tight">
+                    Strategie
                   </th>
-                  <th className="py-2.5 pl-3 text-center font-medium whitespace-nowrap">
-                    Worst-Case (Best Response)
+                  {minimax.strategies.map((s) => {
+                    const headerLines: Record<string, [string, string?]> = {
+                      gto: ['GTO', '(Nash)'],
+                      maniac: ['Hyper-', 'Aggressiv'],
+                      passive: ['Extrem', 'Passiv'],
+                      calling_station: ['Calling', 'Station'],
+                      random: ['Zufall', '(50/50)'],
+                    };
+                    const [l1, l2] = headerLines[s.id] ?? [s.shortName];
+                    return (
+                      <th
+                        key={s.id}
+                        className="w-[11.2%] py-2 px-1 sm:px-2 text-center font-medium leading-tight"
+                      >
+                        <div>{l1}</div>
+                        {l2 && <div className="text-[10px] sm:text-[11px] text-neutral-400 font-normal">{l2}</div>}
+                      </th>
+                    );
+                  })}
+                  <th className="w-[13%] py-2 px-1 sm:px-2 text-center font-medium leading-tight border-l border-neutral-200">
+                    <div>Worst-Case</div>
+                    <div className="text-[10px] sm:text-[11px] text-neutral-400 font-normal">(Tabelle)</div>
+                  </th>
+                  <th className="w-[13%] py-2 pl-1 sm:pl-2 text-center font-medium leading-tight">
+                    <div>Worst-Case</div>
+                    <div className="text-[10px] sm:text-[11px] text-neutral-400 font-normal">(Best Resp.)</div>
                   </th>
                 </tr>
               </thead>
@@ -380,7 +395,7 @@ export const SimulationTab: React.FC<SimulationTabProps> = ({
                   return (
                     <tr key={row.strategy.id}>
                       <td
-                        className={`py-2.5 pr-4 whitespace-nowrap font-medium ${
+                        className={`py-2.5 pr-2 font-medium leading-tight ${
                           isBestGlobal ? 'text-emerald-800' : 'text-neutral-800'
                         }`}
                       >
@@ -398,7 +413,7 @@ export const SimulationTab: React.FC<SimulationTabProps> = ({
                         return (
                           <td
                             key={colIdx}
-                            className={`py-2.5 px-3 text-center font-mono ${textColor}`}
+                            className={`py-2.5 px-1 sm:px-2 text-center font-mono tabular-nums ${textColor}`}
                           >
                             {fmtEv(clean)}
                           </td>
@@ -406,7 +421,7 @@ export const SimulationTab: React.FC<SimulationTabProps> = ({
                       })}
 
                       <td
-                        className={`py-2.5 px-3 text-center font-mono font-medium border-l border-neutral-200 ${
+                        className={`py-2.5 px-1 sm:px-2 text-center font-mono tabular-nums font-medium border-l border-neutral-200 ${
                           Math.abs(row.tableWorstCase - minimax.bestTableWorstCase) < 1e-6
                             ? 'text-emerald-700'
                             : 'text-rose-700'
@@ -416,7 +431,7 @@ export const SimulationTab: React.FC<SimulationTabProps> = ({
                       </td>
 
                       <td
-                        className={`py-2.5 pl-3 text-center font-mono font-semibold ${
+                        className={`py-2.5 pl-1 sm:pl-2 text-center font-mono tabular-nums font-semibold ${
                           isBestGlobal
                             ? 'text-emerald-800 bg-emerald-50'
                             : 'text-rose-700'
