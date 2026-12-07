@@ -263,9 +263,7 @@ export const PlayTab: React.FC<PlayTabProps> = ({ gtoAlpha }) => {
     ? getLegalActions(hand.history)
     : null;
 
-  const revealBotCard =
-    hand.finished &&
-    (isShowdown(hand.history as TerminalHistory) || mathMode);
+  const revealBotCard = hand.finished;
 
   const totalHands = records.length;
   const totalProfit = records.reduce((acc, r) => acc + r.humanDelta, 0);
@@ -352,10 +350,10 @@ export const PlayTab: React.FC<PlayTabProps> = ({ gtoAlpha }) => {
       <div className="felt-surface rounded-2xl p-6 sm:p-8 text-white">
         <div className="flex items-center justify-between text-xs text-emerald-100/70 pb-4 border-b border-white/10">
           <span>Hand #{hand.handNumber}</span>
-          <span>Pot: {pot} Chips</span>
+          <span>{hand.humanRole === 'P1' ? 'Du beginnst' : 'Bot beginnt'}</span>
         </div>
 
-        <div className="py-6 flex flex-col items-center gap-6">
+        <div className="py-6 flex flex-col items-center gap-5">
           {/* Bot */}
           <div className="flex flex-col items-center gap-2.5">
             <div className="text-xs text-emerald-100/80">
@@ -375,23 +373,26 @@ export const PlayTab: React.FC<PlayTabProps> = ({ gtoAlpha }) => {
             />
           </div>
 
-          {/* Center Status */}
-          <div className="min-h-[24px] text-center text-sm">
-            {hand.finished ? (
-              <span
-                className={`font-medium ${
-                  hand.humanDelta > 0 ? 'text-emerald-200' : 'text-rose-200'
-                }`}
-              >
-                {outcomeLine}
-              </span>
-            ) : (
-              <span className="text-emerald-100/80">
-                {hand.actionLog.length > 0
-                  ? hand.actionLog.join(' → ')
-                  : 'Ante: je 1 Chip · Du beginnst'}
-              </span>
-            )}
+          {/* Center Pot Chips & Status */}
+          <div className="flex flex-col items-center gap-2 py-1">
+            <PotChips count={pot} />
+            <div className="min-h-[20px] text-center text-sm">
+              {hand.finished ? (
+                <span
+                  className={`font-medium ${
+                    hand.humanDelta > 0 ? 'text-emerald-200' : 'text-rose-200'
+                  }`}
+                >
+                  {outcomeLine}
+                </span>
+              ) : (
+                <span className="text-emerald-100/80">
+                  {hand.actionLog.length > 0
+                    ? hand.actionLog.join(' → ')
+                    : 'Ante: je 1 Chip'}
+                </span>
+              )}
+            </div>
           </div>
 
           {/* Human */}
@@ -553,9 +554,7 @@ export const PlayTab: React.FC<PlayTabProps> = ({ gtoAlpha }) => {
                       <td className="py-2 pr-3 text-neutral-400">#{r.handNumber}</td>
                       <td className="py-2 pr-3 font-sans">{r.humanRole}</td>
                       <td className="py-2 pr-3">{r.humanCard}</td>
-                      <td className="py-2 pr-3">
-                        {r.showdown || mathMode ? r.botCard : '—'}
-                      </td>
+                      <td className="py-2 pr-3">{r.botCard}</td>
                       <td className="py-2 pr-3 text-neutral-500">{r.history}</td>
                       <td
                         className={`py-2 text-right font-semibold ${
@@ -572,6 +571,63 @@ export const PlayTab: React.FC<PlayTabProps> = ({ gtoAlpha }) => {
           )}
         </div>
       )}
+    </div>
+  );
+};
+
+const PotChips: React.FC<{ count: number }> = ({ count }) => {
+  const chips = Array.from({ length: count });
+
+  return (
+    <div
+      className="inline-flex items-center gap-2.5 rounded-full bg-black/20 border border-white/10 px-3.5 py-1.5"
+      aria-label={`Pot: ${count} Chips`}
+    >
+      <div className="flex items-center -space-x-2">
+        {chips.map((_, idx) => (
+          <svg
+            key={idx}
+            viewBox="0 0 36 36"
+            className="w-7 h-7 drop-shadow-sm shrink-0"
+            aria-hidden="true"
+          >
+            {/* Outer chip body */}
+            <circle cx="18" cy="18" r="16" fill="#b91c1c" stroke="#f5f5f4" strokeWidth="2.5" />
+            {/* Classic edge spots */}
+            <circle
+              cx="18"
+              cy="18"
+              r="14.75"
+              fill="none"
+              stroke="#b91c1c"
+              strokeWidth="2.5"
+              strokeDasharray="4.5 3.2"
+            />
+            {/* Inner ring */}
+            <circle
+              cx="18"
+              cy="18"
+              r="10.5"
+              fill="#991b1b"
+              stroke="#fecaca"
+              strokeWidth="1"
+              strokeOpacity="0.65"
+            />
+            {/* Center value */}
+            <text
+              x="18"
+              y="21.5"
+              textAnchor="middle"
+              className="fill-white text-[10px] font-mono font-bold"
+            >
+              1
+            </text>
+          </svg>
+        ))}
+      </div>
+      <span className="text-xs font-mono font-semibold text-white/95 pr-0.5">
+        Pot: {count}
+      </span>
     </div>
   );
 };
