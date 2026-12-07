@@ -321,9 +321,9 @@ export const PlayTab: React.FC<PlayTabProps> = ({ gtoAlpha }) => {
   }, [hand]);
 
   return (
-    <div className="max-w-3xl mx-auto space-y-5">
+    <div className="max-w-4xl mx-auto space-y-4">
       {/* Compact Stats Bar */}
-      <div className="bg-white border border-neutral-200 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-white border border-neutral-200 rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-6">
           <div>
             <div className="text-xs text-neutral-500">Deine Chips</div>
@@ -401,17 +401,70 @@ export const PlayTab: React.FC<PlayTabProps> = ({ gtoAlpha }) => {
         </div>
       </div>
 
-      {/* Minimalist Table */}
-      <div className="felt-surface rounded-2xl p-6 sm:p-8 text-white">
-        <div className="flex items-center justify-between text-xs text-emerald-100/70 pb-4 border-b border-white/10">
+      {/* Minimalist Table — vertical on mobile, 3-column horizontal on iPad 4:3 landscape */}
+      <div className="felt-surface rounded-2xl p-5 md:p-6 text-white">
+        <div className="flex items-center justify-between text-xs text-emerald-100/70 pb-3 border-b border-white/10">
           <span>Hand #{hand.handNumber}</span>
           <span>{hand.humanRole === 'P1' ? 'Du beginnst' : 'Bot beginnt'}</span>
         </div>
 
-        <div className="py-5 flex flex-col items-center gap-5">
-          {/* Bot */}
-          <div className="flex flex-col items-center gap-2.5">
-            <div className="flex items-center gap-2.5 text-xs">
+        <div className="py-4 md:py-5 flex flex-col md:grid md:grid-cols-[1fr_minmax(190px,auto)_1fr] items-center gap-5 md:gap-4">
+          {/* Human (left on iPad landscape, bottom on phone) */}
+          <div className="order-3 md:order-1 flex flex-col items-center gap-2.5">
+            <div className="flex items-center gap-2 text-xs">
+              <span className="text-emerald-100/85 font-medium">
+                Du · {hand.humanRole === 'P1' ? 'Spieler 1' : 'Spieler 2'}
+              </span>
+              <span
+                className={`rounded-full px-2.5 py-0.5 font-mono font-semibold border ${
+                  totalProfit > 0
+                    ? 'bg-emerald-400/20 text-emerald-100 border-emerald-300/40'
+                    : totalProfit < 0
+                    ? 'bg-rose-400/20 text-rose-100 border-rose-300/40'
+                    : 'bg-black/20 text-white/90 border-white/15'
+                }`}
+              >
+                {formatSigned(totalProfit)} Chips
+              </span>
+            </div>
+            <PlayingCard
+              card={humanCard}
+              highlight={
+                hand.finished
+                  ? hand.humanDelta > 0
+                    ? 'win'
+                    : 'loss'
+                  : 'none'
+              }
+            />
+            <div className="hidden md:block min-h-[34px]" />
+          </div>
+
+          {/* Center Pot Chips & Status */}
+          <div className="order-2 flex flex-col items-center justify-center gap-2.5 px-2">
+            <PotChips count={pot} />
+            <div className="min-h-[24px] text-center text-sm max-w-[230px]">
+              {hand.finished ? (
+                <span
+                  className={`font-semibold ${
+                    hand.humanDelta > 0 ? 'text-emerald-200' : 'text-rose-200'
+                  }`}
+                >
+                  {outcomeLine}
+                </span>
+              ) : (
+                <span className="text-emerald-100/80 text-xs leading-snug block">
+                  {hand.actionLog.length > 0
+                    ? hand.actionLog.join(' → ')
+                    : 'Ante: je 1 Chip · Du bist am Zug'}
+                </span>
+              )}
+            </div>
+          </div>
+
+          {/* Bot (right on iPad landscape, top on phone) */}
+          <div className="order-1 md:order-3 flex flex-col items-center gap-2.5">
+            <div className="flex items-center gap-2 text-xs">
               <span className="text-emerald-100/85 font-medium">
                 GTO-Bot · {botRole === 'P1' ? 'Spieler 1' : 'Spieler 2'}
               </span>
@@ -443,104 +496,53 @@ export const PlayTab: React.FC<PlayTabProps> = ({ gtoAlpha }) => {
             <div className="min-h-[34px] flex items-center justify-center">
               {botActionBanner && (
                 <span
-                  className={`rounded-full px-4 py-1 text-sm transition-all animate-deal ${botActionBanner.style}`}
+                  className={`rounded-full px-4 py-1 text-sm whitespace-nowrap transition-all animate-deal ${botActionBanner.style}`}
                 >
                   {botActionBanner.text}
                 </span>
               )}
             </div>
           </div>
+        </div>
 
-          {/* Center Pot Chips & Status */}
-          <div className="flex flex-col items-center gap-2">
-            <PotChips count={pot} />
-            <div className="min-h-[20px] text-center text-sm">
-              {hand.finished ? (
-                <span
-                  className={`font-semibold ${
-                    hand.humanDelta > 0 ? 'text-emerald-200' : 'text-rose-200'
-                  }`}
-                >
-                  {outcomeLine}
-                </span>
-              ) : (
-                <span className="text-emerald-100/80 text-xs">
-                  {hand.actionLog.length > 0
-                    ? hand.actionLog.join(' → ')
-                    : 'Ante: je 1 Chip · Du bist am Zug'}
-                </span>
-              )}
-            </div>
-          </div>
-
-          {/* Human */}
-          <div className="flex flex-col items-center gap-3 w-full">
-            <PlayingCard
-              card={humanCard}
-              highlight={
-                hand.finished
-                  ? hand.humanDelta > 0
-                    ? 'win'
-                    : 'loss'
-                  : 'none'
-              }
-            />
-            <div className="flex items-center gap-2.5 text-xs">
-              <span className="text-emerald-100/85 font-medium">
-                Du · {hand.humanRole === 'P1' ? 'Spieler 1' : 'Spieler 2'}
-              </span>
-              <span
-                className={`rounded-full px-2.5 py-0.5 font-mono font-semibold border ${
-                  totalProfit > 0
-                    ? 'bg-emerald-400/20 text-emerald-100 border-emerald-300/40'
-                    : totalProfit < 0
-                    ? 'bg-rose-400/20 text-rose-100 border-rose-300/40'
-                    : 'bg-black/20 text-white/90 border-white/15'
+        {/* Touch-friendly Action Buttons (44px+ height for iPad) */}
+        <div className="pt-2 flex items-center justify-center gap-3 w-full max-w-sm mx-auto">
+          {!hand.finished && legalActions ? (
+            <>
+              <button
+                type="button"
+                disabled={!isHumanTurn}
+                onClick={() => handleHumanAction(legalActions[0])}
+                className={`flex-1 min-h-[46px] rounded-xl px-4 py-2.5 text-sm sm:text-base font-medium transition-colors ${
+                  isHumanTurn
+                    ? 'bg-white/15 hover:bg-white/25 text-white border border-white/25'
+                    : 'bg-white/5 text-white/35 border border-white/10 cursor-not-allowed'
                 }`}
               >
-                {formatSigned(totalProfit)} Chips
-              </span>
-            </div>
-
-            <div className="pt-1 flex items-center justify-center gap-3 w-full max-w-xs">
-              {!hand.finished && legalActions ? (
-                <>
-                  <button
-                    type="button"
-                    disabled={!isHumanTurn}
-                    onClick={() => handleHumanAction(legalActions[0])}
-                    className={`flex-1 rounded-lg px-4 py-2.5 text-sm font-medium transition-colors ${
-                      isHumanTurn
-                        ? 'bg-white/15 hover:bg-white/25 text-white border border-white/20'
-                        : 'bg-white/5 text-white/35 border border-white/10 cursor-not-allowed'
-                    }`}
-                  >
-                    {ACTION_LABEL[legalActions[0]]}
-                  </button>
-                  <button
-                    type="button"
-                    disabled={!isHumanTurn}
-                    onClick={() => handleHumanAction(legalActions[1])}
-                    className={`flex-1 rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors ${
-                      isHumanTurn
-                        ? 'bg-white text-neutral-900 hover:bg-neutral-100'
-                        : 'bg-white/20 text-white/40 cursor-not-allowed'
-                    }`}
-                  >
-                    {ACTION_LABEL[legalActions[1]]}
-                  </button>
-                </>
-              ) : (
-                <button
-                  type="button"
-                  onClick={handleNextHand}
-                  className="w-full rounded-lg bg-white text-neutral-900 hover:bg-neutral-100 font-semibold text-sm px-6 py-2.5 transition-colors"
-                >
-                  Nächste Hand
-                </button>
-              )}
-            </div>
-          </div>
+                {ACTION_LABEL[legalActions[0]]}
+              </button>
+              <button
+                type="button"
+                disabled={!isHumanTurn}
+                onClick={() => handleHumanAction(legalActions[1])}
+                className={`flex-1 min-h-[46px] rounded-xl px-4 py-2.5 text-sm sm:text-base font-semibold transition-colors ${
+                  isHumanTurn
+                    ? 'bg-white text-neutral-900 hover:bg-neutral-100'
+                    : 'bg-white/20 text-white/40 cursor-not-allowed'
+                }`}
+              >
+                {ACTION_LABEL[legalActions[1]]}
+              </button>
+            </>
+          ) : (
+            <button
+              type="button"
+              onClick={handleNextHand}
+              className="w-full min-h-[46px] rounded-xl bg-white text-neutral-900 hover:bg-neutral-100 font-semibold text-sm sm:text-base px-6 py-2.5 transition-colors"
+            >
+              Nächste Hand
+            </button>
+          )}
         </div>
       </div>
 

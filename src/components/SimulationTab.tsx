@@ -88,7 +88,7 @@ export const SimulationTab: React.FC<SimulationTabProps> = ({
   };
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-3.5 md:space-y-4">
       {/* Sub-navigation & Alpha */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="inline-flex rounded-lg bg-white border border-neutral-200 p-0.5">
@@ -134,9 +134,9 @@ export const SimulationTab: React.FC<SimulationTabProps> = ({
       </div>
 
       {subView === 'duel' ? (
-        <div className="space-y-5">
+        <div className="space-y-3.5 md:space-y-4">
           {/* Controls */}
-          <div className="bg-white border border-neutral-200 rounded-xl p-4 sm:p-5 space-y-4">
+          <div className="bg-white border border-neutral-200 rounded-xl p-3.5 sm:p-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-1.5">
                 {PRESET_ORDER.map((key) => {
@@ -236,7 +236,7 @@ export const SimulationTab: React.FC<SimulationTabProps> = ({
           </div>
 
           {/* Clean Single-Strip Metrics */}
-          <div className="bg-white border border-neutral-200 rounded-xl px-5 py-4 grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="bg-white border border-neutral-200 rounded-xl px-4 sm:px-5 py-3 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
             <div>
               <div className="text-xs text-neutral-500">Exakter GTO-EV / Hand</div>
               <div className="mt-0.5 text-xl font-semibold font-mono text-emerald-700">
@@ -268,7 +268,7 @@ export const SimulationTab: React.FC<SimulationTabProps> = ({
           </div>
 
           {/* Chart */}
-          <div className="bg-white border border-neutral-200 rounded-xl p-5 space-y-4">
+          <div className="bg-white border border-neutral-200 rounded-xl p-4 sm:p-5 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 className="text-sm font-semibold text-neutral-900">
                 GTO-Bot vs. {opponent.name}

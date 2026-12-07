@@ -14,9 +14,9 @@ export const TheoryTab: React.FC<TheoryTabProps> = ({ gtoAlpha, onAlphaChange })
   const gto = createGtoStrategy(gtoAlpha);
 
   return (
-    <div className="max-w-4xl mx-auto space-y-6">
+    <div className="max-w-5xl mx-auto space-y-4">
       {/* 1. Rules */}
-      <section className="bg-white border border-neutral-200 rounded-xl p-5 sm:p-6 space-y-4">
+      <section className="bg-white border border-neutral-200 rounded-xl p-4 sm:p-5 space-y-3">
         <h2 className="text-base font-semibold text-neutral-900">
           Regeln (Kuhn-Poker, 1950)
         </h2>
@@ -50,7 +50,7 @@ export const TheoryTab: React.FC<TheoryTabProps> = ({ gtoAlpha, onAlphaChange })
       </section>
 
       {/* 2. Game Tree */}
-      <section className="bg-white border border-neutral-200 rounded-xl p-5 sm:p-6 space-y-4">
+      <section className="bg-white border border-neutral-200 rounded-xl p-4 sm:p-5 space-y-3">
         <h2 className="text-base font-semibold text-neutral-900">Spielbaum</h2>
 
         <div className="overflow-x-auto">
@@ -142,7 +142,7 @@ export const TheoryTab: React.FC<TheoryTabProps> = ({ gtoAlpha, onAlphaChange })
       </section>
 
       {/* 3. Nash Strategy Tables */}
-      <section className="bg-white border border-neutral-200 rounded-xl p-5 sm:p-6 space-y-5">
+      <section className="bg-white border border-neutral-200 rounded-xl p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 className="text-base font-semibold text-neutral-900">

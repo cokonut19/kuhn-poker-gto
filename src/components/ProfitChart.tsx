@@ -19,8 +19,8 @@ export const ProfitChart: React.FC<ProfitChartProps> = ({
   visibleCount,
 }) => {
   const width = 760;
-  const height = 288;
-  const pad = { top: 18, right: 20, bottom: 44, left: 56 };
+  const height = 228;
+  const pad = { top: 16, right: 20, bottom: 42, left: 56 };
   const plotW = width - pad.left - pad.right;
   const plotH = height - pad.top - pad.bottom;
 

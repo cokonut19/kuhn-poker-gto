@@ -17,10 +17,10 @@ export const App: React.FC = () => {
   const [gtoAlpha, setGtoAlpha] = useState<number>(DEFAULT_GTO_ALPHA);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F8FA] text-neutral-900">
+    <div className="min-h-[100dvh] flex flex-col bg-[#F7F8FA] text-neutral-900">
       {/* Minimalist Top Bar */}
       <header className="bg-white border-b border-neutral-200 sticky top-0 z-30">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 h-12 sm:h-13 flex items-center justify-between gap-4">
           <div className="flex items-baseline gap-2.5">
             <h1 className="text-base font-semibold tracking-tight text-neutral-900">
               Kuhn-Poker
@@ -38,7 +38,7 @@ export const App: React.FC = () => {
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
+                  className={`rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
                     active
                       ? 'bg-neutral-900 text-white'
                       : 'text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100'
@@ -53,7 +53,7 @@ export const App: React.FC = () => {
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+      <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-4 md:py-5">
         {activeTab === 'play' && <PlayTab gtoAlpha={gtoAlpha} />}
         {activeTab === 'simulate' && (
           <SimulationTab gtoAlpha={gtoAlpha} onAlphaChange={setGtoAlpha} />
