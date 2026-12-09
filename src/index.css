@@ -3,32 +3,42 @@
 @tailwind utilities;
 
 @layer base {
+  html,
   body {
-    background-color: #f7f8fa;
-    color: #171717;
+    background-color: #0e1116;
+    color: #f4f4f5;
     min-height: 100dvh;
     -webkit-tap-highlight-color: transparent;
     overscroll-behavior-y: none;
   }
 
   button,
-  input {
+  input,
+  select {
     touch-action: manipulation;
   }
 }
 
+/* Calm, matte poker table felt */
 .felt-surface {
-  background-color: #184435;
+  background-color: #143d2e;
 }
 
-.card-back-simple {
-  background-color: #13382b;
+/* Flat, clean dark card surface */
+.panel {
+  background-color: #161b22;
+  border: 1px solid #272d37;
+}
+
+/* Clean mathematical typography */
+.math-font {
+  font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', Georgia, serif;
 }
 
 @keyframes dealIn {
   from {
     opacity: 0;
-    transform: translateY(-6px);
+    transform: translateY(-4px);
   }
   to {
     opacity: 1;
@@ -37,10 +47,10 @@
 }
 
 .animate-deal {
-  animation: dealIn 0.2s ease-out both;
+  animation: dealIn 0.18s ease-out both;
 }
 
-/* Minimalist range slider */
+/* Simple, uniform range slider */
 input[type='range'] {
   -webkit-appearance: none;
   appearance: none;
@@ -51,17 +61,46 @@ input[type='range'] {
 input[type='range']::-webkit-slider-runnable-track {
   height: 4px;
   border-radius: 9999px;
-  background: #d4d4d8;
+  background: #2e3642;
 }
 
 input[type='range']::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 14px;
-  height: 14px;
-  margin-top: -5px;
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
   border-radius: 9999px;
-  background: #171717;
-  border: 2px solid #ffffff;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  background: #f4f4f5;
+  border: 2px solid #0e1116;
+}
+
+input[type='range']::-webkit-slider-thumb:hover {
+  background: #ffffff;
+}
+
+input[type='range']::-moz-range-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: #2e3642;
+}
+
+input[type='range']::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #f4f4f5;
+  border: 2px solid #0e1116;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0e1116;
+}
+::-webkit-scrollbar-thumb {
+  background: #2e3642;
+  border-radius: 9999px;
 }

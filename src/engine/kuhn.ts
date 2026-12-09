@@ -814,3 +814,172 @@ export function computeMinimaxMatrix(
     bestGlobalWorstCase,
   };
 }
+
+export type Slide4OpponentId =
+  | 'gto'
+  | 'calling_station'
+  | 'over_folder'
+  | 'best_response';
+
+export interface P1SimPoint {
+  hand: number;
+  cumProfit: number;
+  avgEv: number;
+}
+
+export interface P1SimulationResult {
+  numHands: number;
+  alpha: number;
+  opponentId: Slide4OpponentId;
+  p1Strategy: StrategyProfile;
+  opponentStrategy: StrategyProfile;
+  points: P1SimPoint[];
+  theoreticalEv: number;
+  nashReferenceEv: number;
+  empiricalEv: number;
+  totalProfit: number;
+}
+
+export const NASH_P1_VALUE = -1 / 18;
+
+/**
+ * Builds Player 1's strategy for Slide 4 where K always bets (100%), Q checks (100%)
+ * and calls 2/3 after Check-Bet, and J bluffs with arbitrary probability alpha in [0, 1].
+ * At alpha = 1/3, this is identically the zero-slowplay Nash Equilibrium.
+ */
+export function createP1BluffStrategy(alpha: number): StrategyProfile {
+  const a = clamp01(alpha);
+  const pct = (a * 100).toFixed(1).replace('.', ',');
+  return {
+    id: 'p1-custom-alpha',
+    name: `Spieler 1 (Bluff α = ${pct}%)`,
+    shortName: `P1 (α=${pct}%)`,
+    description: `Spieler 1 setzt König immer (100 %), checkt Dame (Call 2/3 nach Check-Bet) und blufft Bube mit α = ${pct} %.`,
+    badgeColor: 'emerald',
+    p1Bet: { J: a, Q: 0, K: 1 },
+    p1CallCB: { J: 0, Q: 2 / 3, K: 1 },
+    p2BetAfterCheck: { J: 1 / 3, Q: 0, K: 1 },
+    p2CallAfterBet: { J: 0, Q: 1 / 3, K: 1 },
+  };
+}
+
+export const SLIDE4_OPPONENT_META: Record<
+  Slide4OpponentId,
+  { label: string; shortLabel: string; description: string }
+> = {
+  gto: {
+    label: 'GTO-Gegner (optimal)',
+    shortLabel: 'GTO (optimal)',
+    description:
+      'Spielt das eindeutige Nash-Gleichgewicht als Spieler 2 (Dame callt 1/3, Bube blufft nach Check 1/3). Hält Spieler 1 bei exakt −1/18.',
+  },
+  calling_station: {
+    label: 'Calling Station (callt zu oft)',
+    shortLabel: 'Calling Station',
+    description:
+      'Callt Bets fast immer mit Dame (90 %) und oft sogar mit Bube (35 %). Weniger Bluffen (α → 0 %) wird belohnt, zu viel Bluffen bestraft.',
+  },
+  over_folder: {
+    label: 'Over-Folder (foldet zu oft)',
+    shortLabel: 'Over-Folder',
+    description:
+      'Foldet Dame fast immer gegen Bets (callt nur 5 %). Häufigeres Bluffen (α → 100 %) beutet diese Ängstlichkeit profitabel aus.',
+  },
+  best_response: {
+    label: 'Adaptiver Gegner (Best Response)',
+    shortLabel: 'Adaptiv (Best Response)',
+    description:
+      'Passt sich mathematisch optimal an dein gewähltes α an: Bei α > 1/3 callt er Dame immer, bei α < 1/3 foldet er Dame immer → EV bricht bei jeder Abweichung ein!',
+  },
+};
+
+export function getSlide4OpponentStrategy(
+  opponentId: Slide4OpponentId,
+  p1Strategy: StrategyProfile
+): StrategyProfile {
+  switch (opponentId) {
+    case 'gto':
+      return createGtoStrategy(1 / 3);
+    case 'calling_station':
+      return {
+        id: 'slide4-calling-station',
+        name: 'Calling Station',
+        shortName: 'Calling Station',
+        description: SLIDE4_OPPONENT_META.calling_station.description,
+        badgeColor: 'amber',
+        p1Bet: { J: 0, Q: 0, K: 0.7 },
+        p1CallCB: { J: 0.35, Q: 0.9, K: 1 },
+        p2BetAfterCheck: { J: 0, Q: 0, K: 0.85 },
+        p2CallAfterBet: { J: 0.35, Q: 0.9, K: 1 },
+      };
+    case 'over_folder':
+      return {
+        id: 'slide4-over-folder',
+        name: 'Over-Folder',
+        shortName: 'Over-Folder',
+        description: SLIDE4_OPPONENT_META.over_folder.description,
+        badgeColor: 'sky',
+        p1Bet: { J: 0, Q: 0, K: 0.75 },
+        p1CallCB: { J: 0, Q: 0.05, K: 1 },
+        p2BetAfterCheck: { J: 0, Q: 0, K: 0.8 },
+        p2CallAfterBet: { J: 0, Q: 0.05, K: 1 },
+      };
+    case 'best_response':
+      return computeBestResponse(p1Strategy, 1 / 3);
+  }
+}
+
+/**
+ * Runs a Monte-Carlo simulation strictly from Player 1's seat (so the Nash reference
+ * is mu = -1/18 ≈ -0.0556 chips/hand) with dense early sampling to showcase early variance
+ * and convergence via the Law of Large Numbers.
+ */
+export function runP1MonteCarlo(
+  alpha: number,
+  opponentId: Slide4OpponentId,
+  numHands: number = 10000,
+  seed: number = Date.now()
+): P1SimulationResult {
+  const clampedHands = Math.max(100, Math.min(50000, Math.floor(numHands)));
+  const p1Strategy = createP1BluffStrategy(alpha);
+  const opponentStrategy = getSlide4OpponentStrategy(opponentId, p1Strategy);
+  const theoreticalEv = computeP1Ev(p1Strategy, opponentStrategy);
+  const rng = createRng(seed);
+
+  const sampleIndices = new Set<number>([
+    1, 2, 3, 5, 8, 12, 18, 25, 35, 50, 75, 100, 150, 200, 300, 400, 500, 750,
+    1000,
+  ]);
+  const stride = Math.max(1, Math.floor(clampedHands / 180));
+  for (let i = stride; i <= clampedHands; i += stride) {
+    sampleIndices.add(i);
+  }
+  sampleIndices.add(clampedHands);
+
+  const points: P1SimPoint[] = [];
+  let cum = 0;
+
+  for (let i = 1; i <= clampedHands; i++) {
+    cum += simulateSingleHand(p1Strategy, opponentStrategy, rng);
+    if (sampleIndices.has(i)) {
+      points.push({
+        hand: i,
+        cumProfit: cum,
+        avgEv: cum / i,
+      });
+    }
+  }
+
+  return {
+    numHands: clampedHands,
+    alpha: clamp01(alpha),
+    opponentId,
+    p1Strategy,
+    opponentStrategy,
+    points,
+    theoreticalEv,
+    nashReferenceEv: NASH_P1_VALUE,
+    empiricalEv: cum / clampedHands,
+    totalProfit: cum,
+  };
+}

@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import {
+  NASH_P1_VALUE,
   PRESET_OPPONENTS,
   computeBestResponse,
   computeExploitability,
@@ -7,7 +8,10 @@ import {
   computeP1Ev,
   computeSymmetricEv,
   createGtoStrategy,
+  createP1BluffStrategy,
   evaluateHumanMove,
+  getSlide4OpponentStrategy,
+  runP1MonteCarlo,
   runSimulation,
 } from './kuhn';
 
@@ -103,5 +107,26 @@ describe('Kuhn Poker Exact Game Theory Engine', () => {
     expect(Math.abs(sim.gtoEmpiricalEv - sim.gtoTheoreticalEv)).toBeLessThan(0.03);
     expect(Math.abs(sim.brEmpiricalEv - sim.brTheoreticalEv)).toBeLessThan(0.03);
     expect(sim.brTheoreticalEv).toBeGreaterThan(sim.gtoTheoreticalEv);
+  });
+
+  test('Slide 4 P1 simulation: alpha = 1/3 is unique optimum against adaptive Best Response', () => {
+    const p1Nash = createP1BluffStrategy(1 / 3);
+    const brAtNash = getSlide4OpponentStrategy('best_response', p1Nash);
+    expect(computeP1Ev(p1Nash, brAtNash)).toBeCloseTo(NASH_P1_VALUE, 10);
+
+    const p1NoBluff = createP1BluffStrategy(0);
+    const brNoBluff = getSlide4OpponentStrategy('best_response', p1NoBluff);
+    expect(computeP1Ev(p1NoBluff, brNoBluff)).toBeCloseTo(-2 / 18, 10);
+
+    const p1AlwaysBluff = createP1BluffStrategy(1);
+    const brAlwaysBluff = getSlide4OpponentStrategy('best_response', p1AlwaysBluff);
+    expect(computeP1Ev(p1AlwaysBluff, brAlwaysBluff)).toBeCloseTo(-5 / 18, 10);
+  });
+
+  test('Slide 4 P1 Monte Carlo converges near -1/18 against GTO over 10,000 hands', () => {
+    const res = runP1MonteCarlo(1 / 3, 'gto', 10000, 2026);
+    expect(res.theoreticalEv).toBeCloseTo(-1 / 18, 10);
+    expect(Math.abs(res.empiricalEv - res.theoreticalEv)).toBeLessThan(0.04);
+    expect(res.points[res.points.length - 1].hand).toBe(10000);
   });
 });
