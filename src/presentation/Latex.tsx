@@ -29,7 +29,7 @@ export const Latex: React.FC<LatexProps> = ({
   if (block) {
     return (
       <div
-        className={`overflow-x-auto py-0.5 ${className}`}
+        className={`overflow-x-auto overflow-y-hidden py-1.5 ${className}`}
         dangerouslySetInnerHTML={{ __html: html }}
       />
     );

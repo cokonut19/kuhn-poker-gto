@@ -251,7 +251,7 @@ export const TransitionCue: React.FC<{ question: string }> = ({ question }) => (
 );
 
 interface FormulaBoxProps {
-  label?: string;
+  label?: React.ReactNode;
   tone?: Tone;
   children: React.ReactNode;
   className?: string;

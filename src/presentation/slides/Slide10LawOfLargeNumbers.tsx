@@ -188,7 +188,7 @@ const LlnConvergenceChart: React.FC = () => {
         textAnchor="middle"
         className="fill-[#b45309] text-[12px] font-semibold"
       >
-        ab ~2.300: sicher &lt; 0
+        ab ~2.300: 95-%-Bereich &lt; 0
       </text>
 
       {/* Landmark dots */}
@@ -205,7 +205,7 @@ const LlnConvergenceChart: React.FC = () => {
       ))}
 
       {/* Non-overlapping interval annotations */}
-      <text x={80} y={38} textAnchor="start" className="fill-[#0f766e] text-[12px] font-medium">
+      <text x={106} y={34} textAnchor="start" className="fill-[#0f766e] text-[12px] font-medium">
         n = 10: [−0,89 ; +0,78] (oft im Plus)
       </text>
       <text x={345} y={84} textAnchor="middle" className="fill-[#0f766e] text-[12px] font-medium">

@@ -162,7 +162,7 @@ export const Slide11Kelly: React.FC<{ step: number }> = ({ step }) => {
                     id: 'kelly-2',
                     content: (
                       <>
-                        Über <Latex tex="2f^*" /> schrumpft das Kapital langfristig{' '}
+                        Ab ca. <Latex tex="2f^*" /> schrumpft das Kapital langfristig{' '}
                         <strong>trotz Vorteil</strong>.
                       </>
                     ),

@@ -262,7 +262,6 @@ export const Slide14LiveBot: React.FC<{ step: number }> = () => {
   const humanTotal = records.reduce((sum, r) => sum + r.humanDelta, 0);
   const botTotal = -humanTotal;
   const lastBotDecision = hand.botDecisions[hand.botDecisions.length - 1];
-  const lastHumanEval = hand.humanEvaluations[hand.humanEvaluations.length - 1];
 
   const botHighlight = hand.finished
     ? hand.humanDelta < 0
@@ -373,7 +372,8 @@ export const Slide14LiveBot: React.FC<{ step: number }> = () => {
                       hand.humanDelta > 0 ? 'text-emerald-300' : 'text-rose-300'
                     }`}
                   >
-                    {formatSigned(hand.humanDelta)} Chips{' '}
+                    {formatSigned(hand.humanDelta)}{' '}
+                    {Math.abs(Math.round(hand.humanDelta)) === 1 ? 'Chip' : 'Chips'}{' '}
                     <span className="text-[12px] font-normal text-emerald-100/80">
                       ({isTerminalHistory(hand.history) && isShowdown(hand.history) ? 'Showdown' : 'Fold'})
                     </span>
@@ -425,7 +425,7 @@ export const Slide14LiveBot: React.FC<{ step: number }> = () => {
             <div className="flex items-center justify-between border-b border-[#e4e2dc] pb-2.5">
               <div>
                 <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#52525b]">
-                  Spielstand · {records.length} Hände
+                  Spielstand · {records.length} {records.length === 1 ? 'Hand' : 'Hände'}
                 </div>
               </div>
               <button
@@ -499,47 +499,58 @@ export const Slide14LiveBot: React.FC<{ step: number }> = () => {
                   </div>
                 ) : (
                   <>
-                    {lastBotDecision && (
-                      <div className="bg-white border border-[#e4e2dc] rounded-lg p-3 space-y-1">
-                        <div className="flex items-center justify-between">
+                    {hand.botDecisions.map((decision, idx) => (
+                      <div
+                        key={`bot-${decision.history}-${idx}`}
+                        className="bg-white border border-[#e4e2dc] rounded-lg p-3 space-y-1"
+                      >
+                        <div className="flex items-center justify-between gap-2">
                           <span className="font-semibold text-[#18181b]">
-                            Bot-Strategie ({CARD_NAME_DE[lastBotDecision.card]})
+                            Bot-Strategie ({CARD_NAME_DE[decision.card]}
+                            {hand.botDecisions.length > 1 ? ` · Zug ${idx + 1}` : ''})
                           </span>
-                          <span className="font-mono text-[12px] text-[#0f766e]">
-                            {lastBotDecision.formulaLabel}
+                          <span className="font-mono text-[11.5px] text-[#0f766e] text-right">
+                            {decision.formulaLabel}
                           </span>
                         </div>
                         <p className="text-[#52525b] leading-snug">
-                          {lastBotDecision.explanation}
+                          {decision.explanation}
                         </p>
                       </div>
-                    )}
+                    ))}
 
-                    {lastHumanEval && (
-                      <div className="bg-white border border-[#e4e2dc] rounded-lg p-3 space-y-1">
-                        <div className="flex items-center justify-between">
-                          <span className="font-semibold text-[#18181b]">Dein Zug</span>
+                    {hand.humanEvaluations.map((evItem, idx) => (
+                      <div
+                        key={`human-${evItem.history}-${idx}`}
+                        className="bg-white border border-[#e4e2dc] rounded-lg p-3 space-y-1"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-semibold text-[#18181b]">
+                            {hand.humanEvaluations.length > 1
+                              ? `Dein Zug ${idx + 1} (${ACTION_LABEL[evItem.chosenAction]})`
+                              : 'Dein Zug'}
+                          </span>
                           <span
                             className={`rounded px-2 py-0.5 text-[11px] font-semibold ${
-                              lastHumanEval.verdict === 'optimal'
+                              evItem.verdict === 'optimal'
                                 ? 'bg-[#edf7f5] text-[#0f766e]'
-                                : lastHumanEval.verdict === 'indifferent'
+                                : evItem.verdict === 'indifferent'
                                 ? 'bg-[#fdf6ea] text-[#b45309]'
                                 : 'bg-rose-50 text-rose-700'
                             }`}
                           >
-                            {lastHumanEval.verdict === 'optimal'
+                            {evItem.verdict === 'optimal'
                               ? 'Optimal'
-                              : lastHumanEval.verdict === 'indifferent'
+                              : evItem.verdict === 'indifferent'
                               ? 'Indifferent'
-                              : `EV-Verlust (${lastHumanEval.evLoss.toFixed(2).replace('.', ',')})`}
+                              : `EV-Verlust (${evItem.evLoss.toFixed(2).replace('.', ',')})`}
                           </span>
                         </div>
                         <p className="text-[#52525b] leading-snug">
-                          {lastHumanEval.explanation}
+                          {evItem.explanation}
                         </p>
                       </div>
-                    )}
+                    ))}
                   </>
                 )}
               </div>

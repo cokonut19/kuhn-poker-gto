@@ -62,7 +62,15 @@ export const Slide07Indifference: React.FC<{ step: number }> = ({ step }) => {
           }`}
         >
           <Reveal step={step} at={2}>
-            <FormulaBox tone="emerald" label="Gleichsetzen der Erwartungswerte & Auflösen nach α">
+            <FormulaBox
+              tone="emerald"
+              label={
+                <>
+                  Gleichsetzen der Erwartungswerte &amp; Auflösen nach{' '}
+                  <span className="normal-case">α</span>
+                </>
+              }
+            >
               <div className="space-y-1.5 text-[17px]">
                 <Latex
                   tex="E(\text{Call}) = E(\text{Fold}) = -1"
@@ -86,7 +94,7 @@ export const Slide07Indifference: React.FC<{ step: number }> = ({ step }) => {
                 Ergebnis in den Satz von Bayes einsetzen
               </h2>
 
-              <div className="space-y-2 text-[18px]">
+              <div className="space-y-3 text-[18px]">
                 <div className="flex justify-between items-center">
                   <Latex tex="P(K \mid \text{Bet}) =" />
                   <span className="font-semibold text-[#0f766e]">

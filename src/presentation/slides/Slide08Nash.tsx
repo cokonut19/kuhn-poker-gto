@@ -21,7 +21,7 @@ const P1_LINES: readonly StrategyLine[] = [
     symbolColor: 'text-[#18181b]',
     summary: (
       <>
-        In <strong>33 %</strong> (<Latex tex="\tfrac{1}{3}" />) bluffen (<em>Bet</em>), sonst{' '}
+        In <strong>33,3 %</strong> (<Latex tex="\tfrac{1}{3}" />) bluffen (<em>Bet</em>), sonst{' '}
         <em>Check</em>. Gegen Einsatz des Gegners immer <em>Fold</em>.
       </>
     ),
@@ -32,7 +32,7 @@ const P1_LINES: readonly StrategyLine[] = [
     symbolColor: 'text-[#dc2626]',
     summary: (
       <>
-        Immer zuerst abwarten (<em>Check</em>). Setzt Spieler 2 danach, in <strong>67 %</strong> (
+        Immer zuerst abwarten (<em>Check</em>). Setzt Spieler 2 danach, in <strong>66,7 %</strong> (
         <Latex tex="\tfrac{2}{3}" />) mitgehen (<em>Call</em>).
       </>
     ),
@@ -43,8 +43,8 @@ const P1_LINES: readonly StrategyLine[] = [
     symbolColor: 'text-[#18181b]',
     summary: (
       <>
-        In <strong>100 %</strong> der Fälle setzen (<em>Bet</em>) und bei Gegenwehr immer mitgehen (
-        <em>Call</em>).
+        In <strong>100 %</strong> der Fälle direkt setzen (<em>Bet</em>) — maximaler Value-Einsatz
+        mit der stärksten Karte.
       </>
     ),
   },
@@ -57,7 +57,7 @@ const P2_LINES: readonly StrategyLine[] = [
     symbolColor: 'text-[#18181b]',
     summary: (
       <>
-        Nach <em>Check</em> in <strong>33 %</strong> (<Latex tex="\tfrac{1}{3}" />) bluffen (
+        Nach <em>Check</em> in <strong>33,3 %</strong> (<Latex tex="\tfrac{1}{3}" />) bluffen (
         <em>Bet</em>). Nach <em>Bet</em> von S1 immer aufgeben (<em>Fold</em>).
       </>
     ),
@@ -69,7 +69,7 @@ const P2_LINES: readonly StrategyLine[] = [
     summary: (
       <>
         Nach <em>Check</em> ebenfalls <em>Check</em>. Nach <em>Bet</em> von S1 in{' '}
-        <strong>33 %</strong> (<Latex tex="\tfrac{1}{3}" />) mitgehen (<em>Call</em>).
+        <strong>33,3 %</strong> (<Latex tex="\tfrac{1}{3}" />) mitgehen (<em>Call</em>).
       </>
     ),
   },

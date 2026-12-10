@@ -45,9 +45,9 @@ export const Slide02GameTheoryIntro: React.FC<{ step: number }> = ({ step }) => 
         </Reveal>
 
         <Reveal step={step} at={2}>
-          <div className="border-t border-[#e4e2dc] pt-6 grid grid-cols-2 gap-10 items-stretch">
-            <div className="flex flex-col justify-between gap-6">
-              <div className="space-y-2.5">
+          <div className="border-t border-[#e4e2dc] pt-4 grid grid-cols-2 gap-10 items-stretch">
+            <div className="flex flex-col justify-between gap-4">
+              <div className="space-y-2">
                 <h3 className="font-serif text-[19px] font-semibold text-[#18181b]">
                   Vollständige Information (z. B. Schach)
                 </h3>
@@ -59,7 +59,7 @@ export const Slide02GameTheoryIntro: React.FC<{ step: number }> = ({ step }) => 
                 />
               </div>
               <div
-                className="h-[116px] flex items-center justify-center gap-8 text-[72px] leading-none text-[#18181b] select-none"
+                className="h-[92px] flex items-center justify-center gap-8 text-[62px] leading-none text-[#18181b] select-none"
                 aria-label="Schachsymbole: Läufer, Turm, Springer"
               >
                 <span>♗</span>
@@ -68,8 +68,8 @@ export const Slide02GameTheoryIntro: React.FC<{ step: number }> = ({ step }) => 
               </div>
             </div>
 
-            <div className="border-l border-[#e4e2dc] pl-10 flex flex-col justify-between gap-6">
-              <div className="space-y-2.5">
+            <div className="border-l border-[#e4e2dc] pl-10 flex flex-col justify-between gap-4">
+              <div className="space-y-2">
                 <h3 className="font-serif text-[19px] font-semibold text-[#b45309]">
                   Unvollständige Information (z. B. Poker)
                 </h3>
@@ -81,7 +81,7 @@ export const Slide02GameTheoryIntro: React.FC<{ step: number }> = ({ step }) => 
                 />
               </div>
               <div
-                className="h-[116px] flex items-center justify-center select-none"
+                className="h-[92px] flex items-center justify-center select-none"
                 aria-label="Drei gefächerte Pokerkarten: Bube, Dame, König"
               >
                 <div className="-rotate-[16deg] translate-y-2 translate-x-5 z-10 shadow-md rounded-lg">

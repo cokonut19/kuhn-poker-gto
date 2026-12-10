@@ -99,6 +99,13 @@ describe('Kuhn Poker Exact Game Theory Engine', () => {
     const evalKCall = evaluateHumanMove(gto, 'B', 'K', 'call', 1 / 6);
     expect(evalKCall.verdict).toBe('optimal');
     expect(evalKCall.evLoss).toBeCloseTo(0, 10);
+
+    // At alpha = 1/3, checking K at root has equal EV against GTO P2, and must not claim "mischt man hier (0 %)"
+    const gtoThird = createGtoStrategy(1 / 3);
+    const evalKCheckThird = evaluateHumanMove(gtoThird, '', 'K', 'check', 1 / 3);
+    expect(evalKCheckThird.verdict).toBe('indifferent');
+    expect(evalKCheckThird.explanation).not.toContain('mischt man hier');
+    expect(evalKCheckThird.explanation).toContain('100 % Bet');
   });
 
   test('Monte Carlo simulation converges close to theoretical EV over 20,000 hands', () => {

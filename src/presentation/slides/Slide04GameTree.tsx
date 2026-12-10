@@ -32,7 +32,7 @@ export const Slide04GameTree: React.FC<{ step: number }> = ({ step }) => {
             <text x="166" y="166" className="fill-[#18181b] text-[18px] font-medium">
               Check
             </text>
-            <text x="155" y="355" className="fill-[#18181b] text-[18px] font-medium">
+            <text x="136" y="362" className="fill-[#18181b] text-[18px] font-medium">
               Bet (+1)
             </text>
 

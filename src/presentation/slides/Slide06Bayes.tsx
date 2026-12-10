@@ -14,7 +14,7 @@ export const Slide06Bayes: React.FC<{ step: number }> = ({ step }) => {
   return (
     <SlideFrame subtitle="Wahrscheinlichkeiten durch neue Information aktualisieren">
       <div className="flex-1 min-h-0 flex flex-col justify-evenly">
-        {/* Step 1: Centered (diagram + centered bullets below) when solo at step 1; shifts to upper-third side-by-side at step >= 2 */}
+        {/* Step 1: Centered (diagram + centered bullets below) when solo at step 1; shifts to consistent 2-col grid at step >= 2 */}
         <Reveal
           step={step}
           at={1}
@@ -24,10 +24,10 @@ export const Slide06Bayes: React.FC<{ step: number }> = ({ step }) => {
             className={`transition-all duration-300 ${
               isSoloStep1
                 ? 'flex flex-col items-center gap-6'
-                : 'flex flex-row items-center gap-8'
+                : 'grid grid-cols-[1.18fr_1fr] gap-10 items-center'
             }`}
           >
-            <div className="flex items-center justify-center gap-5 shrink-0">
+            <div className="flex items-center justify-center gap-5">
               <CardBadge hidden label="Spieler 1" size="lg" />
 
               <div className="flex flex-col items-center gap-1 px-2 pb-5">
@@ -84,7 +84,7 @@ export const Slide06Bayes: React.FC<{ step: number }> = ({ step }) => {
               className={
                 isSoloStep1
                   ? 'w-fit mx-auto'
-                  : 'flex-1 border-l border-[#e4e2dc] pl-8'
+                  : 'border-l border-[#e4e2dc] pl-10'
               }
             >
               <BulletList
@@ -122,22 +122,25 @@ export const Slide06Bayes: React.FC<{ step: number }> = ({ step }) => {
           </div>
         </Reveal>
 
-        {/* Step 2: Unified Unboxed Bayes Derivation (P(K|Bet) + P(J|Bet) together) */}
+        {/* Step 2: Matching 2-column grid (aligned divider with Step 1) */}
         <Reveal step={step} at={2} collapse>
-          <div className="border-t border-[#e4e2dc] pt-4 grid grid-cols-[1.4fr_0.8fr] gap-8 items-center">
-            <div className="space-y-2">
-              <h2 className="font-serif text-[18px] font-semibold text-[#0f766e]">
+          <div className="border-t border-[#e4e2dc] pt-4 grid grid-cols-[1.18fr_1fr] gap-10 items-center">
+            <div className="bg-[#edf7f5] border border-[#c4e3dc] border-l-4 border-l-[#0f766e] rounded-r-md px-5 py-3">
+              <div className="text-[11px] font-sans font-semibold uppercase tracking-[0.14em] text-[#0f766e] mb-1">
                 Satz von Bayes · Wie wahrscheinlich ist König bzw. Bube?
-              </h2>
-              <div className="text-[17px] text-[#18181b]">
+              </div>
+              <div className="text-[15.5px] text-[#18181b]">
                 <Latex
-                  tex="\begin{aligned} P(K \mid \text{Bet}) &= \frac{P(\text{Bet} \mid K) \cdot P(K)}{P(\text{Bet} \mid K) \cdot P(K) + P(\text{Bet} \mid J) \cdot P(J)} = \frac{1 \cdot \frac{1}{2}}{1 \cdot \frac{1}{2} + \alpha \cdot \frac{1}{2}} = \frac{1}{1 + \alpha} \\[6pt] P(J \mid \text{Bet}) &= 1 - P(K \mid \text{Bet}) = 1 - \frac{1}{1 + \alpha} = \frac{\alpha}{1 + \alpha} \end{aligned}"
+                  tex="\begin{aligned} P(K \mid \text{Bet}) &= \frac{P(\text{Bet} \mid K) \cdot P(K)}{P(\text{Bet} \mid K) \cdot P(K) + P(\text{Bet} \mid J) \cdot P(J)} \\[6pt] &= \frac{1 \cdot \frac{1}{2}}{1 \cdot \frac{1}{2} + \alpha \cdot \frac{1}{2}} = \frac{1}{1 + \alpha} \\[8pt] P(J \mid \text{Bet}) &= 1 - \frac{1}{1 + \alpha} = \frac{1 + \alpha}{1 + \alpha} - \frac{1}{1 + \alpha} = \frac{\alpha}{1 + \alpha} \end{aligned}"
                   block
                 />
               </div>
             </div>
 
-            <div className="border-l border-[#e4e2dc] pl-8">
+            <div className="border-l border-[#e4e2dc] pl-10 space-y-2.5">
+              <h2 className="font-serif text-[18px] font-semibold text-[#18181b]">
+                Aufbau der Formel
+              </h2>
               <BulletList
                 size="sm"
                 items={[
@@ -155,6 +158,16 @@ export const Slide06Bayes: React.FC<{ step: number }> = ({ step }) => {
                       <>
                         <strong>Nenner:</strong> Alle Fälle, in denen S1 überhaupt setzt (König +
                         Bluff).
+                      </>
+                    ),
+                  },
+                  {
+                    id: 'bayes-comp',
+                    content: (
+                      <>
+                        <strong>Gegenwahrscheinlichkeit:</strong> Erweitern von{' '}
+                        <Latex tex="1 = \tfrac{1+\alpha}{1+\alpha}" /> ergibt im Zähler{' '}
+                        <Latex tex="(1+\alpha) - 1 = \alpha" />.
                       </>
                     ),
                   },

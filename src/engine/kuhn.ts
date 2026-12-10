@@ -445,7 +445,9 @@ export function getGtoFormulaLabel(
   if (history === '') {
     if (card === 'J') return `Bet = α (${pct(alpha)}) · Bluff`;
     if (card === 'Q') return `Check = 100% · Pot-Kontrolle`;
-    return `Bet = 3α (${pct(3 * alpha)}) · Value / Slowplay`;
+    return alpha >= 1 / 3 - 1e-6
+      ? `Bet = 3α (100,0%) · Reiner Value`
+      : `Bet = 3α (${pct(3 * alpha)}) · Value / Slowplay`;
   }
   if (history === 'CB') {
     if (card === 'J') return `Fold = 100% · Kein Bluff-Catcher`;
@@ -493,9 +495,13 @@ export function sampleBotAction(
   } else {
     explanation = `Gemischte Strategie mit ${cardDe}: ${actionNameDe(aggressiveAction)} zu ${(
       aggressiveProb * 100
-    ).toFixed(1)}% / ${actionNameDe(passiveAction)} zu ${(passiveProb * 100).toFixed(
-      1
-    )}%. Zufallszahl u = ${roll.toFixed(2)} → ${actionNameDe(chosenAction)}.`;
+    )
+      .toFixed(1)
+      .replace('.', ',')}% / ${actionNameDe(passiveAction)} zu ${(passiveProb * 100)
+      .toFixed(1)
+      .replace('.', ',')}%. Zufallszahl u = ${roll
+      .toFixed(2)
+      .replace('.', ',')} → ${actionNameDe(chosenAction)}.`;
   }
 
   return {
@@ -614,19 +620,34 @@ export function evaluateHumanMove(
   let verdict: HumanMoveEvaluation['verdict'];
   let explanation: string;
 
-  const fmt = (v: number) => `${v >= 0 ? '+' : ''}${v.toFixed(2)}`;
+  const fmt = (v: number) => {
+    const clean = Math.abs(v) < 1e-9 ? 0 : v;
+    return `${clean > 0 ? '+' : clean < 0 ? '−' : ''}${Math.abs(clean)
+      .toFixed(2)
+      .replace('.', ',')}`;
+  };
   const actLabel = (a: Action) =>
     a === 'bet' ? 'Bet' : a === 'check' ? 'Check' : a === 'call' ? 'Call' : 'Fold';
 
   if (diff < 1e-6) {
     verdict = 'indifferent';
+    const equilibriumHint =
+      gtoProbForChosen >= 0.999
+        ? `Im gewählten Gleichgewicht spielt man hier zu 100 % ${actLabel(
+            chosenAction
+          )}, um nicht ausnutzbar zu sein.`
+        : gtoProbForChosen <= 0.001
+        ? `Im gewählten Gleichgewicht spielt man hier stattdessen zu 100 % ${actLabel(
+            alternativeAction
+          )}, um nicht ausnutzbar zu sein.`
+        : `Im Nash-Gleichgewicht mischt man hier (${Math.round(
+            gtoProbForChosen * 100
+          )} % für ${actLabel(chosenAction)}).`;
     explanation = `Indifferenzpunkt! Gegen den GTO-Bot haben ${actLabel(
       chosenAction
     )} (${fmt(chosenEv)}) und ${actLabel(alternativeAction)} (${fmt(
       altEv
-    )}) exakt denselben Erwartungswert. Im Nash-Gleichgewicht mischt man hier (${Math.round(
-      gtoProbForChosen * 100
-    )}% für ${actLabel(chosenAction)}).`;
+    )}) exakt denselben Erwartungswert. ${equilibriumHint}`;
   } else if (evLoss < 1e-6) {
     verdict = 'optimal';
     explanation = `Optimal gespielt! ${actLabel(chosenAction)} erzielt ${fmt(
@@ -634,9 +655,9 @@ export function evaluateHumanMove(
     )} Chips EV vs. ${fmt(altEv)} für ${actLabel(alternativeAction)}.`;
   } else {
     verdict = 'suboptimal';
-    explanation = `Suboptimaler Zug (EV-Verlust: −${evLoss.toFixed(
-      2
-    )} Chips). ${actLabel(alternativeAction)} hätte ${fmt(
+    explanation = `Suboptimaler Zug (EV-Verlust: −${evLoss
+      .toFixed(2)
+      .replace('.', ',')} Chips). ${actLabel(alternativeAction)} hätte ${fmt(
       altEv
     )} statt ${fmt(chosenEv)} gebracht.`;
   }

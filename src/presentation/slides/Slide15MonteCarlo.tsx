@@ -51,7 +51,7 @@ export const Slide15MonteCarlo: React.FC<{ step: number }> = () => {
     setSeed((s) => (s * 1664525 + 1013904223) >>> 0);
   };
 
-  const isNashAlpha = Math.abs(alpha - 1 / 3) < 0.008;
+  const isNashAlpha = Math.abs(alpha - 1 / 3) < 0.001;
   const deltaToNash = sim.theoreticalEv - NASH_P1_VALUE;
   const visibleCount = Math.max(2, Math.round(animProgress * sim.points.length));
 
@@ -135,7 +135,7 @@ export const Slide15MonteCarlo: React.FC<{ step: number }> = () => {
               </span>
               <span className="inline-flex items-center gap-1.5 text-[#0f766e] font-medium">
                 <span className="w-4 h-0 border-t-2 border-dashed border-[#0f766e] inline-block" />
-                Optimum (−1/18)
+                Nash-Wert (−1/18)
               </span>
               {Math.abs(sim.theoreticalEv - NASH_P1_VALUE) > 0.002 && (
                 <span className="inline-flex items-center gap-1.5 text-[#b45309] font-medium">
@@ -176,7 +176,7 @@ export const Slide15MonteCarlo: React.FC<{ step: number }> = () => {
 
           <div className="bg-[#f3f1ec] border border-[#e4e2dc] rounded-lg px-3.5 py-2">
             <div className="text-[11px] uppercase tracking-[0.11em] text-[#52525b]">
-              Abstand zu Optimum
+              Differenz zu Nash (−1/18)
             </div>
             <div
               className={`font-mono text-[18px] font-semibold tabular-nums ${
@@ -283,7 +283,10 @@ const LightMonteCarloChart: React.FC<LightMonteCarloChartProps> = ({
               textAnchor="end"
               className="fill-[#52525b] text-[12px] font-mono"
             >
-              {`${val > 0 ? '+' : ''}${val.toFixed(2).replace('.', ',')}`}
+              {(() => {
+                const cleanVal = Math.abs(val) < 0.005 ? 0 : val;
+                return `${cleanVal > 0 ? '+' : ''}${cleanVal.toFixed(2).replace('.', ',')}`;
+              })()}
             </text>
           </g>
         );

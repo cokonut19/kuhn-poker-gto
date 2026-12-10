@@ -107,6 +107,7 @@ export const PRESENTATION_SLIDES: readonly SlideDefinition[] = [
       'Links oben zuerst die drei Buchstaben erklären: P(K)=1/2 ist die Startchance vor dem Zug; P(Bet|K)=1 heißt „mit König setzt er sicher“; α ist seine Bluff-Rate mit dem Buben.',
       'Der Bruch beim Satz von Bayes heißt schlicht: (Günstige Fälle) geteilt durch (alle Fälle, in denen überhaupt gesetzt wird).',
       'Weil der Faktor 1/2 in jedem Term steht, kürzt er sich einfach weg — übrig bleibt 1 / (1 + α).',
+      'Für den Buben nutzt man die Gegenwahrscheinlichkeit 1 − 1/(1+α): Schreibt man 1 als (1+α)/(1+α), bleibt im Zähler (1+α) − 1 = α, also α / (1+α).',
     ],
     transition:
       'Jetzt wissen wir, wie die Bluff-Rate α die Wahrscheinlichkeit für einen König verschiebt. Die entscheidende Frage lautet also: Wie groß sollte Spieler 1 dieses α genau wählen?',
@@ -156,7 +157,7 @@ export const PRESENTATION_SLIDES: readonly SlideDefinition[] = [
     notes: [
       'John von Neumann bewies schon 1928 für Nullsummenspiele: Man kann sich gegen den stärksten denkbaren Gegner optimal absichern.',
       'Die Vergleichstabelle beweist das konkret: Wer nie blufft oder immer blufft, wird gnadenlos ausgenutzt (−2/18 bzw. −5/18).',
-      'Nur α* = 1/3 hält den Verlust auf dem Minimum von −1/18 — und wechselt man nach jeder Hand die Position, ist das Spiel komplett fair (Wert 0).',
+      'Nur α* = 1/3 begrenzt den Verlust auf −1/18 — und wechselt man nach jeder Hand die Position, ist das Spiel komplett fair (Wert 0).',
     ],
     formulaGuide: [
       'σ₁ und σ₂ stehen einfach für die gewählten Strategien von Spieler 1 und Spieler 2.',
@@ -178,7 +179,7 @@ export const PRESENTATION_SLIDES: readonly SlideDefinition[] = [
     ],
     formulaGuide: [
       '∅ₙ ist einfach unser eigener Chip-Durchschnitt nach n gespielten Händen; μ ist der theoretische Erwartungswert.',
-      'Für die Mindest-Stichprobe setzt man 1,96 · σ / √n < |μ| und löst nach n auf: n ≥ (1,96 · 1,353 / 0,0556)² ≈ 2.279 Hände.',
+      'Für die Mindest-Stichprobe setzt man 1,96 · σ / √n < |μ| und löst mit den exakten Brüchen σ = √593/18 und |μ| = 1/18 nach n auf: n ≥ 1,96² · 593 ≈ 2.279 Hände.',
     ],
     transition:
       'Gut, wir haben jetzt also eine mathematisch optimale Strategie mit langfristigem Vorteil — aber wie gehen wir sicher, dass wir nicht schon durch eine einzige schlechte Runde oder Pechsträhne bankrott gehen?',
