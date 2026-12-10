@@ -4,13 +4,7 @@ import { CardBadge, FormulaBox, Reveal, SlideFrame } from '../SlidePrimitives';
 
 export const Slide05Bayes: React.FC<{ step: number }> = ({ step }) => {
   return (
-    <SlideFrame
-      slideNumber={5}
-      totalSlides={11}
-      section="Prinzip 2 · Bedingte Wahrscheinlichkeit"
-      title="Satz von Bayes: Information aus Aktionen"
-      subtitle="Wahrscheinlichkeiten aktualisieren"
-    >
+    <SlideFrame subtitle="Wahrscheinlichkeiten aktualisieren">
       <div className="space-y-6">
         {/* Step 1: Situation + Prior */}
         <Reveal step={step} at={1}>
@@ -77,9 +71,9 @@ export const Slide05Bayes: React.FC<{ step: number }> = ({ step }) => {
         <Reveal step={step} at={3}>
           <FormulaBox tone="emerald" label="Satz von Bayes · A-posteriori-Wahrscheinlichkeiten">
             <div className="grid grid-cols-[1.25fr_0.9fr] gap-8 items-center py-1">
-              <div className="text-[20px]">
+              <div className="text-[18px]">
                 <Latex
-                  tex="P(K \mid \text{Bet}) = \frac{P(\text{Bet} \mid K)\cdot P(K)}{P(\text{Bet} \mid K)\cdot P(K) + P(\text{Bet} \mid J)\cdot P(J)} = \frac{1 \cdot \frac{1}{2}}{1 \cdot \frac{1}{2} + \alpha \cdot \frac{1}{2}} = \frac{1}{1+\alpha}"
+                  tex="\begin{aligned} P(K \mid \text{Bet}) &= \frac{P(\text{Bet} \mid K)\cdot P(K)}{P(\text{Bet} \mid K)\cdot P(K) + P(\text{Bet} \mid J)\cdot P(J)} \\[6pt] &= \frac{1 \cdot \frac{1}{2}}{1 \cdot \frac{1}{2} + \alpha \cdot \frac{1}{2}} = \frac{1}{1+\alpha} \end{aligned}"
                   block
                 />
               </div>

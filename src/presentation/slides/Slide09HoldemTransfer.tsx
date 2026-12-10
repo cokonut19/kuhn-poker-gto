@@ -28,13 +28,7 @@ const SIZING_ROWS = [
 
 export const Slide09HoldemTransfer: React.FC<{ step: number }> = ({ step }) => {
   return (
-    <SlideFrame
-      slideNumber={9}
-      totalSlides={11}
-      section="Prinzip 5 · Transfer in echtes Poker"
-      title="Texas Hold'em am River: Pot Odds & MDF"
-      subtitle="Identische Indifferenz-Mathematik für beliebige Einsätze"
-    >
+    <SlideFrame subtitle="Identische Indifferenz-Mathematik für beliebige Einsätze">
       <div className="space-y-5">
         {/* Step 1: Context */}
         <Reveal step={step} at={1}>

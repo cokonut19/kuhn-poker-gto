@@ -11,7 +11,7 @@
     margin: 0;
     padding: 0;
     background-color: #1c1e22;
-    color: #18181b;
+    color: #f4f4f5;
     -webkit-tap-highlight-color: transparent;
     overscroll-behavior: none;
   }
@@ -23,8 +23,8 @@
   font-size: 1.04em;
 }
 
-.katex-display {
-  margin: 0.15em 0 !important;
+.slide-canvas .katex-display {
+  margin: 0.15em 0;
 }
 
 /* Clean mathematical serif fallback */

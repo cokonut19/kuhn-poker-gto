@@ -10,6 +10,7 @@ import {
 } from './presentation/navigation';
 import { NotesOverlay } from './presentation/NotesOverlay';
 import { OverviewModal } from './presentation/OverviewModal';
+import { SlideMetaProvider } from './presentation/SlidePrimitives';
 import { SlideStage } from './presentation/SlideStage';
 import { PRESENTATION_SLIDES } from './presentation/slides';
 
@@ -106,7 +107,11 @@ export const App: React.FC = () => {
 
       if (e.key === 'g' || e.key === 'G') {
         e.preventDefault();
-        setOverviewOpen((v) => !v);
+        setOverviewOpen((v) => {
+          const next = !v;
+          if (next) setNotesOpen(false);
+          return next;
+        });
         return;
       }
 
@@ -176,12 +181,27 @@ export const App: React.FC = () => {
         isFullscreen={isFullscreen}
         onAdvance={handleAdvance}
         onRetreat={handleRetreat}
-        onToggleOverview={() => setOverviewOpen((v) => !v)}
+        onToggleOverview={() =>
+          setOverviewOpen((v) => {
+            const next = !v;
+            if (next) setNotesOpen(false);
+            return next;
+          })
+        }
         onToggleNotes={() => setNotesOpen((v) => !v)}
         onToggleFullscreen={toggleFullscreen}
         notesOpen={notesOpen}
       >
-        <SlideComponent step={nav.step} />
+        <SlideMetaProvider
+          value={{
+            slideNumber: nav.slideIndex + 1,
+            totalSlides: PRESENTATION_SLIDES.length,
+            section: currentSlide.section,
+            title: currentSlide.title,
+          }}
+        >
+          <SlideComponent step={nav.step} />
+        </SlideMetaProvider>
       </SlideStage>
 
       <OverviewModal

@@ -4,13 +4,7 @@ import { FormulaBox, Reveal, SlideFrame } from '../SlidePrimitives';
 
 export const Slide06Indifference: React.FC<{ step: number }> = ({ step }) => {
   return (
-    <SlideFrame
-      slideNumber={6}
-      totalSlides={11}
-      section="Prinzip 3a · Herleitung der Bluff-Rate"
-      title="Indifferenzprinzip: Warum α* = 1/3?"
-      subtitle="Spieler 2 hält die Dame (Q)"
-    >
+    <SlideFrame subtitle="Spieler 2 hält die Dame (Q)">
       <div className="grid grid-cols-[1.2fr_1fr] gap-8 items-start">
         {/* Left: 4-Step Proof */}
         <div className="space-y-4">

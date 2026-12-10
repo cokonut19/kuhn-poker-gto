@@ -13,13 +13,7 @@ const DEAL_ROWS = [
 
 export const Slide04ExpectedValue: React.FC<{ step: number }> = ({ step }) => {
   return (
-    <SlideFrame
-      slideNumber={4}
-      totalSlides={11}
-      section="Prinzip 1 · Stochastik"
-      title="Erwartungswert im Entscheidungsbaum"
-      subtitle="Bewertung unter Unsicherheit"
-    >
+    <SlideFrame subtitle="Bewertung unter Unsicherheit">
       <div className="grid grid-cols-[1fr_1.15fr] gap-10 items-center">
         {/* Left: Formula + Connection to Game Tree */}
         <div className="space-y-5">

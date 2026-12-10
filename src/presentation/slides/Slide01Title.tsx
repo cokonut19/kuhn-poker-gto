@@ -1,5 +1,5 @@
 import React from 'react';
-import { CardBadge } from '../SlidePrimitives';
+import { CardBadge, SlideCanvas } from '../SlidePrimitives';
 
 export const Slide01Title: React.FC<{ step: number }> = () => {
   const chain = [
@@ -12,7 +12,7 @@ export const Slide01Title: React.FC<{ step: number }> = () => {
   ];
 
   return (
-    <div className="w-[1280px] h-[720px] bg-[#faf9f6] text-[#18181b] flex flex-col justify-between px-20 py-14 relative select-none overflow-hidden">
+    <SlideCanvas className="justify-between px-20 py-14">
       {/* Top Meta Bar */}
       <div className="flex items-center justify-between text-[12px] font-sans font-semibold uppercase tracking-[0.18em] text-[#0f766e]">
         <span>Mathematik-Leistungskurs</span>
@@ -53,6 +53,6 @@ export const Slide01Title: React.FC<{ step: number }> = () => {
           </span>
         ))}
       </div>
-    </div>
+    </SlideCanvas>
   );
 };

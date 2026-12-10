@@ -45,8 +45,8 @@ export const NotesOverlay: React.FC<NotesOverlayProps> = ({
       </div>
 
       <ul className="mt-2.5 space-y-1.5 text-[13px] leading-relaxed text-[#27272a] list-disc pl-4">
-        {slide.notes.map((note, idx) => (
-          <li key={idx}>{note}</li>
+        {slide.notes.map((note) => (
+          <li key={note}>{note}</li>
         ))}
       </ul>
     </aside>

@@ -1,27 +1,66 @@
-import React from 'react';
+import React, { createContext, useContext } from 'react';
 
-interface SlideFrameProps {
+export type Tone = 'emerald' | 'gold' | 'neutral';
+
+export interface SlideMeta {
   slideNumber: number;
   totalSlides: number;
   section: string;
   title: string;
+}
+
+const SlideMetaContext = createContext<SlideMeta>({
+  slideNumber: 1,
+  totalSlides: 1,
+  section: '',
+  title: '',
+});
+
+export const SlideMetaProvider: React.FC<{
+  value: SlideMeta;
+  children: React.ReactNode;
+}> = ({ value, children }) => (
+  <SlideMetaContext.Provider value={value}>
+    {children}
+  </SlideMetaContext.Provider>
+);
+
+interface SlideCanvasProps {
+  children: React.ReactNode;
+  className?: string;
+}
+
+/**
+ * Shared 1280x720 warm Beamer slide surface used by both cover and content slides.
+ */
+export const SlideCanvas: React.FC<SlideCanvasProps> = ({
+  children,
+  className = '',
+}) => (
+  <div
+    className={`slide-canvas w-[1280px] h-[720px] bg-[#faf9f6] text-[#18181b] flex flex-col relative select-none overflow-hidden ${className}`}
+  >
+    {children}
+  </div>
+);
+
+interface SlideFrameProps {
   subtitle?: string;
   children: React.ReactNode;
 }
 
 /**
- * Fixed 1280x720 LaTeX-Beamer / Keynote slide canvas with clean header and footer.
+ * Standard 1280x720 LaTeX-Beamer / Keynote slide layout reading slide metadata from context.
  */
 export const SlideFrame: React.FC<SlideFrameProps> = ({
-  slideNumber,
-  totalSlides,
-  section,
-  title,
   subtitle,
   children,
 }) => {
+  const { slideNumber, totalSlides, section, title } =
+    useContext(SlideMetaContext);
+
   return (
-    <div className="w-[1280px] h-[720px] bg-[#faf9f6] text-[#18181b] flex flex-col px-16 pt-11 pb-8 relative select-none overflow-hidden">
+    <SlideCanvas className="px-16 pt-11 pb-8">
       {/* Header */}
       <header className="shrink-0 border-b border-[#e4e2dc] pb-4">
         <div className="text-[11px] font-sans font-semibold uppercase tracking-[0.16em] text-[#0f766e]">
@@ -51,7 +90,7 @@ export const SlideFrame: React.FC<SlideFrameProps> = ({
           {slideNumber} / {totalSlides}
         </span>
       </footer>
-    </div>
+    </SlideCanvas>
   );
 };
 
@@ -60,7 +99,6 @@ interface RevealProps {
   at: number;
   children: React.ReactNode;
   className?: string;
-  inline?: boolean;
 }
 
 /**
@@ -71,36 +109,33 @@ export const Reveal: React.FC<RevealProps> = ({
   at,
   children,
   className = '',
-  inline = false,
 }) => {
   const visible = step >= at;
-  const stateClass = visible ? 'reveal-visible' : 'reveal-hidden';
-  if (inline) {
-    return (
-      <span className={`inline-block reveal-fragment ${stateClass} ${className}`}>
-        {children}
-      </span>
-    );
-  }
   return (
-    <div className={`reveal-fragment ${stateClass} ${className}`}>{children}</div>
+    <div
+      className={`reveal-fragment ${
+        visible ? 'reveal-visible' : 'reveal-hidden'
+      } ${className}`}
+    >
+      {children}
+    </div>
   );
 };
 
 interface FormulaBoxProps {
   label?: string;
-  tone?: 'emerald' | 'gold' | 'neutral';
+  tone?: Tone;
   children: React.ReactNode;
   className?: string;
 }
 
-const TONE_STYLES: Record<'emerald' | 'gold' | 'neutral', string> = {
+const TONE_STYLES: Record<Tone, string> = {
   emerald: 'bg-[#edf7f5] border-[#c4e3dc] border-l-[#0f766e]',
   gold: 'bg-[#fdf6ea] border-[#ead7b0] border-l-[#b45309]',
   neutral: 'bg-[#f3f1ec] border-[#e4e2dc] border-l-[#3f3f46]',
 };
 
-const LABEL_STYLES: Record<'emerald' | 'gold' | 'neutral', string> = {
+const LABEL_STYLES: Record<Tone, string> = {
   emerald: 'text-[#0f766e]',
   gold: 'text-[#b45309]',
   neutral: 'text-[#52525b]',
@@ -132,11 +167,11 @@ export const FormulaBox: React.FC<FormulaBoxProps> = ({
 interface CardBadgeProps {
   card: 'J' | 'Q' | 'K';
   label?: string;
-  accent?: 'emerald' | 'gold' | 'neutral';
+  accent?: Tone;
   size?: 'sm' | 'md' | 'lg';
 }
 
-const CARD_RING: Record<'emerald' | 'gold' | 'neutral', string> = {
+const CARD_RING: Record<Tone, string> = {
   emerald: 'border-[#0f766e] text-[#0f766e] bg-[#edf7f5]',
   gold: 'border-[#b45309] text-[#b45309] bg-[#fdf6ea]',
   neutral: 'border-[#d4d1c8] text-[#18181b] bg-white',

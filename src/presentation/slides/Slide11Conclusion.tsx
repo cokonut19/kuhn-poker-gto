@@ -43,12 +43,7 @@ const CHAIN_ROWS = [
 
 export const Slide11Conclusion: React.FC<{ step: number }> = ({ step }) => {
   return (
-    <SlideFrame
-      slideNumber={11}
-      totalSlides={11}
-      section="Fazit & Zusammenfassung"
-      title="Die mathematische Herleitungskette im Überblick"
-    >
+    <SlideFrame>
       <div className="space-y-5">
         <Reveal step={step} at={1}>
           <table className="booktabs-table text-[15px]">

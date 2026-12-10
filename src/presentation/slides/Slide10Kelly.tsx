@@ -11,13 +11,7 @@ const KELLY_ROWS = [
 
 export const Slide10Kelly: React.FC<{ step: number }> = ({ step }) => {
   return (
-    <SlideFrame
-      slideNumber={10}
-      totalSlides={11}
-      section="Ausblick · Kapital-Management"
-      title="Kelly-Kriterium: Von der Spieltheorie an die Börse"
-      subtitle="John L. Kelly Jr. (1956)"
-    >
+    <SlideFrame subtitle="John L. Kelly Jr. (1956)">
       <div className="space-y-5">
         {/* Step 1: Bridge */}
         <Reveal step={step} at={1}>
@@ -33,8 +27,8 @@ export const Slide10Kelly: React.FC<{ step: number }> = ({ step }) => {
         <Reveal step={step} at={2}>
           <FormulaBox tone="emerald" label="Maximierung des logarithmischen Wachstums g(f)">
             <div className="grid grid-cols-[1fr_1.1fr] gap-8 items-center">
-              <div className="text-[22px] text-center">
-                <Latex tex="f^* = \frac{b \cdot p - q}{b}" block />
+              <div className="text-[20px] text-center">
+                <Latex tex="f^* = \max\!\left(0,\; \frac{b \cdot p - q}{b}\right)" block />
               </div>
               <div className="border-l border-[#b7dfd8] pl-6 text-[15px] text-[#27272a] space-y-1">
                 <div>

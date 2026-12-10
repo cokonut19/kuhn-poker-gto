@@ -11,13 +11,7 @@ const LLN_ROWS = [
 
 export const Slide08LawOfLargeNumbers: React.FC<{ step: number }> = ({ step }) => {
   return (
-    <SlideFrame
-      slideNumber={8}
-      totalSlides={11}
-      section="Prinzip 4 · Asymptotik & Varianz"
-      title="Gesetz der großen Zahlen: Zufall vs. Strategie"
-      subtitle="Warum eine einzelne Hand nichts beweist"
-    >
+    <SlideFrame subtitle="Warum eine einzelne Hand nichts beweist">
       <div className="space-y-6">
         {/* Step 1: Formula */}
         <Reveal step={step} at={1}>

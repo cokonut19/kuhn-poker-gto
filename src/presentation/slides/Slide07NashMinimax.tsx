@@ -4,20 +4,14 @@ import { FormulaBox, Reveal, SlideFrame } from '../SlidePrimitives';
 
 export const Slide07NashMinimax: React.FC<{ step: number }> = ({ step }) => {
   return (
-    <SlideFrame
-      slideNumber={7}
-      totalSlides={11}
-      section="Prinzip 3b · Spieltheorie"
-      title="Nash-Gleichgewicht & Minimax-Optimalität"
-      subtitle="Vollständige Lösung (Kuhn, 1950)"
-    >
+    <SlideFrame subtitle="Vollständige Lösung (Kuhn, 1950)">
       <div className="space-y-6">
         {/* Step 1: Complete Strategy Booktabs Table */}
         <Reveal step={step} at={1}>
           <div className="grid grid-cols-2 gap-8">
             <div>
               <div className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0f766e] mb-2">
-                Spieler 1 · Gleichgewichts-Familie (α = 1/3)
+                Spieler 1 · Gleichgewicht für α = 1/3 (Familie α ∈ [0, 1/3])
               </div>
               <table className="booktabs-table text-[15px]">
                 <thead>

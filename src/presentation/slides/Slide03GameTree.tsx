@@ -7,13 +7,7 @@ export const Slide03GameTree: React.FC<{ step: number }> = ({ step }) => {
   const showLeaves = step >= 2;
 
   return (
-    <SlideFrame
-      slideNumber={3}
-      totalSlides={11}
-      section="Spielmodellierung · Extensivform"
-      title="Der vollständige Spielbaum"
-      subtitle="Alle 5 möglichen Spielverläufe"
-    >
+    <SlideFrame subtitle="Alle 5 möglichen Spielverläufe">
       <div className="flex flex-col gap-5 items-center">
         {/* Crisp Light-Mode SVG Game Tree */}
         <div className="w-full bg-white border border-[#e4e2dc] rounded-lg px-6 py-4">

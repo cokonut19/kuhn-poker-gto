@@ -78,7 +78,10 @@ export const SlideStage: React.FC<SlideStageProps> = ({
       ref={containerRef}
       className="relative w-full h-full bg-[#1c1e22] flex items-center justify-center overflow-hidden"
       onMouseMove={(e) => {
-        const nearBottom = window.innerHeight - e.clientY < 88;
+        const bottom =
+          containerRef.current?.getBoundingClientRect().bottom ??
+          window.innerHeight;
+        const nearBottom = bottom - e.clientY < 88;
         if (nearBottom !== controlsVisible) {
           setControlsVisible(nearBottom);
         }

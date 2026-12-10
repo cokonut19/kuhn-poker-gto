@@ -4,13 +4,7 @@ import { CardBadge, FormulaBox, Reveal, SlideFrame } from '../SlidePrimitives';
 
 export const Slide02Rules: React.FC<{ step: number }> = ({ step }) => {
   return (
-    <SlideFrame
-      slideNumber={2}
-      totalSlides={11}
-      section="Motivation & Modell"
-      title="Warum Kuhn-Poker? Regeln & Aufbau"
-      subtitle="Harold W. Kuhn (1950)"
-    >
+    <SlideFrame subtitle="Harold W. Kuhn (1950)">
       <div className="grid grid-cols-[1.15fr_1fr] gap-10 items-start">
         {/* Left: Structured Rules */}
         <div className="space-y-5">
