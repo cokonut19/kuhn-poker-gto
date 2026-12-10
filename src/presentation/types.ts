@@ -7,5 +7,7 @@ export interface SlideDefinition {
   previewFormula?: string;
   steps: number;
   notes: string[];
+  formulaGuide?: string[];
+  transition?: string;
   Component: React.FC<{ step: number }>;
 }

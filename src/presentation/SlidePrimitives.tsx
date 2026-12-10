@@ -79,13 +79,13 @@ export const SlideFrame: React.FC<SlideFrameProps> = ({
       </header>
 
       {/* Main Content */}
-      <div className="flex-1 min-h-0 flex flex-col justify-center py-5">
+      <div className="flex-1 min-h-0 flex flex-col justify-between py-4">
         {children}
       </div>
 
       {/* Footer */}
       <footer className="shrink-0 h-7 flex items-center justify-between text-[12px] text-[#71717a] border-t border-[#e8e6e0] pt-2.5 font-sans">
-        <span>Kuhn-Poker · Spieltheorie &amp; Stochastik</span>
+        <span>Spieltheorie am Beispiel von Poker · Mathematik-LK</span>
         <span className="font-mono tabular-nums text-[#52525b]">
           {slideNumber} / {totalSlides}
         </span>
@@ -122,6 +122,43 @@ export const Reveal: React.FC<RevealProps> = ({
   );
 };
 
+interface BulletListProps {
+  items: React.ReactNode[];
+  className?: string;
+}
+
+/**
+ * Crisp Beamer-style bullet list with subtle emerald markers.
+ */
+export const BulletList: React.FC<BulletListProps> = ({
+  items,
+  className = '',
+}) => (
+  <ul className={`space-y-2.5 text-[17px] leading-snug text-[#27272a] ${className}`}>
+    {items.map((item, idx) => (
+      <li key={idx} className="flex items-start gap-3">
+        <span
+          aria-hidden="true"
+          className="mt-[0.52em] w-1.5 h-1.5 rounded-full bg-[#0f766e] shrink-0"
+        />
+        <span>{item}</span>
+      </li>
+    ))}
+  </ul>
+);
+
+/**
+ * Clean bottom bridge question leading verbally into the next slide.
+ */
+export const TransitionCue: React.FC<{ question: string }> = ({ question }) => (
+  <div className="border-t border-[#e4e2dc] pt-3 mt-auto flex items-center gap-2.5 text-[15px] text-[#0f766e] font-medium">
+    <span aria-hidden="true" className="font-mono font-bold text-[16px]">
+      →
+    </span>
+    <span>{question}</span>
+  </div>
+);
+
 interface FormulaBoxProps {
   label?: string;
   tone?: Tone;
@@ -151,7 +188,7 @@ export const FormulaBox: React.FC<FormulaBoxProps> = ({
   className = '',
 }) => (
   <div
-    className={`border border-l-4 rounded-r-md px-6 py-4 ${TONE_STYLES[tone]} ${className}`}
+    className={`border border-l-4 rounded-r-md px-6 py-3.5 ${TONE_STYLES[tone]} ${className}`}
   >
     {label && (
       <div

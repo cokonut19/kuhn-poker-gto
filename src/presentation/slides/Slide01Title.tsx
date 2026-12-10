@@ -1,14 +1,15 @@
 import React from 'react';
-import { CardBadge, SlideCanvas } from '../SlidePrimitives';
+import { SlideCanvas } from '../SlidePrimitives';
 
 export const Slide01Title: React.FC<{ step: number }> = () => {
   const chain = [
-    '1. Erwartungswert',
-    '2. Satz von Bayes',
-    '3. Nash & Indifferenz',
-    '4. Gesetz d. großen Zahlen',
-    "5. Hold'em-Transfer",
-    'Ausblick: Kelly',
+    'Spieltheorie',
+    'Erwartungswert',
+    'Satz von Bayes',
+    'Indifferenz',
+    'Nash & Minimax',
+    'Gesetz d. gr. Zahlen',
+    'Kelly-Kriterium',
   ];
 
   return (
@@ -21,27 +22,22 @@ export const Slide01Title: React.FC<{ step: number }> = () => {
 
       {/* Center Hero Title */}
       <div className="my-auto max-w-4xl">
-        <div className="flex items-center gap-3 mb-7">
-          <CardBadge card="J" size="sm" />
-          <CardBadge card="Q" size="sm" accent="gold" />
-          <CardBadge card="K" size="sm" accent="emerald" />
-          <span className="ml-2 text-sm text-[#71717a] font-sans">
-            Harold W. Kuhn (1950) · 3 Karten · 2 Spieler
-          </span>
+        <div className="text-[13px] font-sans font-semibold uppercase tracking-[0.16em] text-[#b45309] mb-4">
+          Mathematische Entscheidungsmodelle
         </div>
 
-        <h1 className="font-serif text-[64px] leading-[1.06] font-semibold tracking-tight text-[#18181b]">
-          Kuhn-Poker
+        <h1 className="font-serif text-[58px] leading-[1.08] font-semibold tracking-tight text-[#18181b]">
+          Spieltheorie am Beispiel von Poker
         </h1>
-        <p className="mt-4 font-serif text-[28px] leading-snug text-[#3f3f46] font-normal">
-          Spieltheorie, bedingte Wahrscheinlichkeit &amp; die Mathematik des Bluffens
+        <p className="mt-5 font-serif text-[26px] leading-snug text-[#3f3f46] font-normal">
+          Wie Mathematik optimale Entscheidungen unter Unsicherheit erklärt
         </p>
 
         <div className="mt-8 w-24 h-[3px] bg-[#0f766e]" />
 
         <p className="mt-6 text-[17px] leading-relaxed text-[#52525b] max-w-2xl">
-          Wie sich am kleinsten nicht-trivialen Kartenspiel eine durchgängige mathematische
-          Kette von der einzelnen Entscheidung bis zum Kapital-Management herleiten lässt.
+          Warum rationales Spielen manchmal genau das Gegenteil von „ehrlich spielen“
+          verlangt — und wie sich das exakte Verhältnis aus Wahrheit und Bluff berechnen lässt.
         </p>
       </div>
 

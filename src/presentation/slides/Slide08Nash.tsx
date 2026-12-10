@@ -1,13 +1,38 @@
 import React from 'react';
 import { Latex } from '../Latex';
-import { FormulaBox, Reveal, SlideFrame } from '../SlidePrimitives';
+import {
+  BulletList,
+  FormulaBox,
+  Reveal,
+  SlideFrame,
+  TransitionCue,
+} from '../SlidePrimitives';
 
-export const Slide07NashMinimax: React.FC<{ step: number }> = ({ step }) => {
+export const Slide08Nash: React.FC<{ step: number }> = ({ step }) => {
   return (
-    <SlideFrame subtitle="Vollständige Lösung (Kuhn, 1950)">
-      <div className="space-y-6">
-        {/* Step 1: Complete Strategy Booktabs Table */}
+    <SlideFrame subtitle="John F. Nash (1950)">
+      <div className="space-y-4">
+        {/* Step 1: Definition & Mixed Strategies */}
         <Reveal step={step} at={1}>
+          <FormulaBox tone="emerald" label="Was ist ein Nash-Gleichgewicht?">
+            <BulletList
+              items={[
+                <>
+                  <strong>Stabiler Zustand:</strong> Eine Strategie-Kombination, bei der sich{' '}
+                  <strong>kein Spieler</strong> durch einseitiges Ändern verbessern kann.
+                </>,
+                <>
+                  <strong>Zufall ist Pflicht (gemischte Strategie):</strong> Jedes starre Muster
+                  („immer“ oder „nie“) wird sofort durchschaut — deshalb wählt man feste{' '}
+                  <strong>Wahrscheinlichkeiten</strong>.
+                </>,
+              ]}
+            />
+          </FormulaBox>
+        </Reveal>
+
+        {/* Step 2: Clean Jargon-Free Strategy Tables */}
+        <Reveal step={step} at={2}>
           <div className="grid grid-cols-2 gap-8">
             <div>
               <div className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0f766e] mb-2">
@@ -29,13 +54,13 @@ export const Slide07NashMinimax: React.FC<{ step: number }> = ({ step }) => {
                       <span className="text-[#71717a] text-[12px]">(Bluff)</span>
                     </td>
                     <td className="text-right">
-                      <Latex tex="0" />
+                      <Latex tex="0" /> <span className="text-[#71717a] text-[12px]">(Fold)</span>
                     </td>
                   </tr>
                   <tr>
                     <td className="font-serif font-semibold">Dame (Q)</td>
                     <td className="text-right">
-                      <Latex tex="0" />
+                      <Latex tex="0" /> <span className="text-[#71717a] text-[12px]">(Check)</span>
                     </td>
                     <td className="text-right">
                       <Latex tex="\alpha + \tfrac{1}{3} = \tfrac{2}{3}" />
@@ -45,10 +70,10 @@ export const Slide07NashMinimax: React.FC<{ step: number }> = ({ step }) => {
                     <td className="font-serif font-semibold">König (K)</td>
                     <td className="text-right">
                       <Latex tex="3\alpha = 1" />{' '}
-                      <span className="text-[#71717a] text-[12px]">(Value)</span>
+                      <span className="text-[#71717a] text-[12px]">(stark)</span>
                     </td>
                     <td className="text-right">
-                      <Latex tex="1" />
+                      <Latex tex="1" /> <span className="text-[#71717a] text-[12px]">(immer)</span>
                     </td>
                   </tr>
                 </tbody>
@@ -75,27 +100,26 @@ export const Slide07NashMinimax: React.FC<{ step: number }> = ({ step }) => {
                       <span className="text-[#71717a] text-[12px]">(Bluff)</span>
                     </td>
                     <td className="text-right">
-                      <Latex tex="0" />
+                      <Latex tex="0" /> <span className="text-[#71717a] text-[12px]">(Fold)</span>
                     </td>
                   </tr>
                   <tr>
                     <td className="font-serif font-semibold">Dame (Q)</td>
                     <td className="text-right">
-                      <Latex tex="0" />
+                      <Latex tex="0" /> <span className="text-[#71717a] text-[12px]">(Check)</span>
                     </td>
                     <td className="text-right">
                       <Latex tex="\tfrac{1}{3}" />{' '}
-                      <span className="text-[#71717a] text-[12px]">(Bluffcatcher)</span>
+                      <span className="text-[#71717a] text-[12px]">(teils mitgehen)</span>
                     </td>
                   </tr>
                   <tr>
                     <td className="font-serif font-semibold">König (K)</td>
                     <td className="text-right">
-                      <Latex tex="1" />{' '}
-                      <span className="text-[#71717a] text-[12px]">(Value)</span>
+                      <Latex tex="1" /> <span className="text-[#71717a] text-[12px]">(immer)</span>
                     </td>
                     <td className="text-right">
-                      <Latex tex="1" />
+                      <Latex tex="1" /> <span className="text-[#71717a] text-[12px]">(immer)</span>
                     </td>
                   </tr>
                 </tbody>
@@ -104,30 +128,10 @@ export const Slide07NashMinimax: React.FC<{ step: number }> = ({ step }) => {
           </div>
         </Reveal>
 
-        {/* Steps 2 & 3: Nash & Minimax */}
-        <div className="grid grid-cols-2 gap-8">
-          <Reveal step={step} at={2}>
-            <FormulaBox tone="emerald" label="Nash-Gleichgewicht (1950)">
-              <p className="text-[16px] leading-relaxed text-[#18181b]">
-                Kein Spieler kann seinen Erwartungswert durch <strong>einseitiges Abweichen</strong>{' '}
-                verbessern. Weil reine Strategien („immer“ oder „nie“) sofort ausnutzbar wären,
-                sind <strong>gemischte Strategien</strong> zwingend.
-              </p>
-            </FormulaBox>
-          </Reveal>
-
-          <Reveal step={step} at={3}>
-            <FormulaBox tone="gold" label="Minimax-Theorem (von Neumann, 1928)">
-              <div className="text-[17px] mb-1.5">
-                <Latex tex="\max_{\sigma_1} \min_{\sigma_2} \operatorname{EV}(\sigma_1, \sigma_2) = -\frac{1}{18} \quad (\text{fair: } 0)" />
-              </div>
-              <p className="text-[15px] leading-snug text-[#27272a]">
-                Selbst gegen einen allwissenden Gegner (<em>Best Response</em>) ist die
-                GTO-Strategie mathematisch <strong>unausbeutbar</strong>.
-              </p>
-            </FormulaBox>
-          </Reveal>
-        </div>
+        {/* Step 3: Transition */}
+        <Reveal step={step} at={3}>
+          <TransitionCue question="Und was passiert, wenn ein perfekter Gegner unsere Strategie kennt und gezielt ausnutzen will?" />
+        </Reveal>
       </div>
     </SlideFrame>
   );

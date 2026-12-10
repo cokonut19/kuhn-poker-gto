@@ -1,155 +1,215 @@
 import type { SlideDefinition } from '../types';
 import { Slide01Title } from './Slide01Title';
-import { Slide02Rules } from './Slide02Rules';
-import { Slide03GameTree } from './Slide03GameTree';
-import { Slide04ExpectedValue } from './Slide04ExpectedValue';
-import { Slide05Bayes } from './Slide05Bayes';
-import { Slide06Indifference } from './Slide06Indifference';
-import { Slide07NashMinimax } from './Slide07NashMinimax';
-import { Slide08LawOfLargeNumbers } from './Slide08LawOfLargeNumbers';
-import { Slide09HoldemTransfer } from './Slide09HoldemTransfer';
-import { Slide10Kelly } from './Slide10Kelly';
-import { Slide11Conclusion } from './Slide11Conclusion';
+import { Slide02GameTheoryIntro } from './Slide02GameTheoryIntro';
+import { Slide03Rules } from './Slide03Rules';
+import { Slide04GameTree } from './Slide04GameTree';
+import { Slide05ExpectedValue } from './Slide05ExpectedValue';
+import { Slide06Bayes } from './Slide06Bayes';
+import { Slide07Indifference } from './Slide07Indifference';
+import { Slide08Nash } from './Slide08Nash';
+import { Slide09Minimax } from './Slide09Minimax';
+import { Slide10LawOfLargeNumbers } from './Slide10LawOfLargeNumbers';
+import { Slide11Kelly } from './Slide11Kelly';
+import { Slide12Conclusion } from './Slide12Conclusion';
 
 export const PRESENTATION_SLIDES: readonly SlideDefinition[] = [
   {
     id: 1,
     section: 'Einstieg',
-    title: 'Kuhn-Poker: Spieltheorie & Stochastik',
-    previewFormula: 'J < Q < K',
+    title: 'Spieltheorie am Beispiel von Poker',
+    previewFormula: 'E \\to \\text{Bayes} \\to \\text{Nash} \\to \\text{Kelly}',
     steps: 0,
     notes: [
-      'Begrüßung & Thema einordnen: Warum untersuchen Mathematiker ein winziges 3-Karten-Pokerspiel?',
-      'Leitidee: An Kuhn-Poker lässt sich die gesamte Kette von Erwartungswert bis Kelly-Kriterium exakt aufbauen.',
+      'Begrüßung: Heute zeigen wir, wie sich scheinbar psychologische Entscheidungen beim Poker exakt mathematisch berechnen lassen.',
+      'Die vorgestellten Werkzeuge reichen weit über Kartenspiele hinaus — bis in Wirtschaft, KI und Finanzmärkte.',
     ],
+    transition:
+      'Bevor wir über Karten reden, klären wir erst einmal kurz: Womit beschäftigt sich die Spieltheorie eigentlich — und warum eignet sich gerade Poker so gut als Beispiel?',
     Component: Slide01Title,
   },
   {
     id: 2,
-    section: 'Modell & Regeln',
-    title: 'Warum Kuhn-Poker? Regeln & Aufbau',
-    previewFormula: 'u_1 + u_2 = 0',
+    section: 'Einstieg · Spieltheorie',
+    title: 'Was ist Spieltheorie — und warum Poker?',
+    previewFormula: '\\text{Vollst. vs. Unvollst. Info}',
     steps: 3,
     notes: [
-      'Harold W. Kuhn entwickelte das Spiel 1950 als kleinstes Modell für unvollständige Information.',
-      'Nur 6 Kartenverteilungen, Startpot 2 Chips, Einsatz +1 Chip (entspricht einer Half-Pot-Bet).',
-      'Leitfrage an die Klasse: Muss man überhaupt bluffen, wenn man rational spielt?',
+      'Spieltheorie untersucht Situationen, in denen mein bestes Verhalten davon abhängt, wie andere entscheiden.',
+      'Der entscheidende Unterschied zu Schach: Bei Poker hat man verdeckte Karten — man weiß nicht alles über den Gegner.',
+      'Echtes Texas Hold’em hat aber Millionen möglicher Kombinationen und wäre im LK nicht per Hand lösbar.',
     ],
-    Component: Slide02Rules,
+    transition:
+      'Deshalb reduzieren wir echtes Poker auf das kleinste mathematische Modell, in dem verdeckte Karten und Bluffen trotzdem vollständig erhalten bleiben.',
+    Component: Slide02GameTheoryIntro,
   },
   {
     id: 3,
+    section: 'Unser Rechenmodell',
+    title: 'Kuhn-Poker: Regeln & Begriffe',
+    previewFormula: 'J < Q < K',
+    steps: 3,
+    notes: [
+      'Harold W. Kuhn hat dieses 3-Karten-Spiel 1950 genau zu diesem Zweck erfunden.',
+      'Rechts in der Box die fünf englischen Poker-Begriffe kurz vorlesen und auf Deutsch übersetzen, damit alle sofort folgen können.',
+      'Bei nur 3 Karten gibt es genau 6 mögliche Kartenpaare — ideal für exakte Rechnungen an der Tafel oder auf Folien.',
+    ],
+    transition:
+      'Jetzt kennen wir alle Regeln und Begriffe. Um keinen möglichen Spielverlauf zu übersehen, zeichnen wir alle Entscheidungen einmal als Baum auf.',
+    Component: Slide03Rules,
+  },
+  {
+    id: 4,
     section: 'Spielmodellierung',
     title: 'Der vollständige Spielbaum',
     previewFormula: 'x_i \\in \\{\\pm 1, \\pm 2\\}',
     steps: 3,
     notes: [
-      'Schritt 1: S1 entscheidet zuerst (Check oder Bet), S2 reagiert.',
-      'Schritt 2: Nur 5 Endknoten — extrem übersichtlich im Vergleich zu echtem Poker.',
-      'Schritt 3: Verdeckte Karten bedeuten, dass Spieler ihre Strategie vorab als Wahrscheinlichkeit festlegen müssen.',
+      'Schritt 1: Spieler 1 (grün) fängt an mit Check oder Bet; Spieler 2 (gold) reagiert.',
+      'Schritt 2: Es gibt insgesamt nur fünf Endknoten — entweder wird aufgegeben (±1 Chip) oder die Karten werden verglichen (±1 oder ±2 Chips).',
     ],
-    Component: Slide03GameTree,
-  },
-  {
-    id: 4,
-    section: '1. Erwartungswert',
-    title: 'Erwartungswert im Entscheidungsbaum',
-    previewFormula: '\\operatorname{EV}(S_1) = -\\tfrac{1}{18}',
-    steps: 3,
-    notes: [
-      'Erwartungswert trennt Glück der Einzelhand von der Qualität der Strategie.',
-      'Multiplikationssatz entlang der Pfade, dann gleichmäßige Mittelung über alle 6 Kartenpaare (je 1/6).',
-      'Ergebnis: −1/18 Chip Nachteil für S1 (First-Mover-Nachteil, weil S2 nach S1 reagieren darf).',
-    ],
-    Component: Slide04ExpectedValue,
+    transition:
+      'Wir sehen jetzt alle fünf möglichen Spielausgänge — aber wie entscheidet ein Spieler rational, welcher Zug im Baum langfristig der beste ist?',
+    Component: Slide04GameTree,
   },
   {
     id: 5,
-    section: '2. Satz von Bayes',
-    title: 'Satz von Bayes: Information aus Aktionen',
-    previewFormula: 'P(K \\mid \\text{Bet}) = \\tfrac{1}{1+\\alpha}',
+    section: 'Prinzip 1 · Erwartungswert',
+    title: 'Der Erwartungswert',
+    previewFormula: 'E = p_1 g_1 + p_2 g_2 + \\dots',
     steps: 3,
     notes: [
-      'Schlüsselstelle im Spiel: S1 setzt, S2 hat die mittlere Karte (Dame).',
-      'Vor dem Zug war es 50/50 zwischen König und Bube. Die Bet liefert neue Information!',
-      'Einsetzen in Bayes: Der Faktor 1/2 kürzt sich heraus, übrig bleibt 1/(1+α) und α/(1+α).',
+      'Der Erwartungswert misst nicht, ob eine einzelne Runde zufällig klappt, sondern was im langfristigen Schnitt pro Hand herauskommt.',
+      'Beispiel rechts Schritt für Schritt durchgehen: Spieler 2 hält die mittlere Karte (Dame), Spieler 1 hat gesetzt.',
     ],
-    Component: Slide05Bayes,
+    formulaGuide: [
+      'Jeder mögliche Ausgang bekommt ein p (seine Wahrscheinlichkeit) und ein g (wie viele Chips wir dort gewinnen oder verlieren).',
+      'Beim Fold verlieren wir sicher unseren 1 Chip Ante: 1 · (−1) = −1.',
+      'Nehmen wir naiv 50 % König und 50 % Bube beim Gegner an, gewinnt Call im Schnitt 0 Chips — wäre also viel besser als −1.',
+    ],
+    transition:
+      'Moment — darf Spieler 2 nach einer Bet wirklich noch von 50 % König und 50 % Bube ausgehen, oder hat die Aktion des Gegners unsere Wahrscheinlichkeiten verändert?',
+    Component: Slide05ExpectedValue,
   },
   {
     id: 6,
-    section: '3a. Indifferenzprinzip',
+    section: 'Prinzip 2 · Satz von Bayes',
+    title: 'Satz von Bayes: Information aus Aktionen',
+    previewFormula: 'P(K \\mid \\text{Bet}) = \\tfrac{1}{1+\\alpha}',
+    steps: 4,
+    notes: [
+      'Vor der Bet war es 50/50 — aber ein rationaler Gegner setzt nicht mit allen Karten gleich oft.',
+      'Mit dem besten Blatt (König) setzt er immer; mit dem schlechtesten Blatt (Bube) blufft er nur mit einer gewissen Wahrscheinlichkeit α.',
+    ],
+    formulaGuide: [
+      'Links oben zuerst die drei Buchstaben erklären: P(K)=1/2 ist die Startchance vor dem Zug; P(Bet|K)=1 heißt „mit König setzt er sicher“; α ist seine Bluff-Rate mit dem Buben.',
+      'Der Bruch beim Satz von Bayes heißt schlicht: (Günstige Fälle) geteilt durch (alle Fälle, in denen überhaupt gesetzt wird).',
+      'Weil der Faktor 1/2 in jedem Term steht, kürzt er sich einfach weg — übrig bleibt 1 / (1 + α).',
+    ],
+    transition:
+      'Jetzt wissen wir, wie die Bluff-Rate α die Wahrscheinlichkeit für einen König verschiebt. Die entscheidende Frage lautet also: Wie groß sollte Spieler 1 dieses α genau wählen?',
+    Component: Slide06Bayes,
+  },
+  {
+    id: 7,
+    section: 'Prinzip 3a · Indifferenzprinzip',
     title: 'Indifferenzprinzip: Warum α* = 1/3?',
     previewFormula: '\\alpha^* = \\tfrac{1}{3}',
     steps: 4,
     notes: [
-      'Warum setzt man EV(Call) = EV(Fold) = −1? Weil jede Abweichung dem Gegner ein kostenloses Gegenmittel gibt.',
-      'Rechnung laut mitgehen: (2α − 2)/(α + 1) = −1 ⇒ 3α = 1 ⇒ α* = 1/3.',
-      'Ergebnis: 75 % König, 25 % Bube (3:1 Value-zu-Bluff) — Bluffen folgt direkt aus der Algebra.',
+      'Zuerst die Intuition über die drei Stichpunkte klarmachen: Zu viel bluffen wird bestraft, gar nicht bluffen verschenkt Chips mit dem König.',
+      'Der Ausweg heißt Indifferenz: Spieler 1 wählt α genau so, dass Spieler 2 mit der Dame zwischen Call und Fold keinen Unterschied mehr hat.',
     ],
-    Component: Slide06Indifference,
-  },
-  {
-    id: 7,
-    section: '3b. Nash & Minimax',
-    title: 'Nash-Gleichgewicht & Minimax-Optimalität',
-    previewFormula: '\\max\\min E = -\\tfrac{1}{18}',
-    steps: 3,
-    notes: [
-      'Gesamtüberblick über die optimalen Strategien beider Spieler.',
-      'Verbindung zum Nash-Gleichgewicht: Niemand gewinnt durch Abweichen; Zufallswahl (gemischte Strategie) ist Pflicht.',
-      'Minimax (von Neumann): Garantiert den bestmöglichen Worst-Case — völlig unausbeutbar.',
+    formulaGuide: [
+      'Wir setzen den Erwartungswert von Call gleich dem sicheren Verlust von Fold (−1 Chip).',
+      'Beim Call gewinnen wir +2 Chips gegen den Buben (Wahrscheinlichkeit α/(1+α)) und verlieren −2 gegen den König (1/(1+α)).',
+      'Mit (1+α) multiplizieren liefert 2α − 2 = −α − 1, also 3α = 1 und damit α* = 1/3.',
+      'Eingesetzt in Bayes ergibt das exakt 75 % König und 25 % Bube — also 3 starke Einsätze pro 1 Bluff.',
     ],
-    Component: Slide07NashMinimax,
+    transition:
+      'Das erklärt den optimalen Bluff für eine einzelne Stelle. Was entsteht aber, wenn beide Spieler alle ihre Entscheidungen nach diesem Prinzip aufeinander abstimmen?',
+    Component: Slide07Indifference,
   },
   {
     id: 8,
-    section: '4. Gesetz d. gr. Zahlen',
-    title: 'Gesetz der großen Zahlen: Zufall vs. Strategie',
-    previewFormula: '\\overline{X}_n \\to -\\tfrac{1}{18}',
+    section: 'Prinzip 3b · Nash-Gleichgewicht',
+    title: 'Das Nash-Gleichgewicht',
+    previewFormula: '\\text{Gemischte Strategien}',
     steps: 3,
     notes: [
-      'Einzelhand-Streuung σ ≈ 1,353 Chips ist 24-mal größer als der mittlere Nachteil 0,0556.',
-      'Tabelle zeigt über 1/√n, warum man nach 10 oder 100 Händen oft im Plus liegt — erst bei 10.000 Händen liegt das 95%-Intervall sauber unter 0.',
+      'John Nash hat 1950 gezeigt, dass endliche Spiele wie dieses immer mindestens ein Gleichgewicht besitzen.',
+      'Wichtig für die Klasse: Bei „gemischter Strategie“ würfelt man im Prinzip mit festen Wahrscheinlichkeiten (z. B. 1/3 Bluff), damit man nicht durchschaubar ist.',
+      'In den Tabellen sieht man: Die gesamte Kuhn-Poker-Lösung passt auf zwei kleine Übersichten.',
     ],
-    Component: Slide08LawOfLargeNumbers,
+    transition:
+      'Im Gleichgewicht will keiner allein abweichen. Aber was passiert, wenn ein extrem starker Gegner unsere Strategie komplett durchschaut und uns gezielt angreifen will?',
+    Component: Slide08Nash,
   },
   {
     id: 9,
-    section: "5. Hold'em-Transfer",
-    title: "Texas Hold'em am River: Pot Odds & MDF",
-    previewFormula: 'b^* = \\tfrac{B}{P+2B}',
+    section: 'Prinzip 3c · Minimax-Theorem',
+    title: 'Das Minimax-Theorem',
+    previewFormula: '\\max\\min E = -\\tfrac{1}{18}',
     steps: 3,
     notes: [
-      'Am River von Texas Hold’em liegt keine verdeckte Karte mehr aus — die Mathematik ist identisch.',
-      'Highlight in der Tabelle: ½ Pot (P=2, B=1) reproduziert exakt unser Kuhn-Poker-Ergebnis (3:1 bzw. 25 % Bluffs, MDF = 2/3).',
-      'Bei einer vollen Pot-Bet (B = P) liegt der Bluff-Anteil an der Range bei 1/3 (2:1 Value zu Bluff).',
+      'John von Neumann bewies schon 1928 für Nullsummenspiele: Man kann sich gegen den stärksten denkbaren Gegner (Best Response) optimal absichern.',
+      'Die Vergleichstabelle beweist das konkret: Wer nie blufft oder immer blufft, wird gnadenlos ausgenutzt (−2/18 bzw. −5/18).',
+      'Nur α* = 1/3 hält den Verlust auf dem Minimum von −1/18 — und wechselt man nach jeder Hand die Position, ist das Spiel komplett fair (Wert 0).',
     ],
-    Component: Slide09HoldemTransfer,
+    formulaGuide: [
+      'σ₁ und σ₂ stehen einfach für die gewählten Strategien von Spieler 1 und Spieler 2.',
+      '„min“ bedeutet: Der Gegner sucht unsere größte Schwachstelle; „max“ bedeutet: Wir wählen vorher die Strategie, deren schlimmste Schwachstelle möglichst harmlos ist.',
+    ],
+    transition:
+      'Unsere Strategie ist also mathematisch optimal und unangreifbar — aber warum verliert man am Tisch trotzdem immer wieder einzelne Runden?',
+    Component: Slide09Minimax,
   },
   {
     id: 10,
-    section: 'Ausblick · Kelly',
-    title: 'Kelly-Kriterium: Von der Spieltheorie an die Börse',
-    previewFormula: 'f^* = \\tfrac{bp - q}{b}',
+    section: 'Prinzip 4 · Gesetz der großen Zahlen',
+    title: 'Gesetz der großen Zahlen',
+    previewFormula: '\\varnothing_n \\to \\mu',
     steps: 3,
     notes: [
-      'Übergang vom „Ob“ (EV > 0) zum „Wie viel“ beim Kapitaleinsatz.',
-      'Beispiel 60 % Gewinnchance bei Quote 1:1 → optimal genau 20 % des Kapitals setzen.',
-      'Overbetting (> 2f*) zerstört Kapital langfristig — genau dasselbe Prinzip gilt für Portfolios an der Börse.',
+      'Einzelne Hände sind extrem schwankungsanfällig: Die Streuung σ ≈ 1,35 Chips ist rund 24-mal größer als der mittlere Nachteil von 0,056.',
+      'An der Tabelle schön zeigen: Nach 10 oder 100 Händen liegt man oft deutlich im Plus — erst ab 10.000 Händen schrumpft der Fehler durch √n so stark, dass der echte Strategiewert sichtbar wird.',
     ],
-    Component: Slide10Kelly,
+    formulaGuide: [
+      '∅ₙ ist einfach unser eigener Chip-Durchschnitt nach n gespielten Händen; μ ist der theoretische Erwartungswert.',
+      'Durch die Wurzel im Nenner (σ / √n) braucht man 100-mal so viele Hände, um das Rauschen auf ein Zehntel zu drücken.',
+    ],
+    transition:
+      'Gut, wir haben jetzt also eine mathematisch optimale Strategie mit langfristigem Vorteil — aber wie gehen wir sicher, dass wir nicht schon durch eine einzige schlechte Runde oder Pechsträhne bankrott gehen?',
+    Component: Slide10LawOfLargeNumbers,
   },
   {
     id: 11,
-    section: 'Fazit',
-    title: 'Die mathematische Herleitungskette im Überblick',
+    section: 'Ausblick · Kelly-Kriterium',
+    title: 'Das Kelly-Kriterium',
+    previewFormula: 'f^* = \\max(0, \\tfrac{bp - q}{b})',
+    steps: 3,
+    notes: [
+      'Der Erwartungswert beantwortet nur, ob ein Spiel gut ist — nicht, wie viel Geld wir pro Runde riskieren sollten.',
+      'Die Tabelle macht es greifbar: Bei 60 % Gewinnchance und Quote 1:1 sollte man genau 20 % des Kapitals setzen, niemals 100 %.',
+      'Genau diese Formel nutzen professionelle Pokerspieler für ihr Bankroll-Management — und quantitative Fonds an der Börse.',
+    ],
+    formulaGuide: [
+      'p ist unsere Gewinnchance, q = 1 − p die Verlustchance, und b die Netto-Quote (wie viel Reingewinn es pro 1 € Einsatz gibt).',
+      'Das max(0, …) sorgt dafür, dass wir bei einem Nachteil (b·p ≤ q) einfach gar nichts setzen.',
+    ],
+    transition:
+      'Damit schließt sich der Kreis von der ersten Pokerhand bis zum Kapital-Management. Schauen wir uns zum Schluss die komplette mathematische Kette noch einmal im Zusammenhang an.',
+    Component: Slide11Kelly,
+  },
+  {
+    id: 12,
+    section: 'Fazit & Zusammenfassung',
+    title: 'Die mathematische Herleitungskette',
     previewFormula: '\\text{EV} \\to \\text{Bayes} \\to \\text{Nash} \\to \\text{Kelly}',
     steps: 2,
     notes: [
-      'Kurzer Rückblick über alle 5 Hauptprinzipien plus Ausblick als zusammenhängende Kette.',
-      'Schlussbotschaft: Mathematik erklärt, warum und wie oft man bluffen muss.',
+      'Die sechs Schritte noch einmal als rote Linie nachzeichnen: Jedes Prinzip beantwortet genau die offene Frage des vorherigen.',
+      'Schlussbotschaft: Mathematik erklärt beim Poker nicht nur Wahrscheinlichkeiten, sondern zwingt selbst das Bluffen herbei.',
     ],
-    Component: Slide11Conclusion,
+    Component: Slide12Conclusion,
   },
 ];
