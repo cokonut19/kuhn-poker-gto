@@ -12,7 +12,7 @@ import {
 export const Slide05ExpectedValue: React.FC<{ step: number }> = ({ step }) => {
   return (
     <SlideFrame subtitle="Bewertung von Entscheidungen unter Unsicherheit">
-      <div className="space-y-5">
+      <div className="space-y-4">
         {/* Step 1: Simple Formula + Clear Variable Legend */}
         <Reveal step={step} at={1}>
           <FormulaBox tone="emerald" label="Erwartungswert (gewichteter Durchschnitt)">
@@ -51,20 +51,35 @@ export const Slide05ExpectedValue: React.FC<{ step: number }> = ({ step }) => {
               </div>
               <BulletList
                 items={[
-                  <>Erste Annahme: 50 % König (<Latex tex="K" />), 50 % Bube (<Latex tex="J" />).</>,
-                  <>Gegen <Latex tex="J" />: <strong className="text-[#0f766e]">+2</strong> · gegen <Latex tex="K" />: <strong className="text-[#b45309]">−2</strong>.</>,
+                  {
+                    id: 'ev-ex-1',
+                    content: (
+                      <>
+                        Erste Annahme: 50 % König (<Latex tex="K" />), 50 % Bube (<Latex tex="J" />).
+                      </>
+                    ),
+                  },
+                  {
+                    id: 'ev-ex-2',
+                    content: (
+                      <>
+                        Gegen <Latex tex="J" />: <strong className="text-[#0f766e]">+2</strong> · gegen{' '}
+                        <Latex tex="K" />: <strong className="text-[#b45309]">−2</strong>.
+                      </>
+                    ),
+                  },
                 ]}
               />
             </div>
 
-            <div className="space-y-3 text-[16px]">
-              <div className="flex items-center justify-between bg-[#f3f1ec] rounded-md px-4 py-2.5">
+            <div className="space-y-2.5 text-[16px]">
+              <div className="flex items-center justify-between bg-[#f3f1ec] rounded-md px-4 py-2">
                 <span className="font-medium">
                   Bei <strong>Fold</strong> (aufgeben):
                 </span>
                 <Latex tex="E(\text{Fold}) = 1 \cdot (-1) = -1\text{ Chip}" />
               </div>
-              <div className="flex items-center justify-between bg-[#edf7f5] border border-[#c4e3dc] rounded-md px-4 py-2.5">
+              <div className="flex items-center justify-between bg-[#edf7f5] border border-[#c4e3dc] rounded-md px-4 py-2">
                 <span className="font-medium text-[#0f766e]">
                   Bei <strong>Call</strong> (mitgehen):
                 </span>
@@ -76,12 +91,11 @@ export const Slide05ExpectedValue: React.FC<{ step: number }> = ({ step }) => {
             </div>
           </div>
         </Reveal>
-
-        {/* Step 3: Transition */}
-        <Reveal step={step} at={3}>
-          <TransitionCue question="Aber stimmt 50 % König / 50 % Bube überhaupt noch, nachdem Spieler 1 eine Bet gesetzt hat?" />
-        </Reveal>
       </div>
+
+      <Reveal step={step} at={3}>
+        <TransitionCue question="Aber stimmt 50 % König / 50 % Bube überhaupt noch, nachdem Spieler 1 eine Bet gesetzt hat?" />
+      </Reveal>
     </SlideFrame>
   );
 };

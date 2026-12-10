@@ -11,14 +11,14 @@ import {
 const WORST_CASE_ROWS = [
   {
     strategy: 'Nie bluffen (α = 0)',
-    counter: 'Gegner foldet Q immer gegen Bet',
+    counter: 'Gegner foldet Dame immer gegen Bet',
     evTex: '-\\tfrac{2}{18}',
     approx: '−0,111',
     highlight: false,
   },
   {
     strategy: 'Immer bluffen (α = 1)',
-    counter: 'Gegner callt Q immer gegen Bet',
+    counter: 'Gegner callt Dame immer gegen Bet',
     evTex: '-\\tfrac{5}{18}',
     approx: '−0,278',
     highlight: false,
@@ -51,9 +51,26 @@ export const Slide09Minimax: React.FC<{ step: number }> = ({ step }) => {
 
               <div className="border-l border-[#ead7b0] pl-6">
                 <BulletList
+                  size="sm"
                   items={[
-                    <>Wähle die Strategie <Latex tex="\sigma_1" />, die auch gegen den <strong>perfekten Gegenspieler</strong> am wenigsten verliert.</>,
-                    <>Positionsnachteil von S1 beträgt nur <Latex tex="\tfrac{1}{18}" /> Chip/Hand (bei Positionswechsel: fair = <Latex tex="0" />).</>,
+                    {
+                      id: 'mm-1',
+                      content: (
+                        <>
+                          Wähle die Strategie <Latex tex="\sigma_1" />, die auch gegen den{' '}
+                          <strong>perfekten Gegenspieler</strong> am wenigsten verliert.
+                        </>
+                      ),
+                    },
+                    {
+                      id: 'mm-2',
+                      content: (
+                        <>
+                          Positionsnachteil von S1 beträgt nur <Latex tex="\tfrac{1}{18}" /> Chip/Hand
+                          (bei Positionswechsel: fair = <Latex tex="0" />).
+                        </>
+                      ),
+                    },
                   ]}
                 />
               </div>
@@ -61,11 +78,11 @@ export const Slide09Minimax: React.FC<{ step: number }> = ({ step }) => {
           </FormulaBox>
         </Reveal>
 
-        {/* Step 2: Exact Best-Response Comparison Table */}
+        {/* Step 2: Exact Counter-Strategy Comparison Table */}
         <Reveal step={step} at={2}>
           <div className="space-y-2">
             <div className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#52525b]">
-              Spieler 1 gegen die mathematisch beste Gegenstrategie (Best Response)
+              Spieler 1 gegen die mathematisch beste Gegenstrategie
             </div>
             <table className="booktabs-table text-[15px]">
               <thead>
@@ -98,12 +115,12 @@ export const Slide09Minimax: React.FC<{ step: number }> = ({ step }) => {
             </table>
           </div>
         </Reveal>
-
-        {/* Step 3: Transition */}
-        <Reveal step={step} at={3}>
-          <TransitionCue question="Wenn unsere Strategie mathematisch optimal ist — warum verlieren wir trotzdem einzelne Runden?" />
-        </Reveal>
       </div>
+
+      {/* Step 3: Transition */}
+      <Reveal step={step} at={3}>
+        <TransitionCue question="Wenn unsere Strategie mathematisch optimal ist — warum verlieren wir trotzdem einzelne Runden?" />
+      </Reveal>
     </SlideFrame>
   );
 };

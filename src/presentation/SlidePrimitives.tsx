@@ -122,8 +122,14 @@ export const Reveal: React.FC<RevealProps> = ({
   );
 };
 
+export interface BulletItem {
+  id: string;
+  content: React.ReactNode;
+}
+
 interface BulletListProps {
-  items: React.ReactNode[];
+  items: readonly BulletItem[];
+  size?: 'md' | 'sm';
   className?: string;
 }
 
@@ -132,26 +138,31 @@ interface BulletListProps {
  */
 export const BulletList: React.FC<BulletListProps> = ({
   items,
+  size = 'md',
   className = '',
-}) => (
-  <ul className={`space-y-2.5 text-[17px] leading-snug text-[#27272a] ${className}`}>
-    {items.map((item, idx) => (
-      <li key={idx} className="flex items-start gap-3">
-        <span
-          aria-hidden="true"
-          className="mt-[0.52em] w-1.5 h-1.5 rounded-full bg-[#0f766e] shrink-0"
-        />
-        <span>{item}</span>
-      </li>
-    ))}
-  </ul>
-);
+}) => {
+  const sizeCls =
+    size === 'sm' ? 'space-y-1.5 text-[14px]' : 'space-y-2.5 text-[17px]';
+  return (
+    <ul className={`leading-snug text-[#27272a] ${sizeCls} ${className}`}>
+      {items.map((item) => (
+        <li key={item.id} className="flex items-start gap-3">
+          <span
+            aria-hidden="true"
+            className="mt-[0.52em] w-1.5 h-1.5 rounded-full bg-[#0f766e] shrink-0"
+          />
+          <span>{item.content}</span>
+        </li>
+      ))}
+    </ul>
+  );
+};
 
 /**
  * Clean bottom bridge question leading verbally into the next slide.
  */
 export const TransitionCue: React.FC<{ question: string }> = ({ question }) => (
-  <div className="border-t border-[#e4e2dc] pt-3 mt-auto flex items-center gap-2.5 text-[15px] text-[#0f766e] font-medium">
+  <div className="border-t border-[#e4e2dc] pt-3 flex items-center gap-2.5 text-[15px] text-[#0f766e] font-medium">
     <span aria-hidden="true" className="font-mono font-bold text-[16px]">
       →
     </span>

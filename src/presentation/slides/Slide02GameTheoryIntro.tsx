@@ -9,18 +9,33 @@ export const Slide02GameTheoryIntro: React.FC<{ step: number }> = ({ step }) => 
           <FormulaBox tone="emerald" label="Was untersucht die Spieltheorie?">
             <BulletList
               items={[
-                <>
-                  <strong>Strategische Interaktion:</strong> Mein optimales Verhalten hängt davon
-                  ab, was mein Gegenüber tut.
-                </>,
-                <>
-                  <strong>Mathematische Modellierung:</strong> Regeln, mögliche Züge und
-                  Auszahlungen werden exakt berechnet.
-                </>,
-                <>
-                  <strong>Praxisbezug:</strong> Wirtschaft (Auktionen, Preiskämpfe), Informatik (KI)
-                  und Politik.
-                </>,
+                {
+                  id: 'gt-interaktion',
+                  content: (
+                    <>
+                      <strong>Strategische Interaktion:</strong> Mein optimales Verhalten hängt
+                      davon ab, was mein Gegenüber tut.
+                    </>
+                  ),
+                },
+                {
+                  id: 'gt-modell',
+                  content: (
+                    <>
+                      <strong>Mathematische Modellierung:</strong> Regeln, mögliche Züge und
+                      Auszahlungen werden exakt berechnet.
+                    </>
+                  ),
+                },
+                {
+                  id: 'gt-praxis',
+                  content: (
+                    <>
+                      <strong>Praxisbezug:</strong> Wirtschaft (Auktionen, Preiskämpfe), Informatik
+                      (KI) und Politik.
+                    </>
+                  ),
+                },
               ]}
             />
           </FormulaBox>
@@ -34,8 +49,8 @@ export const Slide02GameTheoryIntro: React.FC<{ step: number }> = ({ step }) => 
               </div>
               <BulletList
                 items={[
-                  'Alle Figuren und Züge sind für beide offen sichtbar.',
-                  'Kein Zufall, keine geheimen Informationen.',
+                  { id: 'full-1', content: 'Alle Figuren und Züge sind für beide offen sichtbar.' },
+                  { id: 'full-2', content: 'Kein Zufall, keine geheimen Informationen.' },
                 ]}
               />
             </div>
@@ -46,18 +61,18 @@ export const Slide02GameTheoryIntro: React.FC<{ step: number }> = ({ step }) => 
               </div>
               <BulletList
                 items={[
-                  'Verdeckte Karten — man kennt das Blatt des Gegners nicht.',
-                  'Aktionen verraten Hinweise; Täuschung (Bluffen) wird möglich.',
+                  { id: 'inc-1', content: 'Verdeckte Karten — man kennt das Blatt des Gegners nicht.' },
+                  { id: 'inc-2', content: 'Aktionen verraten Hinweise; Täuschung (Bluffen) wird möglich.' },
                 ]}
               />
             </div>
           </div>
         </Reveal>
-
-        <Reveal step={step} at={3}>
-          <TransitionCue question="Warum reduzieren wir echtes Poker für die Mathematik auf ein Mini-Modell — und wie sieht es aus?" />
-        </Reveal>
       </div>
+
+      <Reveal step={step} at={3}>
+        <TransitionCue question="Warum reduzieren wir echtes Poker für die Mathematik auf ein Mini-Modell — und wie sieht es aus?" />
+      </Reveal>
     </SlideFrame>
   );
 };

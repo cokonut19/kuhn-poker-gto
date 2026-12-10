@@ -9,6 +9,31 @@ interface NotesOverlayProps {
   onClose: () => void;
 }
 
+const NoteBulletSection: React.FC<{
+  heading: string;
+  headingClass?: string;
+  items: readonly string[];
+  textClass?: string;
+}> = ({
+  heading,
+  headingClass = 'text-[#52525b]',
+  items,
+  textClass = 'text-[13px]',
+}) => (
+  <div>
+    <div
+      className={`text-[10px] font-semibold uppercase tracking-[0.13em] mb-1 ${headingClass}`}
+    >
+      {heading}
+    </div>
+    <ul className={`space-y-1 leading-relaxed text-[#27272a] list-disc pl-4 ${textClass}`}>
+      {items.map((item, idx) => (
+        <li key={`${heading}-${idx}-${item.slice(0, 16)}`}>{item}</li>
+      ))}
+    </ul>
+  </div>
+);
+
 export const NotesOverlay: React.FC<NotesOverlayProps> = ({
   isOpen,
   slide,
@@ -45,33 +70,19 @@ export const NotesOverlay: React.FC<NotesOverlayProps> = ({
       </div>
 
       <div className="mt-3 space-y-3">
-        {/* 1. Sprechpunkte */}
-        <div>
-          <div className="text-[10px] font-semibold uppercase tracking-[0.13em] text-[#52525b] mb-1">
-            Sprechpunkte
-          </div>
-          <ul className="space-y-1 text-[13px] leading-relaxed text-[#27272a] list-disc pl-4">
-            {slide.notes.map((note) => (
-              <li key={note}>{note}</li>
-            ))}
-          </ul>
-        </div>
+        <NoteBulletSection heading="Sprechpunkte" items={slide.notes} />
 
-        {/* 2. Formel mündlich erklären */}
         {slide.formulaGuide && slide.formulaGuide.length > 0 && (
           <div className="bg-[#f3f1ec] border border-[#e4e2dc] rounded-lg px-3.5 py-2.5">
-            <div className="text-[10px] font-semibold uppercase tracking-[0.13em] text-[#b45309] mb-1">
-              Formel mündlich erklären
-            </div>
-            <ul className="space-y-1 text-[12.5px] leading-relaxed text-[#27272a] list-disc pl-4">
-              {slide.formulaGuide.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
+            <NoteBulletSection
+              heading="Formel mündlich erklären"
+              headingClass="text-[#b45309]"
+              items={slide.formulaGuide}
+              textClass="text-[12.5px]"
+            />
           </div>
         )}
 
-        {/* 3. Überleitung zur nächsten Folie */}
         {slide.transition && (
           <div className="bg-[#edf7f5] border border-[#c4e3dc] rounded-lg px-3.5 py-2.5">
             <div className="text-[10px] font-semibold uppercase tracking-[0.13em] text-[#0f766e] mb-0.5">

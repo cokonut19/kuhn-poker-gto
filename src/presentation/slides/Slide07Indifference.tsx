@@ -21,15 +21,36 @@ export const Slide07Indifference: React.FC<{ step: number }> = ({ step }) => {
               </div>
               <BulletList
                 items={[
-                  <>
-                    <strong>Zu viele Bluffs:</strong> S2 wählt immer <span className="font-mono text-[14px]">Call</span> — jeder Bluff verliert.
-                  </>,
-                  <>
-                    <strong>Zu wenige Bluffs:</strong> S2 wählt immer <span className="font-mono text-[14px]">Fold</span> — der König gewinnt keine Extra-Chips.
-                  </>,
-                  <>
-                    <strong>Unangreifbar:</strong> S2 erzielt mit <span className="font-mono text-[14px]">Call</span> und <span className="font-mono text-[14px]">Fold</span> genau denselben Erwartungswert.
-                  </>,
+                  {
+                    id: 'ind-1',
+                    content: (
+                      <>
+                        <strong>Zu viele Bluffs:</strong> S2 wählt immer{' '}
+                        <span className="font-mono text-[14px]">Call</span> — jeder Bluff verliert.
+                      </>
+                    ),
+                  },
+                  {
+                    id: 'ind-2',
+                    content: (
+                      <>
+                        <strong>Zu wenige Bluffs:</strong> S2 wählt immer{' '}
+                        <span className="font-mono text-[14px]">Fold</span> — der König gewinnt keine
+                        Extra-Chips.
+                      </>
+                    ),
+                  },
+                  {
+                    id: 'ind-3',
+                    content: (
+                      <>
+                        <strong>Unangreifbar:</strong> S2 erzielt mit{' '}
+                        <span className="font-mono text-[14px]">Call</span> und{' '}
+                        <span className="font-mono text-[14px]">Fold</span> genau denselben
+                        Erwartungswert.
+                      </>
+                    ),
+                  },
                 ]}
               />
             </div>
@@ -94,7 +115,15 @@ export const Slide07Indifference: React.FC<{ step: number }> = ({ step }) => {
             <div className="border-t border-[#e4e2dc] pt-3">
               <BulletList
                 items={[
-                  <>Auf 3 Einsätze mit dem König kommt exakt <strong>1 Bluff</strong> mit dem Buben.</>,
+                  {
+                    id: 'ind-res',
+                    content: (
+                      <>
+                        Auf 3 Einsätze mit dem König kommt exakt <strong>1 Bluff</strong> mit dem
+                        Buben.
+                      </>
+                    ),
+                  },
                 ]}
               />
             </div>

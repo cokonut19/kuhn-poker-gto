@@ -38,7 +38,7 @@ export const OverviewModal: React.FC<OverviewModalProps> = ({
               Folienübersicht
             </div>
             <h2 className="font-serif text-xl font-semibold text-[#18181b]">
-              Kuhn-Poker · {slides.length} Folien
+              Spieltheorie am Beispiel von Poker · {slides.length} Folien
             </h2>
           </div>
           <button

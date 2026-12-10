@@ -77,22 +77,44 @@ export const Slide11Kelly: React.FC<{ step: number }> = ({ step }) => {
                 Warum nicht All-In? &amp; Transfer
               </div>
               <BulletList
-                className="text-[14px] space-y-1.5"
+                size="sm"
                 items={[
-                  <>100 % Einsatz bedeutet: ein einziger Verlust → <strong>Bankrott</strong>.</>,
-                  <>Über <Latex tex="2f^*" /> schrumpft das Kapital langfristig <strong>trotz Vorteil</strong>.</>,
-                  <>Praxis: Poker-Bankroll &amp; Positionsgrößen an der <strong>Börse</strong>.</>,
+                  {
+                    id: 'kelly-1',
+                    content: (
+                      <>
+                        100 % Einsatz bedeutet: ein einziger Verlust → <strong>Bankrott</strong>.
+                      </>
+                    ),
+                  },
+                  {
+                    id: 'kelly-2',
+                    content: (
+                      <>
+                        Über <Latex tex="2f^*" /> schrumpft das Kapital langfristig{' '}
+                        <strong>trotz Vorteil</strong>.
+                      </>
+                    ),
+                  },
+                  {
+                    id: 'kelly-3',
+                    content: (
+                      <>
+                        Praxis: Poker-Bankroll &amp; Positionsgrößen an der <strong>Börse</strong>.
+                      </>
+                    ),
+                  },
                 ]}
               />
             </div>
           </div>
         </Reveal>
-
-        {/* Step 3: Transition */}
-        <Reveal step={step} at={3}>
-          <TransitionCue question="Wie greifen alle diese mathematischen Bausteine am Ende zusammen?" />
-        </Reveal>
       </div>
+
+      {/* Step 3: Transition */}
+      <Reveal step={step} at={3}>
+        <TransitionCue question="Wie greifen alle diese mathematischen Bausteine am Ende zusammen?" />
+      </Reveal>
     </SlideFrame>
   );
 };

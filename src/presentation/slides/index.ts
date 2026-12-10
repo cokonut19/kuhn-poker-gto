@@ -36,7 +36,7 @@ export const PRESENTATION_SLIDES: readonly SlideDefinition[] = [
     notes: [
       'Spieltheorie untersucht Situationen, in denen mein bestes Verhalten davon abhängt, wie andere entscheiden.',
       'Der entscheidende Unterschied zu Schach: Bei Poker hat man verdeckte Karten — man weiß nicht alles über den Gegner.',
-      'Echtes Texas Hold’em hat aber Millionen möglicher Kombinationen und wäre im LK nicht per Hand lösbar.',
+      'Echtes Poker hat aber Millionen möglicher Kombinationen und wäre im LK nicht per Hand lösbar.',
     ],
     transition:
       'Deshalb reduzieren wir echtes Poker auf das kleinste mathematische Modell, in dem verdeckte Karten und Bluffen trotzdem vollständig erhalten bleiben.',
@@ -61,7 +61,7 @@ export const PRESENTATION_SLIDES: readonly SlideDefinition[] = [
     id: 4,
     section: 'Spielmodellierung',
     title: 'Der vollständige Spielbaum',
-    previewFormula: 'x_i \\in \\{\\pm 1, \\pm 2\\}',
+    previewFormula: '\\pm 1 \\text{ oder } \\pm 2 \\text{ Chips}',
     steps: 3,
     notes: [
       'Schritt 1: Spieler 1 (grün) fängt an mit Check oder Bet; Spieler 2 (gold) reagiert.',
@@ -151,7 +151,7 @@ export const PRESENTATION_SLIDES: readonly SlideDefinition[] = [
     previewFormula: '\\max\\min E = -\\tfrac{1}{18}',
     steps: 3,
     notes: [
-      'John von Neumann bewies schon 1928 für Nullsummenspiele: Man kann sich gegen den stärksten denkbaren Gegner (Best Response) optimal absichern.',
+      'John von Neumann bewies schon 1928 für Nullsummenspiele: Man kann sich gegen den stärksten denkbaren Gegner optimal absichern.',
       'Die Vergleichstabelle beweist das konkret: Wer nie blufft oder immer blufft, wird gnadenlos ausgenutzt (−2/18 bzw. −5/18).',
       'Nur α* = 1/3 hält den Verlust auf dem Minimum von −1/18 — und wechselt man nach jeder Hand die Position, ist das Spiel komplett fair (Wert 0).',
     ],

@@ -29,15 +29,25 @@ export const Slide03Rules: React.FC<{ step: number }> = ({ step }) => {
               </div>
               <BulletList
                 items={[
-                  <>
-                    Nur <strong>3 Karten</strong>: Bube (<Latex tex="J" />) &lt; Dame (
-                    <Latex tex="Q" />) &lt; König (<Latex tex="K" />).
-                  </>,
-                  <>
-                    2 Spieler (S1 und S2) erhalten verdeckt je 1 Karte → genau{' '}
-                    <Latex tex="3 \cdot 2 = 6" /> gleichwahrscheinliche Paare (je{' '}
-                    <Latex tex="\tfrac{1}{6}" />).
-                  </>,
+                  {
+                    id: 'cards-1',
+                    content: (
+                      <>
+                        Nur <strong>3 Karten</strong>: Bube (<Latex tex="J" />) &lt; Dame (
+                        <Latex tex="Q" />) &lt; König (<Latex tex="K" />).
+                      </>
+                    ),
+                  },
+                  {
+                    id: 'cards-2',
+                    content: (
+                      <>
+                        2 Spieler (S1 und S2) erhalten verdeckt je 1 Karte → genau{' '}
+                        <Latex tex="3 \cdot 2 = 6" /> gleichwahrscheinliche Paare (je{' '}
+                        <Latex tex="\tfrac{1}{6}" />).
+                      </>
+                    ),
+                  },
                 ]}
               />
             </div>
@@ -50,16 +60,31 @@ export const Slide03Rules: React.FC<{ step: number }> = ({ step }) => {
               </div>
               <BulletList
                 items={[
-                  <>
-                    Startpot: Beide zahlen <strong>1 Chip Ante</strong> (Pot = 2 Chips).
-                  </>,
-                  <>
-                    Maximal <strong>ein Einsatz</strong> von <Latex tex="+1" /> Chip pro Runde.
-                  </>,
-                  <>
-                    <strong>Nullsummenspiel:</strong> Gewinn von S1 = Verlust von S2 (
-                    <Latex tex="\pm 1" /> oder <Latex tex="\pm 2" /> Chips).
-                  </>,
+                  {
+                    id: 'bet-1',
+                    content: (
+                      <>
+                        Startpot: Beide zahlen <strong>1 Chip Ante</strong> (Pot = 2 Chips).
+                      </>
+                    ),
+                  },
+                  {
+                    id: 'bet-2',
+                    content: (
+                      <>
+                        Maximal <strong>ein Einsatz</strong> von <Latex tex="+1" /> Chip pro Runde.
+                      </>
+                    ),
+                  },
+                  {
+                    id: 'bet-3',
+                    content: (
+                      <>
+                        <strong>Nullsummenspiel:</strong> Gewinn von S1 = Verlust von S2 (
+                        <Latex tex="\pm 1" /> oder <Latex tex="\pm 2" /> Chips).
+                      </>
+                    ),
+                  },
                 ]}
               />
             </div>

@@ -74,13 +74,24 @@ export const Slide12Conclusion: React.FC<{ step: number }> = ({ step }) => {
           <FormulaBox tone="emerald" label="Fazit">
             <BulletList
               items={[
-                <>
-                  Poker ist unter unvollständiger Information <strong>kein reines Glücks- oder Bauchgefühl-Spiel</strong>.
-                </>,
-                <>
-                  Dieselben Prinzipien — von Bayes bis Kelly — steuern Entscheidungen in{' '}
-                  <strong>Wirtschaft, KI und Finanzmärkten</strong>.
-                </>,
+                {
+                  id: 'conc-1',
+                  content: (
+                    <>
+                      Poker ist unter unvollständiger Information{' '}
+                      <strong>kein reines Glücks- oder Bauchgefühl-Spiel</strong>.
+                    </>
+                  ),
+                },
+                {
+                  id: 'conc-2',
+                  content: (
+                    <>
+                      Dieselben Prinzipien — von Bayes bis Kelly — steuern Entscheidungen in{' '}
+                      <strong>Wirtschaft, KI und Finanzmärkten</strong>.
+                    </>
+                  ),
+                },
               ]}
             />
           </FormulaBox>
