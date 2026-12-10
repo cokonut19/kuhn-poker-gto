@@ -1,7 +1,6 @@
 import React from 'react';
 import { Latex } from '../Latex';
 import {
-  BulletList,
   FormulaBox,
   Reveal,
   SlideFrame,
@@ -51,48 +50,48 @@ export const Slide10LawOfLargeNumbers: React.FC<{ step: number }> = ({ step }) =
           </FormulaBox>
         </Reveal>
 
-        {/* Step 2: Convergence Table */}
+        {/* Step 2: Convergence Table + Concrete Sample-Size Example */}
         <Reveal step={step} at={2}>
-          <div className="space-y-1.5">
-            <div className="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#52525b]">
-              Typischer 95-%-Streubereich nach n Händen (Spieler 1 im Gleichgewicht)
-            </div>
-            <table className="booktabs-table text-[14px]">
-              <thead>
-                <tr>
-                  <th>Anzahl Hände <Latex tex="n" /></th>
-                  <th className="text-right">Streuung <Latex tex="\sigma / \sqrt{n}" /></th>
-                  <th className="text-center">95-%-Bereich um <Latex tex="-0{,}056" /></th>
-                  <th>Was man am Tisch erlebt</th>
-                </tr>
-              </thead>
-              <tbody>
-                {LLN_ROWS.map((row) => (
-                  <tr key={row.n}>
-                    <td className="font-mono font-semibold">{row.n}</td>
-                    <td className="text-right font-mono">{row.se}</td>
-                    <td className="text-center font-mono text-[#18181b]">{row.ci}</td>
-                    <td className="text-[#52525b]">{row.verdict}</td>
+          <div className="space-y-2.5">
+            <div className="space-y-1">
+              <div className="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#52525b]">
+                Typischer 95-%-Streubereich nach n Händen (Spieler 1 im Gleichgewicht)
+              </div>
+              <table className="booktabs-table text-[13.5px]">
+                <thead>
+                  <tr>
+                    <th>Anzahl Hände <Latex tex="n" /></th>
+                    <th className="text-right">Streuung <Latex tex="\sigma / \sqrt{n}" /></th>
+                    <th className="text-center">95-%-Bereich um <Latex tex="-0{,}056" /></th>
+                    <th>Was man am Tisch erlebt</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {LLN_ROWS.map((row) => (
+                    <tr key={row.n}>
+                      <td className="font-mono font-semibold">{row.n}</td>
+                      <td className="text-right font-mono">{row.se}</td>
+                      <td className="text-center font-mono text-[#18181b]">{row.ci}</td>
+                      <td className="text-[#52525b]">{row.verdict}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
 
-            <BulletList
-              size="sm"
-              items={[
-                {
-                  id: 'lln-takeaway',
-                  content: (
-                    <>
-                      <strong>Varianz</strong> bestimmt die einzelne Hand — erst bei großem{' '}
-                      <Latex tex="n" /> (Faktor <Latex tex="\tfrac{1}{\sqrt{n}}" />) gewinnt die bessere
-                      Strategie.
-                    </>
-                  ),
-                },
-              ]}
-            />
+            <div className="bg-[#fdf6ea] border border-[#ead7b0] rounded-lg px-4 py-2.5 flex items-center justify-between gap-6 text-[13.5px]">
+              <div>
+                <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#b45309] mr-2">
+                  Rechenbeispiel · Mindest-Stichprobe:
+                </span>
+                <span className="text-[#27272a]">
+                  Ab wann ist der Effekt (<Latex tex="\tfrac{1}{18}" />) mit 95 % Sicherheit kein Zufall mehr?
+                </span>
+              </div>
+              <div className="shrink-0 font-medium text-[#18181b]">
+                <Latex tex="1{,}96\cdot\frac{\sigma}{\sqrt{n}} < |\mu| \;\Longrightarrow\; n \ge 2.279 \approx \mathbf{2.300\text{ Hände}}" />
+              </div>
+            </div>
           </div>
         </Reveal>
       </div>

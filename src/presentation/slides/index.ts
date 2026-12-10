@@ -172,11 +172,11 @@ export const PRESENTATION_SLIDES: readonly SlideDefinition[] = [
     steps: 3,
     notes: [
       'Einzelne Hände sind extrem schwankungsanfällig: Die Streuung σ ≈ 1,35 Chips ist rund 24-mal größer als der mittlere Nachteil von 0,056.',
-      'An der Tabelle schön zeigen: Nach 10 oder 100 Händen liegt man oft deutlich im Plus — erst ab 10.000 Händen schrumpft der Fehler durch √n so stark, dass der echte Strategiewert sichtbar wird.',
+      'An der Tabelle schön zeigen: Nach 10 oder 100 Händen liegt man oft deutlich im Plus — rechnet man nach, braucht man mindestens rund 2.300 Hände, bis der Effekt von 1/18 sicher aus dem Zufallsrauschen herausragt.',
     ],
     formulaGuide: [
       '∅ₙ ist einfach unser eigener Chip-Durchschnitt nach n gespielten Händen; μ ist der theoretische Erwartungswert.',
-      'Durch die Wurzel im Nenner (σ / √n) braucht man 100-mal so viele Hände, um das Rauschen auf ein Zehntel zu drücken.',
+      'Für die Mindest-Stichprobe setzt man 1,96 · σ / √n < |μ| und löst nach n auf: n ≥ (1,96 · 1,353 / 0,0556)² ≈ 2.279 Hände.',
     ],
     transition:
       'Gut, wir haben jetzt also eine mathematisch optimale Strategie mit langfristigem Vorteil — aber wie gehen wir sicher, dass wir nicht schon durch eine einzige schlechte Runde oder Pechsträhne bankrott gehen?',
@@ -189,13 +189,13 @@ export const PRESENTATION_SLIDES: readonly SlideDefinition[] = [
     previewFormula: 'f^* = \\max(0, \\tfrac{bp - q}{b})',
     steps: 3,
     notes: [
-      'Der Erwartungswert beantwortet nur, ob ein Spiel gut ist — nicht, wie viel Geld wir pro Runde riskieren sollten.',
-      'Die Tabelle macht es greifbar: Bei 60 % Gewinnchance und Quote 1:1 sollte man genau 20 % des Kapitals setzen, niemals 100 %.',
+      'Der Erwartungswert beantwortet nur, ob ein Spiel gut ist — nicht, wie viel Geld wir insgesamt als Reserve (Bankroll) brauchen.',
+      'Umstellen liefert die Merkregel B = x / f*: Wer bei einem realistischen Poker-Vorteil (52 %, also f* = 4 %) immer 10 € setzen will, braucht mindestens 250 € Bankroll (25 Einsätze) — mit Half-Kelly 500 €.',
       'Genau diese Formel nutzen professionelle Pokerspieler für ihr Bankroll-Management — und quantitative Fonds an der Börse.',
     ],
     formulaGuide: [
-      'p ist unsere Gewinnchance, q = 1 − p die Verlustchance, und b die Netto-Quote (wie viel Reingewinn es pro 1 € Einsatz gibt).',
-      'Das max(0, …) sorgt dafür, dass wir bei einem Nachteil (b·p ≤ q) einfach gar nichts setzen.',
+      'p ist unsere Gewinnchance, q = 1 − p die Verlustchance, b die Netto-Quote (Reingewinn je 1 € Einsatz).',
+      'Setzt man den gewünschten Einsatz x pro Runde ein, ergibt B = x / f* direkt die benötigte Gesamt-Bankroll (z. B. 10 € / 0,04 = 250 €).',
     ],
     transition:
       'Damit schließt sich der Kreis von der ersten Pokerhand bis zum Kapital-Management. Schauen wir uns die komplette mathematische Kette noch einmal als Flussdiagramm im Zusammenhang an.',

@@ -97,19 +97,27 @@ describe('Presentation mathematical facts verified against Kuhn engine', () => {
 
     const variance = eX2 - eX * eX;
     const sigma = Math.sqrt(variance);
+    const minSample95 = Math.ceil(Math.pow((1.96 * sigma) / Math.abs(eX), 2));
 
     expect(eX).toBeCloseTo(-1 / 18, 10);
     expect(eX2).toBeCloseTo(11 / 6, 10);
     expect(variance).toBeCloseTo(593 / 324, 10);
     expect(sigma).toBeCloseTo(Math.sqrt(593) / 18, 10);
+    expect(minSample95).toBe(2279);
   });
 
-  test('Slide 11: Kelly Criterion examples are exact', () => {
+  test('Slide 11: Kelly Criterion and bankroll examples (x = 10 EUR) are exact', () => {
     const kelly = (p: number, b: number) => Math.max(0, (b * p - (1 - p)) / b);
 
     expect(kelly(0.6, 1)).toBeCloseTo(0.2, 10);
+    expect(10 / kelly(0.6, 1)).toBeCloseTo(50, 10);
+
     expect(kelly(0.55, 1)).toBeCloseTo(0.1, 10);
+    expect(10 / kelly(0.55, 1)).toBeCloseTo(100, 10);
+
+    expect(kelly(0.52, 1)).toBeCloseTo(0.04, 10);
+    expect(10 / kelly(0.52, 1)).toBeCloseTo(250, 10);
+
     expect(kelly(0.5, 1)).toBeCloseTo(0, 10);
-    expect(kelly(0.6, 2)).toBeCloseTo(0.4, 10);
   });
 });
