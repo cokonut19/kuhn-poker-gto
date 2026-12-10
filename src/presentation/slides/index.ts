@@ -208,7 +208,7 @@ export const PRESENTATION_SLIDES: readonly SlideDefinition[] = [
     section: 'Überblick · Herleitungskette',
     title: 'Die mathematische Herleitungskette',
     previewFormula: 'E \\to \\text{Bayes} \\to \\text{Nash} \\to \\text{Kelly}',
-    steps: 3,
+    steps: 7,
     notes: [
       'Das Flussdiagramm fasst die gesamte Logik auf einen Blick zusammen: Jedes Prinzip beantwortet genau die offene Frage des vorherigen.',
       'Oben entsteht die Strategie (Erwartungswert → Bayes → Indifferenz), unten ihre Absicherung im Praxiseinsatz (Nash/Minimax → Gesetz d. gr. Zahlen → Kelly).',

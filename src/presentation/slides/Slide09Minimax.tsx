@@ -12,7 +12,9 @@ const WORST_CASE_CARDS = [
   {
     title: 'Nie bluffen',
     alphaTex: '\\alpha = 0',
-    counter: 'Gegner foldet Dame immer gegen Bet',
+    counter: 'Gegner gibt mit der Dame gegen Bet immer auf (Fold).',
+    explanation:
+      'S1 gewinnt mit dem König gegen die Dame nur noch +1 statt +2 Chips — auf alle 6 Kartenpaare gerechnet verdoppelt sich der Verlust.',
     evTex: '-\\tfrac{2}{18}',
     approx: '−0,111',
     optimal: false,
@@ -20,7 +22,9 @@ const WORST_CASE_CARDS = [
   {
     title: 'Immer bluffen',
     alphaTex: '\\alpha = 1',
-    counter: 'Gegner callt Dame immer gegen Bet',
+    counter: 'Gegner geht mit der Dame gegen Bet immer mit (Call).',
+    explanation:
+      'Jeder Bluff mit dem Buben gegen Dame und König wird aufgedeckt und kostet −2 statt −1 Chip — der Verlust steigt auf das Fünffache.',
     evTex: '-\\tfrac{5}{18}',
     approx: '−0,278',
     optimal: false,
@@ -28,7 +32,9 @@ const WORST_CASE_CARDS = [
   {
     title: 'Optimal / Minimax',
     alphaTex: '\\alpha^* = \\tfrac{1}{3}',
-    counter: 'Gegner bleibt indifferent — kein Angriff möglich',
+    counter: 'Gegner bleibt unschlüssig — kein Angriff möglich.',
+    explanation:
+      'Gewinne mit dem König und einzelne Bluffs mit dem Buben halten sich die Waage — es bleibt nur der unvermeidbare Startnachteil.',
     evTex: '-\\tfrac{1}{18}',
     approx: '−0,056',
     optimal: true,
@@ -39,9 +45,9 @@ export const Slide09Minimax: React.FC<{ step: number }> = ({ step }) => {
   return (
     <SlideFrame subtitle="John von Neumann (1928)">
       <div className="flex-1 min-h-0 flex flex-col justify-evenly">
-        {/* Step 1: Compact FormulaBox + Plain Bullets beside it */}
+        {/* Step 1: Compact FormulaBox + Clear Text Explanation of -1/18 */}
         <Reveal step={step} at={1}>
-          <div className="grid grid-cols-[1.05fr_1.15fr] gap-8 items-center">
+          <div className="grid grid-cols-[1fr_1.25fr] gap-8 items-center">
             <FormulaBox tone="gold" label="Minimax-Prinzip · Worst Case absichern">
               <div className="space-y-1.5 text-center">
                 <div className="text-[19px]">
@@ -54,13 +60,15 @@ export const Slide09Minimax: React.FC<{ step: number }> = ({ step }) => {
             </FormulaBox>
 
             <BulletList
+              size="sm"
               items={[
                 {
                   id: 'mm-1',
                   content: (
                     <>
-                      Wähle die Strategie <Latex tex="\sigma_1" />, die auch gegen den{' '}
-                      <strong>perfekten Gegenspieler</strong> am wenigsten verliert.
+                      <strong>Idee:</strong> Wähle die Strategie <Latex tex="\sigma_1" />, die auch
+                      gegen den <strong>stärksten Gegenspieler</strong> („min“) am wenigsten
+                      verliert („max“).
                     </>
                   ),
                 },
@@ -68,8 +76,10 @@ export const Slide09Minimax: React.FC<{ step: number }> = ({ step }) => {
                   id: 'mm-2',
                   content: (
                     <>
-                      Positionsnachteil von S1 beträgt nur <Latex tex="\tfrac{1}{18}" /> Chip/Hand
-                      (bei Positionswechsel: fair = <Latex tex="0" />).
+                      <strong>Wie entsteht −1/18?</strong> Weil S1 zuerst handeln muss, verliert er
+                      im Optimum über alle 6 Kartenpaare zusammen genau <Latex tex="\tfrac{1}{3}" />{' '}
+                      Chip — pro Hand also <Latex tex="-\tfrac{1}{3} \div 6 = -\tfrac{1}{18}" />{' '}
+                      Chip (mit Positionswechsel: fair = <Latex tex="0" />).
                     </>
                   ),
                 },
@@ -82,7 +92,7 @@ export const Slide09Minimax: React.FC<{ step: number }> = ({ step }) => {
         <Reveal step={step} at={2}>
           <div className="space-y-3">
             <h2 className="font-serif text-[19px] font-semibold text-[#18181b]">
-              Spieler 1 gegen die mathematisch beste Gegenstrategie
+              Wie der Worst-Case-Verlust bei verschiedenen Bluff-Raten entsteht
             </h2>
             <div className="grid grid-cols-3 gap-6 items-stretch">
               {WORST_CASE_CARDS.map((card) => (
@@ -112,9 +122,14 @@ export const Slide09Minimax: React.FC<{ step: number }> = ({ step }) => {
                       </span>
                     </div>
 
-                    <div className="text-[14.5px] leading-snug text-[#3f3f46]">
+                    <div className="text-[14px] leading-snug text-[#3f3f46]">
                       <span className="font-semibold text-[#18181b]">Gegenantwort S2: </span>
                       {card.counter}
+                    </div>
+
+                    <div className="text-[14px] leading-snug text-[#27272a]">
+                      <span className="font-semibold text-[#18181b]">Folge: </span>
+                      {card.explanation}
                     </div>
                   </div>
 

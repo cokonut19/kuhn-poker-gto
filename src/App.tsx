@@ -202,6 +202,8 @@ export const App: React.FC = () => {
             totalSlides: PRESENTATION_SLIDES.length,
             section: currentSlide.section,
             title: currentSlide.title,
+            step: nav.step,
+            hasSteps: currentSlide.steps > 0,
           }}
         >
           <SlideComponent step={nav.step} />

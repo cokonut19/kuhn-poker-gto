@@ -7,15 +7,94 @@ import {
   TransitionCue,
 } from '../SlidePrimitives';
 
+interface StrategyLine {
+  card: string;
+  symbol: string;
+  symbolColor: string;
+  summary: React.ReactNode;
+}
+
+const P1_LINES: readonly StrategyLine[] = [
+  {
+    card: 'Bube (J)',
+    symbol: '♣',
+    symbolColor: 'text-[#18181b]',
+    summary: (
+      <>
+        In <strong>33 %</strong> (<Latex tex="\tfrac{1}{3}" />) bluffen (<em>Bet</em>), sonst{' '}
+        <em>Check</em>. Gegen Einsatz des Gegners immer <em>Fold</em>.
+      </>
+    ),
+  },
+  {
+    card: 'Dame (Q)',
+    symbol: '♥',
+    symbolColor: 'text-[#dc2626]',
+    summary: (
+      <>
+        Immer zuerst abwarten (<em>Check</em>). Setzt Spieler 2 danach, in <strong>67 %</strong> (
+        <Latex tex="\tfrac{2}{3}" />) mitgehen (<em>Call</em>).
+      </>
+    ),
+  },
+  {
+    card: 'König (K)',
+    symbol: '♠',
+    symbolColor: 'text-[#18181b]',
+    summary: (
+      <>
+        In <strong>100 %</strong> der Fälle setzen (<em>Bet</em>) und bei Gegenwehr immer mitgehen (
+        <em>Call</em>).
+      </>
+    ),
+  },
+];
+
+const P2_LINES: readonly StrategyLine[] = [
+  {
+    card: 'Bube (J)',
+    symbol: '♣',
+    symbolColor: 'text-[#18181b]',
+    summary: (
+      <>
+        Nach <em>Check</em> in <strong>33 %</strong> (<Latex tex="\tfrac{1}{3}" />) bluffen (
+        <em>Bet</em>). Nach <em>Bet</em> von S1 immer aufgeben (<em>Fold</em>).
+      </>
+    ),
+  },
+  {
+    card: 'Dame (Q)',
+    symbol: '♥',
+    symbolColor: 'text-[#dc2626]',
+    summary: (
+      <>
+        Nach <em>Check</em> ebenfalls <em>Check</em>. Nach <em>Bet</em> von S1 in{' '}
+        <strong>33 %</strong> (<Latex tex="\tfrac{1}{3}" />) mitgehen (<em>Call</em>).
+      </>
+    ),
+  },
+  {
+    card: 'König (K)',
+    symbol: '♠',
+    symbolColor: 'text-[#18181b]',
+    summary: (
+      <>
+        Nach <em>Check</em> immer setzen (<strong>100 %</strong> <em>Bet</em>), nach <em>Bet</em>{' '}
+        immer mitgehen (<strong>100 %</strong> <em>Call</em>).
+      </>
+    ),
+  },
+];
+
 export const Slide08Nash: React.FC<{ step: number }> = ({ step }) => {
   return (
     <SlideFrame subtitle="John F. Nash (1950)">
       <div className="flex-1 min-h-0 flex flex-col justify-evenly">
-        {/* Step 1: Definition & Mixed Strategies (plain bullets, no box) */}
+        {/* Step 1: General & Thorough Explanation */}
         <Reveal step={step} at={1}>
           <div className="space-y-2.5">
             <h2 className="font-serif text-[20px] font-semibold text-[#18181b]">
-              Was ist ein Nash-Gleichgewicht?
+              Was ist ein Nash-Gleichgewicht? (Allgemeine Spieltheorie)
             </h2>
             <BulletList
               items={[
@@ -23,8 +102,9 @@ export const Slide08Nash: React.FC<{ step: number }> = ({ step }) => {
                   id: 'nash-1',
                   content: (
                     <>
-                      <strong>Stabiler Zustand:</strong> Eine Strategie-Kombination, bei der sich{' '}
-                      <strong>kein Spieler</strong> durch einseitiges Ändern verbessern kann.
+                      <strong>Gegenseitig beste Antwort:</strong> Eine Kombination aus Strategien,
+                      bei der jeder Spieler bereits die beste Wahl angesichts der Strategie aller
+                      anderen trifft (z. B. beim Poker, bei Preiskämpfen oder Auktionen).
                     </>
                   ),
                 },
@@ -32,9 +112,21 @@ export const Slide08Nash: React.FC<{ step: number }> = ({ step }) => {
                   id: 'nash-2',
                   content: (
                     <>
-                      <strong>Zufall ist Pflicht (gemischte Strategie):</strong> Jedes starre Muster
-                      („immer“ oder „nie“) wird sofort durchschaut — deshalb wählt man feste{' '}
-                      <strong>Wahrscheinlichkeiten</strong>.
+                      <strong>Stabiler Zustand:</strong> <strong>Kein Spieler</strong> kann sich
+                      durch einseitiges Ändern seiner Strategie verbessern — wer allein abweicht,
+                      verliert im Schnitt oder gewinnt nichts dazu.
+                    </>
+                  ),
+                },
+                {
+                  id: 'nash-3',
+                  content: (
+                    <>
+                      <strong>Reine vs. gemischte Strategie (Nash, 1950):</strong> Reicht eine{' '}
+                      <strong>reine Strategie</strong> (feste Aktion ohne Zufall, z. B. immer{' '}
+                      <em>Bet</em>) nicht aus, existiert immer eine{' '}
+                      <strong>gemischte Strategie</strong> (bewusster Zufall mit festen
+                      Wahrscheinlichkeiten).
                     </>
                   ),
                 },
@@ -43,100 +135,41 @@ export const Slide08Nash: React.FC<{ step: number }> = ({ step }) => {
           </div>
         </Reveal>
 
-        {/* Step 2: Clean Jargon-Free Strategy Tables */}
+        {/* Step 2: Plain-Language Strategy Overviews */}
         <Reveal step={step} at={2}>
-          <div className="grid grid-cols-2 gap-6">
-            <div>
-              <div className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0f766e] mb-2">
-                Spieler 1 · Optimale Strategie (α* = 1/3)
+          <div className="border-t border-[#e4e2dc] pt-5 grid grid-cols-2 gap-10">
+            <div className="space-y-2.5">
+              <h3 className="font-serif text-[18px] font-semibold text-[#0f766e]">
+                Spieler 1 (eröffnet die Runde)
+              </h3>
+              <div className="divide-y divide-[#e4e2dc]">
+                {P1_LINES.map((row) => (
+                  <div key={row.card} className="py-2.5 flex items-baseline gap-3 text-[15px]">
+                    <span className="font-serif font-semibold text-[#18181b] w-24 shrink-0">
+                      <span className={`mr-1.5 ${row.symbolColor}`}>{row.symbol}</span>
+                      {row.card}
+                    </span>
+                    <span className="text-[#27272a] leading-snug">{row.summary}</span>
+                  </div>
+                ))}
               </div>
-              <table className="booktabs-table text-[14px]">
-                <thead>
-                  <tr>
-                    <th>Karte</th>
-                    <th className="text-right">Eröffnen (Bet)</th>
-                    <th className="text-right">Nach Check → Bet (Call)</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td className="font-serif font-semibold">Bube (J)</td>
-                    <td className="text-right">
-                      <Latex tex="\tfrac{1}{3}" />{' '}
-                      <span className="text-[#71717a] text-[12px]">(Bluff)</span>
-                    </td>
-                    <td className="text-right">
-                      <Latex tex="0" /> <span className="text-[#71717a] text-[12px]">(Fold)</span>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td className="font-serif font-semibold">Dame (Q)</td>
-                    <td className="text-right">
-                      <Latex tex="0" /> <span className="text-[#71717a] text-[12px]">(Check)</span>
-                    </td>
-                    <td className="text-right">
-                      <Latex tex="\tfrac{2}{3}" />{' '}
-                      <span className="text-[#71717a] text-[12px]">(meist Call)</span>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td className="font-serif font-semibold">König (K)</td>
-                    <td className="text-right">
-                      <Latex tex="1" />{' '}
-                      <span className="text-[#71717a] text-[12px]">(immer Bet)</span>
-                    </td>
-                    <td className="text-right">
-                      <Latex tex="1" /> <span className="text-[#71717a] text-[12px]">(immer Call)</span>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
             </div>
 
-            <div>
-              <div className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#b45309] mb-2">
-                Spieler 2 · Eindeutige Gleichgewichtsstrategie
+            <div className="border-l border-[#e4e2dc] pl-10 space-y-2.5">
+              <h3 className="font-serif text-[18px] font-semibold text-[#b45309]">
+                Spieler 2 (reagiert auf Spieler 1)
+              </h3>
+              <div className="divide-y divide-[#e4e2dc]">
+                {P2_LINES.map((row) => (
+                  <div key={row.card} className="py-2.5 flex items-baseline gap-3 text-[15px]">
+                    <span className="font-serif font-semibold text-[#18181b] w-24 shrink-0">
+                      <span className={`mr-1.5 ${row.symbolColor}`}>{row.symbol}</span>
+                      {row.card}
+                    </span>
+                    <span className="text-[#27272a] leading-snug">{row.summary}</span>
+                  </div>
+                ))}
               </div>
-              <table className="booktabs-table text-[14px]">
-                <thead>
-                  <tr>
-                    <th>Karte</th>
-                    <th className="text-right">Nach Check (Bet)</th>
-                    <th className="text-right">Nach Bet (Call)</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td className="font-serif font-semibold">Bube (J)</td>
-                    <td className="text-right">
-                      <Latex tex="\tfrac{1}{3}" />{' '}
-                      <span className="text-[#71717a] text-[12px]">(Bluff)</span>
-                    </td>
-                    <td className="text-right">
-                      <Latex tex="0" /> <span className="text-[#71717a] text-[12px]">(Fold)</span>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td className="font-serif font-semibold">Dame (Q)</td>
-                    <td className="text-right">
-                      <Latex tex="0" /> <span className="text-[#71717a] text-[12px]">(Check)</span>
-                    </td>
-                    <td className="text-right">
-                      <Latex tex="\tfrac{1}{3}" />{' '}
-                      <span className="text-[#71717a] text-[12px]">(teils Call)</span>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td className="font-serif font-semibold">König (K)</td>
-                    <td className="text-right">
-                      <Latex tex="1" /> <span className="text-[#71717a] text-[12px]">(immer Bet)</span>
-                    </td>
-                    <td className="text-right">
-                      <Latex tex="1" /> <span className="text-[#71717a] text-[12px]">(immer Call)</span>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
             </div>
           </div>
         </Reveal>

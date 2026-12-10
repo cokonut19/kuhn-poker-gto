@@ -1,4 +1,4 @@
-import React, { createContext, useContext } from 'react';
+import React, { createContext, useContext, useLayoutEffect, useRef, useState } from 'react';
 
 export type Tone = 'emerald' | 'gold' | 'neutral';
 
@@ -7,6 +7,8 @@ export interface SlideMeta {
   totalSlides: number;
   section: string;
   title: string;
+  step?: number;
+  hasSteps?: boolean;
 }
 
 const SlideMetaContext = createContext<SlideMeta>({
@@ -14,6 +16,8 @@ const SlideMetaContext = createContext<SlideMeta>({
   totalSlides: 1,
   section: '',
   title: '',
+  step: 0,
+  hasSteps: false,
 });
 
 export const SlideMetaProvider: React.FC<{
@@ -51,27 +55,56 @@ interface SlideFrameProps {
 
 /**
  * Standard 1152x864 (4:3) LaTeX-Beamer / Keynote slide layout reading slide metadata from context.
+ * When a slide has steps, the title starts centered at step 0 and glides to top-left at step >= 1.
  */
 export const SlideFrame: React.FC<SlideFrameProps> = ({
-  subtitle,
   children,
 }) => {
-  const { slideNumber, totalSlides, title } =
+  const { slideNumber, totalSlides, title, step = 0, hasSteps = false } =
     useContext(SlideMetaContext);
+  const isIntroTitle = hasSteps && step === 0;
+
+  const headerRowRef = useRef<HTMLDivElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const [introOffset, setIntroOffset] = useState<{ dx: number; dy: number }>({
+    dx: 0,
+    dy: 330,
+  });
+
+  useLayoutEffect(() => {
+    const row = headerRowRef.current;
+    const h1 = titleRef.current;
+    if (!row || !h1) return;
+
+    const scale = 1.24;
+    const availW = row.clientWidth;
+    const scaledW = h1.offsetWidth * scale;
+    const dx = Math.max(0, (availW - scaledW) / 2);
+    const dy = 330;
+    setIntroOffset({ dx, dy });
+  }, [title, slideNumber]);
 
   return (
     <SlideCanvas className="px-12 pt-10 pb-7">
-      {/* Header */}
-      <header className="shrink-0 border-b border-[#e4e2dc] pb-4">
-        <div className="flex items-baseline justify-between gap-6">
-          <h1 className="font-serif text-[34px] leading-[1.14] font-semibold tracking-tight text-[#18181b]">
+      {/* Header (no gray subtitle in top-right) */}
+      <header
+        className={`shrink-0 border-b pb-4 transition-colors duration-300 ${
+          isIntroTitle ? 'border-transparent' : 'border-[#e4e2dc]'
+        }`}
+      >
+        <div ref={headerRowRef} className="flex items-baseline justify-between gap-6">
+          <h1
+            key={slideNumber}
+            ref={titleRef}
+            className="inline-block font-serif text-[34px] leading-[1.14] font-semibold tracking-tight text-[#18181b] origin-left transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+            style={{
+              transform: isIntroTitle
+                ? `translate(${introOffset.dx.toFixed(1)}px, ${introOffset.dy}px) scale(1.24)`
+                : 'translate(0px, 0px) scale(1)',
+            }}
+          >
             {title}
           </h1>
-          {subtitle && (
-            <span className="text-[15px] text-[#52525b] font-sans shrink-0">
-              {subtitle}
-            </span>
-          )}
         </div>
       </header>
 

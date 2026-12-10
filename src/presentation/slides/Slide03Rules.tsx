@@ -32,7 +32,11 @@ export const Slide03Rules: React.FC<{ step: number }> = ({ step }) => {
         </Reveal>
 
         {/* Bottom: Balanced 2-Column Rules & Vocabulary */}
-        <div className="border-t border-[#e4e2dc] pt-6 grid grid-cols-[1.15fr_1fr] gap-10 items-start">
+        <div
+          className={`border-t pt-6 grid grid-cols-[1.15fr_1fr] gap-10 items-start transition-colors duration-300 ${
+            step >= 1 ? 'border-[#e4e2dc]' : 'border-transparent'
+          }`}
+        >
           {/* Left: Compact Bullet Rules */}
           <div className="space-y-5">
             <Reveal step={step} at={1}>

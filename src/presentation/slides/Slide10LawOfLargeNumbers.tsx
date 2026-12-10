@@ -219,65 +219,79 @@ const LlnConvergenceChart: React.FC = () => {
 };
 
 export const Slide10LawOfLargeNumbers: React.FC<{ step: number }> = ({ step }) => {
+  const isSoloStep1 = step <= 1;
+
   return (
     <SlideFrame subtitle="Warum eine einzelne Hand nichts über die Strategie beweist">
       <div className="flex-1 min-h-0 flex flex-col justify-evenly">
-        {/* Step 1: Compact FormulaBox + Plain BulletList legend */}
-        <Reveal step={step} at={1}>
-          <div className="grid grid-cols-[1.05fr_1.2fr] gap-8 items-center">
+        {/* Step 1: Centered (FormulaBox + centered bullets below) at step 1; upper-third side-by-side at step >= 2 */}
+        <Reveal
+          step={step}
+          at={1}
+          className={isSoloStep1 ? 'flex-1 flex items-center justify-center' : ''}
+        >
+          <div
+            className={`transition-all duration-300 ${
+              isSoloStep1
+                ? 'flex flex-col items-center gap-6'
+                : 'grid grid-cols-[1.05fr_1.2fr] gap-8 items-center'
+            }`}
+          >
             <FormulaBox
               tone="emerald"
               label="Gesetz der großen Zahlen · Konvergenz"
-              className="py-2.5"
+              className={isSoloStep1 ? 'py-3.5 px-10' : 'py-2.5'}
             >
               <div className="space-y-1 text-center">
-                <div className="text-[19px]">
+                <div className={isSoloStep1 ? 'text-[22px]' : 'text-[19px]'}>
                   <Latex tex="\varnothing_n \;\xrightarrow{\;n \to \infty\;}\; \mu = -\frac{1}{18} \approx -0{,}056" block />
                 </div>
-                <div className="text-[15px] text-[#3f3f46]">
+                <div className={isSoloStep1 ? 'text-[17px] text-[#3f3f46]' : 'text-[15px] text-[#3f3f46]'}>
                   <Latex tex="\text{Typische Abweichung} \approx \frac{\sigma}{\sqrt{n}}" />
                 </div>
               </div>
             </FormulaBox>
 
-            <BulletList
-              size="sm"
-              items={[
-                {
-                  id: 'lln-1',
-                  content: (
-                    <>
-                      <Latex tex="\varnothing_n" /> : eigener <strong>Durchschnittsgewinn</strong>{' '}
-                      nach <Latex tex="n" /> Händen
-                    </>
-                  ),
-                },
-                {
-                  id: 'lln-2',
-                  content: (
-                    <>
-                      <Latex tex="\mu" /> : theoretischer <strong>Erwartungswert</strong> (
-                      <Latex tex="-0{,}056" /> Chips/Hand)
-                    </>
-                  ),
-                },
-                {
-                  id: 'lln-3',
-                  content: (
-                    <>
-                      <Latex tex="\sigma" /> : <strong>Streuung</strong> je Hand (
-                      <Latex tex="\approx 1{,}35" /> Chips — <Latex tex="24\times" /> größer als{' '}
-                      <Latex tex="|\mu|" />)
-                    </>
-                  ),
-                },
-              ]}
-            />
+            <div className={isSoloStep1 ? 'w-fit mx-auto' : undefined}>
+              <BulletList
+                size={isSoloStep1 ? 'md' : 'sm'}
+                items={[
+                  {
+                    id: 'lln-1',
+                    content: (
+                      <>
+                        <Latex tex="\varnothing_n" /> : eigener <strong>Durchschnittsgewinn</strong>{' '}
+                        nach <Latex tex="n" /> Händen
+                      </>
+                    ),
+                  },
+                  {
+                    id: 'lln-2',
+                    content: (
+                      <>
+                        <Latex tex="\mu" /> : theoretischer <strong>Erwartungswert</strong> (
+                        <Latex tex="-0{,}056" /> Chips/Hand)
+                      </>
+                    ),
+                  },
+                  {
+                    id: 'lln-3',
+                    content: (
+                      <>
+                        <Latex tex="\sigma" /> : <strong>Streuung</strong> je Hand (
+                        <Latex tex="\approx 1{,}35" /> Chips — <Latex tex="24\times" /> größer als{' '}
+                        <Latex tex="|\mu|" />)
+                      </>
+                    ),
+                  },
+                ]}
+              />
+            </div>
           </div>
         </Reveal>
 
         {/* Step 2: 95% Confidence Funnel Graph + Sample-Size Example */}
-        <Reveal step={step} at={2}>
+        <Reveal step={step} at={2} collapse>
           <div className="space-y-3">
             <div className="space-y-1">
               <div className="flex items-center justify-between gap-4">

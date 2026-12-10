@@ -56,7 +56,11 @@ export const Slide07Indifference: React.FC<{ step: number }> = ({ step }) => {
         </Reveal>
 
         {/* Bottom: 2-Column Derivation (Left) + Bayes Result (Right) */}
-        <div className="border-t border-[#e4e2dc] pt-5 grid grid-cols-[1.15fr_1fr] gap-10 items-center">
+        <div
+          className={`border-t pt-5 grid grid-cols-[1.15fr_1fr] gap-10 items-center transition-colors duration-300 ${
+            step >= 2 ? 'border-[#e4e2dc]' : 'border-transparent'
+          }`}
+        >
           <Reveal step={step} at={2}>
             <FormulaBox tone="emerald" label="Gleichsetzen der Erwartungswerte & Auflösen nach α">
               <div className="space-y-1.5 text-[17px]">

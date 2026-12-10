@@ -113,19 +113,27 @@ export const Slide12DerivationFlow: React.FC<{ step: number }> = ({ step }) => {
   return (
     <SlideFrame subtitle="Wie jedes Prinzip das nächste erzwingt">
       <div className="flex-1 min-h-0 flex flex-col justify-center">
-        {/* Row 1: Principles 1 -> 2 -> 3 */}
-        <Reveal step={step} at={1}>
-          <div className="grid grid-cols-[1fr_96px_1fr_96px_1fr] items-center">
+        {/* Row 1: Principles 1 -> 2 -> 3 (revealed one box per click) */}
+        <div className="grid grid-cols-[1fr_96px_1fr_96px_1fr] items-center">
+          <Reveal step={step} at={1}>
             <FlowCard node={ROW_1[0]} />
+          </Reveal>
+          <Reveal step={step} at={2}>
             <RightArrow label="Ändert Bet 50/50?" />
+          </Reveal>
+          <Reveal step={step} at={2}>
             <FlowCard node={ROW_1[1]} />
+          </Reveal>
+          <Reveal step={step} at={3}>
             <RightArrow label="Welches α?" />
+          </Reveal>
+          <Reveal step={step} at={3}>
             <FlowCard node={ROW_1[2]} />
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
 
         {/* Orthogonal Connector from Card 3 (right) -> Card 4 (left) */}
-        <Reveal step={step} at={2}>
+        <Reveal step={step} at={4}>
           <div className="relative w-full h-[76px]">
             <svg
               viewBox="0 0 1056 76"
@@ -147,19 +155,29 @@ export const Slide12DerivationFlow: React.FC<{ step: number }> = ({ step }) => {
               </span>
             </div>
           </div>
-
-          {/* Row 2: Principles 4 -> 5 -> 6 */}
-          <div className="grid grid-cols-[1fr_96px_1fr_96px_1fr] items-center">
-            <FlowCard node={ROW_2[0]} />
-            <RightArrow label="Einzelne Verluste?" />
-            <FlowCard node={ROW_2[1]} />
-            <RightArrow label="Kein Bankrott?" />
-            <FlowCard node={ROW_2[2]} />
-          </div>
         </Reveal>
+
+        {/* Row 2: Principles 4 -> 5 -> 6 (revealed one box per click) */}
+        <div className="grid grid-cols-[1fr_96px_1fr_96px_1fr] items-center">
+          <Reveal step={step} at={4}>
+            <FlowCard node={ROW_2[0]} />
+          </Reveal>
+          <Reveal step={step} at={5}>
+            <RightArrow label="Einzelne Verluste?" />
+          </Reveal>
+          <Reveal step={step} at={5}>
+            <FlowCard node={ROW_2[1]} />
+          </Reveal>
+          <Reveal step={step} at={6}>
+            <RightArrow label="Kein Bankrott?" />
+          </Reveal>
+          <Reveal step={step} at={6}>
+            <FlowCard node={ROW_2[2]} />
+          </Reveal>
+        </div>
       </div>
 
-      <Reveal step={step} at={3} collapse>
+      <Reveal step={step} at={7} collapse>
         <TransitionCue question="Welche Bedeutung haben diese Prinzipien weit über Kuhn-Poker hinaus?" />
       </Reveal>
     </SlideFrame>

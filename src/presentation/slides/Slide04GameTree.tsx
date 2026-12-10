@@ -19,7 +19,7 @@ export const Slide04GameTree: React.FC<{ step: number }> = ({ step }) => {
     <SlideFrame subtitle="Alle 5 möglichen Spielverläufe">
       <div className="flex-1 min-h-0 flex flex-col justify-between gap-2">
         {/* Large Light-Mode SVG Game Tree that dynamically scales down as bottom texts appear */}
-        <div className="w-full flex-1 min-h-0 flex items-center justify-center">
+        <Reveal step={step} at={1} className="w-full flex-1 min-h-0 flex items-center justify-center">
           <svg
             viewBox="0 0 1056 500"
             className={`w-full h-full ${treeMaxH} transition-[max-height] duration-300 ease-out font-sans`}
@@ -180,7 +180,7 @@ export const Slide04GameTree: React.FC<{ step: number }> = ({ step }) => {
               </text>
             </g>
           </svg>
-        </div>
+        </Reveal>
 
         {/* Crisp 2-Item Legend as plain bullets, dynamically expanding from step 1 */}
         <Reveal step={step} at={1} collapse>
