@@ -10,7 +10,8 @@ import { Slide08Nash } from './Slide08Nash';
 import { Slide09Minimax } from './Slide09Minimax';
 import { Slide10LawOfLargeNumbers } from './Slide10LawOfLargeNumbers';
 import { Slide11Kelly } from './Slide11Kelly';
-import { Slide12Conclusion } from './Slide12Conclusion';
+import { Slide12DerivationFlow } from './Slide12DerivationFlow';
+import { Slide13Conclusion } from './Slide13Conclusion';
 
 export const PRESENTATION_SLIDES: readonly SlideDefinition[] = [
   {
@@ -197,19 +198,33 @@ export const PRESENTATION_SLIDES: readonly SlideDefinition[] = [
       'Das max(0, …) sorgt dafür, dass wir bei einem Nachteil (b·p ≤ q) einfach gar nichts setzen.',
     ],
     transition:
-      'Damit schließt sich der Kreis von der ersten Pokerhand bis zum Kapital-Management. Schauen wir uns zum Schluss die komplette mathematische Kette noch einmal im Zusammenhang an.',
+      'Damit schließt sich der Kreis von der ersten Pokerhand bis zum Kapital-Management. Schauen wir uns die komplette mathematische Kette noch einmal als Flussdiagramm im Zusammenhang an.',
     Component: Slide11Kelly,
   },
   {
     id: 12,
-    section: 'Fazit & Zusammenfassung',
+    section: 'Überblick · Herleitungskette',
     title: 'Die mathematische Herleitungskette',
-    previewFormula: '\\text{EV} \\to \\text{Bayes} \\to \\text{Nash} \\to \\text{Kelly}',
+    previewFormula: 'E \\to \\text{Bayes} \\to \\text{Nash} \\to \\text{Kelly}',
+    steps: 3,
+    notes: [
+      'Das Flussdiagramm fasst die gesamte Logik auf einen Blick zusammen: Jedes Prinzip beantwortet genau die offene Frage des vorherigen.',
+      'Oben entsteht die Strategie (Erwartungswert → Bayes → Indifferenz), unten ihre Absicherung im Praxiseinsatz (Nash/Minimax → Gesetz d. gr. Zahlen → Kelly).',
+    ],
+    transition:
+      'Damit haben wir das Mini-Modell komplett verstanden. Aber was bedeuten diese Prinzipien nun für echtes Poker — und für Bereiche ganz außerhalb des Spieltisches?',
+    Component: Slide12DerivationFlow,
+  },
+  {
+    id: 13,
+    section: 'Fazit & Ausblick',
+    title: 'Was wir mitnehmen: Über Kuhn-Poker hinaus',
+    previewFormula: '\\text{Poker} \\cdot \\text{Wirtschaft} \\cdot \\text{Politik}',
     steps: 2,
     notes: [
-      'Die sechs Schritte noch einmal als rote Linie nachzeichnen: Jedes Prinzip beantwortet genau die offene Frage des vorherigen.',
-      'Schlussbotschaft: Mathematik erklärt beim Poker nicht nur Wahrscheinlichkeiten, sondern zwingt selbst das Bluffen herbei.',
+      'Drei Brücken schlagen: Erstens zu echtem Poker (Texas Hold’em und moderne KIs wie Pluribus), zweitens zu Wirtschaft/Börse und drittens zu Politik & Verhandlungen.',
+      'Abschluss: Spieltheorie ist kein reines Spielzeug — sie liefert Werkzeuge für jede Entscheidung unter Unsicherheit.',
     ],
-    Component: Slide12Conclusion,
+    Component: Slide13Conclusion,
   },
 ];
