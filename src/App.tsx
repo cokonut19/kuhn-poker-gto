@@ -131,18 +131,20 @@ export const App: React.FC = () => {
         return;
       }
 
+      const activeSlide = PRESENTATION_SLIDES[nav.slideIndex] ?? PRESENTATION_SLIDES[0];
+      const isInteractive = Boolean(activeSlide.interactive);
+
       if (
         e.key === 'ArrowRight' ||
-        e.key === ' ' ||
         e.key === 'PageDown' ||
-        e.key === 'Enter'
+        (!isInteractive && (e.key === ' ' || e.key === 'Enter'))
       ) {
         e.preventDefault();
         handleAdvance();
       } else if (
         e.key === 'ArrowLeft' ||
         e.key === 'PageUp' ||
-        e.key === 'Backspace'
+        (!isInteractive && e.key === 'Backspace')
       ) {
         e.preventDefault();
         handleRetreat();
@@ -161,6 +163,7 @@ export const App: React.FC = () => {
     handleAdvance,
     handleRetreat,
     handleSelectSlide,
+    nav.slideIndex,
     notesOpen,
     overviewOpen,
     toggleFullscreen,
@@ -191,6 +194,7 @@ export const App: React.FC = () => {
         onToggleNotes={() => setNotesOpen((v) => !v)}
         onToggleFullscreen={toggleFullscreen}
         notesOpen={notesOpen}
+        interactive={Boolean(currentSlide.interactive)}
       >
         <SlideMetaProvider
           value={{

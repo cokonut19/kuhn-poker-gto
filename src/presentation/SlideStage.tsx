@@ -22,6 +22,7 @@ interface SlideStageProps {
   onToggleNotes: () => void;
   onToggleFullscreen: () => void;
   notesOpen: boolean;
+  interactive?: boolean;
   children: React.ReactNode;
 }
 
@@ -42,6 +43,7 @@ export const SlideStage: React.FC<SlideStageProps> = ({
   onToggleNotes,
   onToggleFullscreen,
   notesOpen,
+  interactive = false,
   children,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -90,14 +92,16 @@ export const SlideStage: React.FC<SlideStageProps> = ({
     >
       {/* Scaled 16:9 Slide Canvas */}
       <div
-        className="relative shrink-0 shadow-slide cursor-pointer"
+        className={`relative shrink-0 shadow-slide ${
+          interactive ? 'cursor-default' : 'cursor-pointer'
+        }`}
         style={{
           width: SLIDE_WIDTH,
           height: SLIDE_HEIGHT,
           transform: `scale(${scale})`,
           transformOrigin: 'center center',
         }}
-        onClick={onAdvance}
+        onClick={interactive ? undefined : onAdvance}
       >
         {children}
 
@@ -117,6 +121,8 @@ export const SlideStage: React.FC<SlideStageProps> = ({
         className={`fixed bottom-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1 rounded-full bg-[#18181b]/90 text-zinc-100 border border-white/10 px-2.5 py-1.5 shadow-xl backdrop-blur-md text-xs transition-opacity duration-200 ${
           controlsVisible
             ? 'opacity-100 pointer-events-auto'
+            : interactive
+            ? 'opacity-80 hover:opacity-100 pointer-events-auto'
             : 'opacity-0 pointer-events-none'
         }`}
       >

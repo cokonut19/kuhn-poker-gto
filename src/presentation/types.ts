@@ -6,6 +6,7 @@ export interface SlideDefinition {
   title: string;
   previewFormula?: string;
   steps: number;
+  interactive?: boolean;
   notes: string[];
   formulaGuide?: string[];
   transition?: string;

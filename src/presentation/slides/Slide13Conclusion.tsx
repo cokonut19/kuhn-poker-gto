@@ -1,5 +1,5 @@
 import React from 'react';
-import { BulletList, FormulaBox, Reveal, SlideFrame } from '../SlidePrimitives';
+import { BulletList, FormulaBox, Reveal, SlideFrame, TransitionCue } from '../SlidePrimitives';
 
 export const Slide13Conclusion: React.FC<{ step: number }> = ({ step }) => {
   return (
@@ -140,6 +140,11 @@ export const Slide13Conclusion: React.FC<{ step: number }> = ({ step }) => {
           </FormulaBox>
         </Reveal>
       </div>
+
+      {/* Step 3: Transition to Live Testing */}
+      <Reveal step={step} at={3}>
+        <TransitionCue question="Genug Theorie — auf den nächsten zwei Folien könnt ihr die Prinzipien jetzt selbst live testen!" />
+      </Reveal>
     </SlideFrame>
   );
 };

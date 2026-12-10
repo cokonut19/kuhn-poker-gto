@@ -79,6 +79,66 @@
   transform: translateY(0);
 }
 
+@keyframes dealIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-deal {
+  animation: dealIn 0.18s ease-out both;
+}
+
+/* Light Beamer range slider styling */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range']::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 9999px;
+  background: #d6d3cb;
+}
+
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 17px;
+  height: 17px;
+  margin-top: -6px;
+  border-radius: 9999px;
+  background: #0f766e;
+  border: 2px solid #faf9f6;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+input[type='range']::-webkit-slider-thumb:hover {
+  background: #0d625b;
+}
+
+input[type='range']::-moz-range-track {
+  height: 5px;
+  border-radius: 9999px;
+  background: #d6d3cb;
+}
+
+input[type='range']::-moz-range-thumb {
+  width: 17px;
+  height: 17px;
+  border-radius: 9999px;
+  background: #0f766e;
+  border: 2px solid #faf9f6;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
 /* Subtle light scrollbars for overview/notes overlays */
 ::-webkit-scrollbar {
   width: 6px;

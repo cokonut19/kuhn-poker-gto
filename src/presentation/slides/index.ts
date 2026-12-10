@@ -12,6 +12,8 @@ import { Slide10LawOfLargeNumbers } from './Slide10LawOfLargeNumbers';
 import { Slide11Kelly } from './Slide11Kelly';
 import { Slide12DerivationFlow } from './Slide12DerivationFlow';
 import { Slide13Conclusion } from './Slide13Conclusion';
+import { Slide14LiveBot } from './Slide14LiveBot';
+import { Slide15MonteCarlo } from './Slide15MonteCarlo';
 
 export const PRESENTATION_SLIDES: readonly SlideDefinition[] = [
   {
@@ -220,11 +222,41 @@ export const PRESENTATION_SLIDES: readonly SlideDefinition[] = [
     section: 'Fazit & Ausblick',
     title: 'Was wir mitnehmen: Über Kuhn-Poker hinaus',
     previewFormula: '\\text{Poker} \\cdot \\text{Wirtschaft} \\cdot \\text{Politik}',
-    steps: 2,
+    steps: 3,
     notes: [
       'Drei Brücken schlagen: Erstens zu echtem Poker (Texas Hold’em und moderne KIs wie Pluribus), zweitens zu Wirtschaft/Börse und drittens zu Politik & Verhandlungen.',
       'Abschluss: Spieltheorie ist kein reines Spielzeug — sie liefert Werkzeuge für jede Entscheidung unter Unsicherheit.',
     ],
+    transition:
+      'Genug Theorie — auf den nächsten beiden Folien könnt ihr alle diese Prinzipien jetzt live am Tisch gegen unseren GTO-Bot und in der 10.000-Hände-Simulation selbst testen!',
     Component: Slide13Conclusion,
+  },
+  {
+    id: 14,
+    section: 'Live-Test · Spieltisch',
+    title: 'Selbst testen: Gegen den GTO-Bot',
+    previewFormula: '\\text{Mensch vs. Nash } (\\alpha^* = \\tfrac{1}{3})',
+    steps: 0,
+    interactive: true,
+    notes: [
+      'Freiwillige aus dem Kurs können ein paar Hände live gegen die optimale Gleichgewichts-Strategie spielen.',
+      'Rechts im Mathe-Blick sieht man nach jeder Hand direkt, mit welcher Wahrscheinlichkeit der Bot z. B. mit einem Buben geblufft hat — und ob der eigene Zug optimal war.',
+    ],
+    transition:
+      'Ein paar Hände zeigen vor allem Varianz und einzelne Bluffs. Schauen wir uns jetzt auf der letzten Folie im Zeitraffer an, was über 10.000 Hände passiert!',
+    Component: Slide14LiveBot,
+  },
+  {
+    id: 15,
+    section: 'Live-Test · Simulation',
+    title: 'Selbst testen: 10.000-Hände-Simulation',
+    previewFormula: 'n = 10.000 \\;\\;(\\text{Monte Carlo})',
+    steps: 0,
+    interactive: true,
+    notes: [
+      'Am besten zuerst „Adaptiver Gegner“ wählen und α = 0 % sowie α = 100 % testen: Der Gewinn bricht sofort nach unten ein.',
+      'Danach auf „Optimum (α* = 1/3)“ klicken: Die Kurve stabilisiert sich über tausende Hände sauber bei −1/18 — der direkte Beweis für Minimax und das Gesetz der großen Zahlen.',
+    ],
+    Component: Slide15MonteCarlo,
   },
 ];
