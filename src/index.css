@@ -4,103 +4,92 @@
 
 @layer base {
   html,
-  body {
-    background-color: #0e1116;
-    color: #f4f4f5;
-    min-height: 100dvh;
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #1c1e22;
+    color: #18181b;
     -webkit-tap-highlight-color: transparent;
-    overscroll-behavior-y: none;
-  }
-
-  button,
-  input,
-  select {
-    touch-action: manipulation;
+    overscroll-behavior: none;
   }
 }
 
-/* Calm, matte poker table felt */
-.felt-surface {
-  background-color: #143d2e;
+/* KaTeX inherits presentation ink colors cleanly */
+.katex {
+  color: inherit;
+  font-size: 1.04em;
 }
 
-/* Flat, clean dark card surface */
-.panel {
-  background-color: #161b22;
-  border: 1px solid #272d37;
+.katex-display {
+  margin: 0.15em 0 !important;
 }
 
-/* Clean mathematical typography */
+/* Clean mathematical serif fallback */
 .math-font {
-  font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', Georgia, serif;
+  font-family: 'KaTeX_Main', 'Source Serif 4', Georgia, serif;
 }
 
-@keyframes dealIn {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* Crisp LaTeX booktabs table styling */
+.booktabs-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 2px solid #18181b;
+  border-bottom: 2px solid #18181b;
+  font-variant-numeric: tabular-nums;
 }
 
-.animate-deal {
-  animation: dealIn 0.18s ease-out both;
+.booktabs-table thead tr {
+  border-bottom: 1px solid #52525b;
 }
 
-/* Simple, uniform range slider */
-input[type='range'] {
-  -webkit-appearance: none;
-  appearance: none;
-  background: transparent;
-  cursor: pointer;
+.booktabs-table th {
+  text-align: left;
+  font-weight: 600;
+  color: #18181b;
+  padding: 0.55rem 0.85rem;
 }
 
-input[type='range']::-webkit-slider-runnable-track {
-  height: 4px;
-  border-radius: 9999px;
-  background: #2e3642;
+.booktabs-table td {
+  padding: 0.5rem 0.85rem;
+  color: #27272a;
 }
 
-input[type='range']::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 16px;
-  height: 16px;
-  margin-top: -6px;
-  border-radius: 9999px;
-  background: #f4f4f5;
-  border: 2px solid #0e1116;
+.booktabs-table tbody tr + tr {
+  border-top: 1px solid #eceae4;
 }
 
-input[type='range']::-webkit-slider-thumb:hover {
-  background: #ffffff;
+/* Smooth PowerPoint-like fragment reveal without layout shift */
+.reveal-fragment {
+  transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
 }
 
-input[type='range']::-moz-range-track {
-  height: 4px;
-  border-radius: 9999px;
-  background: #2e3642;
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
 }
 
-input[type='range']::-moz-range-thumb {
-  width: 16px;
-  height: 16px;
-  border-radius: 9999px;
-  background: #f4f4f5;
-  border: 2px solid #0e1116;
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
+/* Subtle light scrollbars for overview/notes overlays */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
+
 ::-webkit-scrollbar-track {
-  background: #0e1116;
+  background: transparent;
 }
+
 ::-webkit-scrollbar-thumb {
-  background: #2e3642;
+  background: rgba(113, 113, 122, 0.45);
   border-radius: 9999px;
 }

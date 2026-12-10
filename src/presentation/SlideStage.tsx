@@ -1,0 +1,189 @@
+import React, { useEffect, useRef, useState } from 'react';
+import {
+  ChevronLeft,
+  ChevronRight,
+  Maximize2,
+  Minimize2,
+} from '../components/Icons';
+
+const SLIDE_WIDTH = 1280;
+const SLIDE_HEIGHT = 720;
+
+interface SlideStageProps {
+  slideIndex: number;
+  totalSlides: number;
+  step: number;
+  maxSteps: number;
+  overallProgress: number;
+  isFullscreen: boolean;
+  onAdvance: () => void;
+  onRetreat: () => void;
+  onToggleOverview: () => void;
+  onToggleNotes: () => void;
+  onToggleFullscreen: () => void;
+  notesOpen: boolean;
+  children: React.ReactNode;
+}
+
+/**
+ * Centered 16:9 viewport scaler with PowerPoint-style click-to-advance,
+ * subtle bottom progress hairline, and hover-only control pill.
+ */
+export const SlideStage: React.FC<SlideStageProps> = ({
+  slideIndex,
+  totalSlides,
+  step,
+  maxSteps,
+  overallProgress,
+  isFullscreen,
+  onAdvance,
+  onRetreat,
+  onToggleOverview,
+  onToggleNotes,
+  onToggleFullscreen,
+  notesOpen,
+  children,
+}) => {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState<number>(1);
+  const [controlsVisible, setControlsVisible] = useState<boolean>(false);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const updateScale = () => {
+      const rect = el.getBoundingClientRect();
+      const pad = isFullscreen ? 0 : 28;
+      const availW = Math.max(320, rect.width - pad);
+      const availH = Math.max(180, rect.height - pad);
+      setScale(Math.min(availW / SLIDE_WIDTH, availH / SLIDE_HEIGHT));
+    };
+
+    updateScale();
+    const ro = new ResizeObserver(updateScale);
+    ro.observe(el);
+    window.addEventListener('resize', updateScale);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', updateScale);
+    };
+  }, [isFullscreen]);
+
+  const atStart = slideIndex === 0 && step === 0;
+  const atEnd = slideIndex === totalSlides - 1 && step >= maxSteps;
+
+  return (
+    <div
+      ref={containerRef}
+      className="relative w-full h-full bg-[#1c1e22] flex items-center justify-center overflow-hidden"
+      onMouseMove={(e) => {
+        const nearBottom = window.innerHeight - e.clientY < 88;
+        if (nearBottom !== controlsVisible) {
+          setControlsVisible(nearBottom);
+        }
+      }}
+      onMouseLeave={() => setControlsVisible(false)}
+    >
+      {/* Scaled 16:9 Slide Canvas */}
+      <div
+        className="relative shrink-0 shadow-slide cursor-pointer"
+        style={{
+          width: SLIDE_WIDTH,
+          height: SLIDE_HEIGHT,
+          transform: `scale(${scale})`,
+          transformOrigin: 'center center',
+        }}
+        onClick={onAdvance}
+      >
+        {children}
+
+        {/* Subtle 2px presentation progress bar at bottom edge of slide */}
+        <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-[#e4e2dc]/60 pointer-events-none">
+          <div
+            className="h-full bg-[#0f766e] transition-[width] duration-300 ease-out"
+            style={{ width: `${Math.round(overallProgress * 1000) / 10}%` }}
+          />
+        </div>
+      </div>
+
+      {/* Hover-revealed Minimal Presentation Control Pill */}
+      <div
+        onClick={(e) => e.stopPropagation()}
+        onMouseEnter={() => setControlsVisible(true)}
+        className={`fixed bottom-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1 rounded-full bg-[#18181b]/90 text-zinc-100 border border-white/10 px-2.5 py-1.5 shadow-xl backdrop-blur-md text-xs transition-opacity duration-200 ${
+          controlsVisible
+            ? 'opacity-100 pointer-events-auto'
+            : 'opacity-0 pointer-events-none'
+        }`}
+      >
+        <button
+          type="button"
+          onClick={onRetreat}
+          disabled={atStart}
+          className="rounded-full p-1.5 hover:bg-white/10 disabled:opacity-30 disabled:pointer-events-none transition-colors"
+          title="Zurück (←)"
+          aria-label="Zurück"
+        >
+          <ChevronLeft className="w-4 h-4" />
+        </button>
+
+        <span className="px-2 font-mono tabular-nums text-zinc-300">
+          {slideIndex + 1}/{totalSlides}
+          {maxSteps > 0 && (
+            <span className="text-zinc-500 ml-1">· {step}/{maxSteps}</span>
+          )}
+        </span>
+
+        <button
+          type="button"
+          onClick={onAdvance}
+          disabled={atEnd}
+          className="rounded-full p-1.5 hover:bg-white/10 disabled:opacity-30 disabled:pointer-events-none transition-colors"
+          title="Weiter (→ / Leertaste)"
+          aria-label="Weiter"
+        >
+          <ChevronRight className="w-4 h-4" />
+        </button>
+
+        <span className="h-3.5 w-px bg-white/15 mx-1" />
+
+        <button
+          type="button"
+          onClick={onToggleOverview}
+          className="rounded-full px-2.5 py-1 hover:bg-white/10 text-zinc-200 font-medium transition-colors"
+          title="Folienübersicht (G)"
+        >
+          Übersicht <kbd className="ml-1 text-[10px] text-zinc-400">G</kbd>
+        </button>
+
+        <button
+          type="button"
+          onClick={onToggleNotes}
+          className={`rounded-full px-2.5 py-1 font-medium transition-colors ${
+            notesOpen
+              ? 'bg-[#0f766e] text-white'
+              : 'hover:bg-white/10 text-zinc-200'
+          }`}
+          title="Vortragsnotizen (N)"
+        >
+          Notizen <kbd className="ml-1 text-[10px] opacity-75">N</kbd>
+        </button>
+
+        <button
+          type="button"
+          onClick={onToggleFullscreen}
+          className="rounded-full p-1.5 hover:bg-white/10 text-zinc-200 transition-colors"
+          title="Vollbild (F)"
+          aria-label="Vollbild"
+        >
+          {isFullscreen ? (
+            <Minimize2 className="w-3.5 h-3.5" />
+          ) : (
+            <Maximize2 className="w-3.5 h-3.5" />
+          )}
+        </button>
+      </div>
+    </div>
+  );
+};
