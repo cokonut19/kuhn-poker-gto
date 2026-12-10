@@ -174,7 +174,7 @@ export const App: React.FC = () => {
   const overallProgress = computeOverallProgress(nav, stepCounts);
 
   return (
-    <div className="w-screen h-screen bg-[#1c1e22] overflow-hidden">
+    <div className="w-screen h-[100dvh] bg-[#1c1e22] overflow-hidden">
       <SlideStage
         slideIndex={nav.slideIndex}
         totalSlides={PRESENTATION_SLIDES.length}

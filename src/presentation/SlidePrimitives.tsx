@@ -31,14 +31,14 @@ interface SlideCanvasProps {
 }
 
 /**
- * Shared 1280x720 warm Beamer slide surface used by both cover and content slides.
+ * Shared 1152x864 (4:3 iPad-optimized) warm Beamer slide surface used by both cover and content slides.
  */
 export const SlideCanvas: React.FC<SlideCanvasProps> = ({
   children,
   className = '',
 }) => (
   <div
-    className={`slide-canvas w-[1280px] h-[720px] bg-[#faf9f6] text-[#18181b] flex flex-col relative select-none overflow-hidden ${className}`}
+    className={`slide-canvas w-[1152px] h-[864px] bg-[#faf9f6] text-[#18181b] flex flex-col relative select-none overflow-hidden ${className}`}
   >
     {children}
   </div>
@@ -50,23 +50,20 @@ interface SlideFrameProps {
 }
 
 /**
- * Standard 1280x720 LaTeX-Beamer / Keynote slide layout reading slide metadata from context.
+ * Standard 1152x864 (4:3) LaTeX-Beamer / Keynote slide layout reading slide metadata from context.
  */
 export const SlideFrame: React.FC<SlideFrameProps> = ({
   subtitle,
   children,
 }) => {
-  const { slideNumber, totalSlides, section, title } =
+  const { slideNumber, totalSlides, title } =
     useContext(SlideMetaContext);
 
   return (
-    <SlideCanvas className="px-16 pt-11 pb-8">
+    <SlideCanvas className="px-12 pt-10 pb-7">
       {/* Header */}
       <header className="shrink-0 border-b border-[#e4e2dc] pb-4">
-        <div className="text-[11px] font-sans font-semibold uppercase tracking-[0.16em] text-[#0f766e]">
-          {section}
-        </div>
-        <div className="mt-1 flex items-baseline justify-between gap-6">
+        <div className="flex items-baseline justify-between gap-6">
           <h1 className="font-serif text-[34px] leading-[1.14] font-semibold tracking-tight text-[#18181b]">
             {title}
           </h1>
@@ -79,7 +76,7 @@ export const SlideFrame: React.FC<SlideFrameProps> = ({
       </header>
 
       {/* Main Content */}
-      <div className="flex-1 min-h-0 flex flex-col justify-between py-4">
+      <div className="flex-1 min-h-0 flex flex-col justify-between py-3">
         {children}
       </div>
 
@@ -97,20 +94,41 @@ export const SlideFrame: React.FC<SlideFrameProps> = ({
 interface RevealProps {
   step: number;
   at: number;
+  collapse?: boolean;
+  collapseMargin?: boolean;
   children: React.ReactNode;
   className?: string;
 }
 
 /**
- * Fragment reveal that preserves layout space so revealed builds never cause page jumps.
+ * Fragment reveal. Preserves space by default; when `collapse` is set,
+ * takes 0 height until revealed and smoothly expands (pushing content up).
  */
 export const Reveal: React.FC<RevealProps> = ({
   step,
   at,
+  collapse = false,
+  collapseMargin = true,
   children,
   className = '',
 }) => {
   const visible = step >= at;
+
+  if (collapse) {
+    const marginCls = visible && collapseMargin ? 'mt-3' : 'mt-0';
+    return (
+      <div
+        className={`grid transition-[grid-template-rows,opacity,margin] duration-300 ease-out shrink-0 ${
+          visible
+            ? `grid-rows-[1fr] opacity-100 ${marginCls}`
+            : 'grid-rows-[0fr] opacity-0 mt-0 pointer-events-none'
+        } ${className}`}
+      >
+        <div className="overflow-hidden min-h-0">{children}</div>
+      </div>
+    );
+  }
+
   return (
     <div
       className={`reveal-fragment ${
@@ -159,11 +177,11 @@ export const BulletList: React.FC<BulletListProps> = ({
 };
 
 /**
- * Clean bottom bridge question leading verbally into the next slide.
+ * Prominent bottom bridge question leading verbally into the next slide.
  */
 export const TransitionCue: React.FC<{ question: string }> = ({ question }) => (
-  <div className="border-t border-[#e4e2dc] pt-3 flex items-center gap-2.5 text-[15px] text-[#0f766e] font-medium">
-    <span aria-hidden="true" className="font-mono font-bold text-[16px]">
+  <div className="border-t-2 border-[#0f766e]/25 pt-3.5 pb-0.5 flex items-start gap-3 text-[19px] leading-snug text-[#0f766e] font-semibold">
+    <span aria-hidden="true" className="font-mono font-bold text-[21px] leading-snug shrink-0">
       →
     </span>
     <span>{question}</span>
@@ -216,40 +234,98 @@ interface CardBadgeProps {
   card: 'J' | 'Q' | 'K';
   label?: string;
   accent?: Tone;
-  size?: 'sm' | 'md' | 'lg';
+  size?: 'sm' | 'md' | 'lg' | 'xl';
 }
 
-const CARD_RING: Record<Tone, string> = {
-  emerald: 'border-[#0f766e] text-[#0f766e] bg-[#edf7f5]',
-  gold: 'border-[#b45309] text-[#b45309] bg-[#fdf6ea]',
-  neutral: 'border-[#d4d1c8] text-[#18181b] bg-white',
+const POKER_CARD_SUIT: Record<'J' | 'Q' | 'K', { symbol: string; colorCls: string }> = {
+  J: { symbol: '♣', colorCls: 'text-[#18181b]' },
+  Q: { symbol: '♥', colorCls: 'text-[#dc2626]' },
+  K: { symbol: '♠', colorCls: 'text-[#18181b]' },
+};
+
+const CARD_DIMS: Record<
+  'sm' | 'md' | 'lg' | 'xl',
+  { box: string; topLeft: string; bottomRight: string; center: string; inset: string }
+> = {
+  sm: {
+    box: 'w-12 h-[68px] rounded-md',
+    topLeft: 'top-1 left-1.5 text-[10px]',
+    bottomRight: 'bottom-1 right-1.5 text-[10px]',
+    center: 'text-[22px]',
+    inset: 'inset-2',
+  },
+  md: {
+    box: 'w-[68px] h-24 rounded-lg',
+    topLeft: 'top-1.5 left-2 text-[12px]',
+    bottomRight: 'bottom-1.5 right-2 text-[12px]',
+    center: 'text-[30px]',
+    inset: 'inset-2.5',
+  },
+  lg: {
+    box: 'w-[84px] h-[120px] rounded-lg',
+    topLeft: 'top-2 left-2 text-[14px]',
+    bottomRight: 'bottom-2 right-2 text-[14px]',
+    center: 'text-[38px]',
+    inset: 'inset-3',
+  },
+  xl: {
+    box: 'w-[104px] h-[148px] rounded-xl',
+    topLeft: 'top-2 left-2.5 text-[17px]',
+    bottomRight: 'bottom-2 right-2.5 text-[17px]',
+    center: 'text-[52px]',
+    inset: 'inset-3.5',
+  },
 };
 
 /**
- * Minimal typographic playing card token (J, Q, K) without casino ornament.
+ * Authentic poker playing card (J♣, Q♥, K♠) with corner indices and center suit symbol.
  */
 export const CardBadge: React.FC<CardBadgeProps> = ({
   card,
   label,
-  accent = 'neutral',
   size = 'md',
 }) => {
-  const sizeCls =
-    size === 'lg'
-      ? 'w-14 h-20 text-2xl'
-      : size === 'sm'
-      ? 'w-8 h-11 text-sm'
-      : 'w-10 h-14 text-lg';
+  const suit = POKER_CARD_SUIT[card];
+  const dims = CARD_DIMS[size];
 
   return (
-    <div className="inline-flex flex-col items-center gap-1">
-      <span
-        className={`inline-flex items-center justify-center rounded-md border-2 font-serif font-bold shadow-sm ${sizeCls} ${CARD_RING[accent]}`}
+    <div className="inline-flex flex-col items-center gap-2 shrink-0">
+      <div
+        className={`relative bg-white border border-[#d4d1c8] shadow-sm flex items-center justify-center overflow-hidden ${dims.box}`}
+        aria-label={`Pokerkarte ${card} ${suit.symbol}`}
       >
-        {card}
-      </span>
+        {(size === 'lg' || size === 'xl') && (
+          <div
+            aria-hidden="true"
+            className={`absolute ${dims.inset} border border-[#efede7] rounded pointer-events-none`}
+          />
+        )}
+
+        <div
+          className={`absolute ${dims.topLeft} flex flex-col items-center leading-none font-serif font-bold ${suit.colorCls}`}
+        >
+          <span>{card}</span>
+          <span className="mt-0.5 text-[0.82em]">{suit.symbol}</span>
+        </div>
+
+        <span className={`${dims.center} ${suit.colorCls} leading-none select-none`}>
+          {suit.symbol}
+        </span>
+
+        <div
+          className={`absolute ${dims.bottomRight} flex flex-col items-center leading-none font-serif font-bold rotate-180 ${suit.colorCls}`}
+        >
+          <span>{card}</span>
+          <span className="mt-0.5 text-[0.82em]">{suit.symbol}</span>
+        </div>
+      </div>
+
       {label && (
-        <span className="text-[12px] font-sans text-[#52525b] font-medium">
+        <span
+          className={`font-sans text-[#52525b] font-medium ${
+            size === 'xl' ? 'text-[14px]' : 'text-[12px]'
+          }`}
+        >
           {label}
         </span>
       )}

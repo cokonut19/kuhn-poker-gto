@@ -57,7 +57,7 @@ export const Slide15MonteCarlo: React.FC<{ step: number }> = () => {
 
   return (
     <SlideFrame subtitle="Gesetz der großen Zahlen & Minimax über 10.000 Hände">
-      <div className="space-y-3">
+      <div className="flex-1 flex flex-col justify-between gap-4 min-h-0">
         {/* Top Controls Strip */}
         <div className="bg-[#f3f1ec] border border-[#e4e2dc] rounded-lg px-5 py-3 grid grid-cols-[1.15fr_1fr_auto] gap-5 items-center">
           <div className="space-y-1.5">
@@ -123,7 +123,7 @@ export const Slide15MonteCarlo: React.FC<{ step: number }> = () => {
         </div>
 
         {/* Light-Mode Convergence Chart */}
-        <div className="bg-white border border-[#e4e2dc] rounded-lg px-4 py-2.5">
+        <div className="bg-white border border-[#e4e2dc] rounded-lg px-4 py-3 flex-1 flex flex-col min-h-0">
           <div className="flex items-center justify-between text-[12px] text-[#52525b] mb-1">
             <span className="font-semibold text-[#18181b]">
               Durchschnittlicher Gewinn (Chips / Hand) über 10.000 Hände
@@ -211,9 +211,9 @@ const LightMonteCarloChart: React.FC<LightMonteCarloChartProps> = ({
   nashEv,
   theoreticalEv,
 }) => {
-  const width = 1040;
-  const height = 240;
-  const pad = { top: 14, right: 24, bottom: 32, left: 62 };
+  const width = 1020;
+  const height = 350;
+  const pad = { top: 16, right: 24, bottom: 34, left: 62 };
   const plotW = width - pad.left - pad.right;
   const plotH = height - pad.top - pad.bottom;
 
@@ -255,7 +255,7 @@ const LightMonteCarloChart: React.FC<LightMonteCarloChartProps> = ({
   return (
     <svg
       viewBox={`0 0 ${width} ${height}`}
-      className="w-full h-[236px]"
+      className="w-full flex-1 min-h-[300px]"
       role="img"
       aria-label="Monte-Carlo-Simulationsdiagramm über 10.000 Hände"
     >

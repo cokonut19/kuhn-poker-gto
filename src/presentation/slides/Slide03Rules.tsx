@@ -19,109 +19,113 @@ const TERMS = [
 export const Slide03Rules: React.FC<{ step: number }> = ({ step }) => {
   return (
     <SlideFrame subtitle="Harold W. Kuhn (1950)">
-      <div className="grid grid-cols-[1.1fr_1fr] gap-10 items-start">
-        {/* Left: Compact Bullet Rules */}
-        <div className="space-y-5">
-          <Reveal step={step} at={1}>
-            <div className="space-y-2">
-              <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0f766e]">
-                1. Karten &amp; Startsituation
-              </div>
-              <BulletList
-                items={[
-                  {
-                    id: 'cards-1',
-                    content: (
-                      <>
-                        Nur <strong>3 Karten</strong>: Bube (<Latex tex="J" />) &lt; Dame (
-                        <Latex tex="Q" />) &lt; König (<Latex tex="K" />).
-                      </>
-                    ),
-                  },
-                  {
-                    id: 'cards-2',
-                    content: (
-                      <>
-                        2 Spieler (S1 und S2) erhalten verdeckt je 1 Karte → genau{' '}
-                        <Latex tex="3 \cdot 2 = 6" /> gleichwahrscheinliche Paare (je{' '}
-                        <Latex tex="\tfrac{1}{6}" />).
-                      </>
-                    ),
-                  },
-                ]}
-              />
-            </div>
-          </Reveal>
+      <div className="flex-1 min-h-0 flex flex-col justify-evenly">
+        {/* Top-Center: Large Prominent Card Hierarchy J < Q < K */}
+        <Reveal step={step} at={1}>
+          <div className="flex items-center justify-center gap-12 py-2">
+            <CardBadge card="J" label="Bube (niedrigste)" size="xl" />
+            <span className="text-[#52525b] font-serif text-[38px] font-semibold pb-6">&lt;</span>
+            <CardBadge card="Q" label="Dame (mittlere)" size="xl" accent="gold" />
+            <span className="text-[#52525b] font-serif text-[38px] font-semibold pb-6">&lt;</span>
+            <CardBadge card="K" label="König (höchste)" size="xl" accent="emerald" />
+          </div>
+        </Reveal>
 
+        {/* Bottom: Balanced 2-Column Rules & Vocabulary */}
+        <div className="border-t border-[#e4e2dc] pt-6 grid grid-cols-[1.15fr_1fr] gap-10 items-start">
+          {/* Left: Compact Bullet Rules */}
+          <div className="space-y-5">
+            <Reveal step={step} at={1}>
+              <div className="space-y-2.5">
+                <h2 className="font-serif text-[19px] font-semibold text-[#18181b]">
+                  1. Karten &amp; Startsituation
+                </h2>
+                <BulletList
+                  items={[
+                    {
+                      id: 'cards-1',
+                      content: (
+                        <>
+                          Nur <strong>3 Karten</strong>: Bube (<Latex tex="J" />) &lt; Dame (
+                          <Latex tex="Q" />) &lt; König (<Latex tex="K" />).
+                        </>
+                      ),
+                    },
+                    {
+                      id: 'cards-2',
+                      content: (
+                        <>
+                          2 Spieler (S1 und S2) erhalten verdeckt je 1 Karte → genau{' '}
+                          <Latex tex="3 \cdot 2 = 6" /> gleichwahrscheinliche Paare (je{' '}
+                          <Latex tex="\tfrac{1}{6}" />).
+                        </>
+                      ),
+                    },
+                  ]}
+                />
+              </div>
+            </Reveal>
+
+            <Reveal step={step} at={2}>
+              <div className="space-y-2.5">
+                <h2 className="font-serif text-[19px] font-semibold text-[#18181b]">
+                  2. Einsätze &amp; Spielziel
+                </h2>
+                <BulletList
+                  items={[
+                    {
+                      id: 'bet-1',
+                      content: (
+                        <>
+                          Startpot: Beide zahlen <strong>1 Chip Ante</strong> (Pot = 2 Chips).
+                        </>
+                      ),
+                    },
+                    {
+                      id: 'bet-2',
+                      content: (
+                        <>
+                          Maximal <strong>ein Einsatz</strong> von <Latex tex="+1" /> Chip pro Runde.
+                        </>
+                      ),
+                    },
+                    {
+                      id: 'bet-3',
+                      content: (
+                        <>
+                          <strong>Nullsummenspiel:</strong> Gewinn von S1 = Verlust von S2 (
+                          <Latex tex="\pm 1" /> oder <Latex tex="\pm 2" /> Chips).
+                        </>
+                      ),
+                    },
+                  ]}
+                />
+              </div>
+            </Reveal>
+          </div>
+
+          {/* Right: Clear Poker Vocabulary List (no box) */}
           <Reveal step={step} at={2}>
-            <div className="space-y-2">
-              <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0f766e]">
-                2. Einsätze &amp; Spielziel
+            <div className="border-l border-[#e4e2dc] pl-10 space-y-3">
+              <h2 className="font-serif text-[19px] font-semibold text-[#18181b]">
+                Poker-Begriffe auf einen Blick
+              </h2>
+              <div className="divide-y divide-[#e4e2dc]">
+                {TERMS.map((item) => (
+                  <div key={item.term} className="py-2.5 flex items-baseline gap-4 text-[16px]">
+                    <span className="font-mono font-semibold text-[#0f766e] w-16 shrink-0">
+                      {item.term}
+                    </span>
+                    <span className="text-[#27272a]">{item.meaning}</span>
+                  </div>
+                ))}
               </div>
-              <BulletList
-                items={[
-                  {
-                    id: 'bet-1',
-                    content: (
-                      <>
-                        Startpot: Beide zahlen <strong>1 Chip Ante</strong> (Pot = 2 Chips).
-                      </>
-                    ),
-                  },
-                  {
-                    id: 'bet-2',
-                    content: (
-                      <>
-                        Maximal <strong>ein Einsatz</strong> von <Latex tex="+1" /> Chip pro Runde.
-                      </>
-                    ),
-                  },
-                  {
-                    id: 'bet-3',
-                    content: (
-                      <>
-                        <strong>Nullsummenspiel:</strong> Gewinn von S1 = Verlust von S2 (
-                        <Latex tex="\pm 1" /> oder <Latex tex="\pm 2" /> Chips).
-                      </>
-                    ),
-                  },
-                ]}
-              />
-            </div>
-          </Reveal>
-
-          <Reveal step={step} at={1}>
-            <div className="flex items-center gap-5 pt-2">
-              <CardBadge card="J" label="Bube" size="sm" />
-              <span className="text-[#71717a] font-serif">&lt;</span>
-              <CardBadge card="Q" label="Dame" size="sm" accent="gold" />
-              <span className="text-[#71717a] font-serif">&lt;</span>
-              <CardBadge card="K" label="König" size="sm" accent="emerald" />
             </div>
           </Reveal>
         </div>
-
-        {/* Right: Clear Poker Vocabulary Card */}
-        <Reveal step={step} at={2}>
-          <div className="bg-[#f3f1ec] border border-[#e4e2dc] rounded-lg p-6 space-y-3">
-            <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#b45309]">
-              Poker-Begriffe auf einen Blick
-            </div>
-            <div className="divide-y divide-[#e4e2dc]">
-              {TERMS.map((item) => (
-                <div key={item.term} className="py-2.5 flex items-baseline gap-4 text-[15px]">
-                  <span className="font-mono font-semibold text-[#18181b] w-16 shrink-0">
-                    {item.term}
-                  </span>
-                  <span className="text-[#3f3f46]">{item.meaning}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </Reveal>
       </div>
 
-      <Reveal step={step} at={3}>
+      <Reveal step={step} at={3} collapse>
         <TransitionCue question="Wie stellen wir alle möglichen Spielzüge übersichtlich dar?" />
       </Reveal>
     </SlideFrame>

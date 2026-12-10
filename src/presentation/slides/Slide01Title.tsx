@@ -13,11 +13,10 @@ export const Slide01Title: React.FC<{ step: number }> = () => {
   ];
 
   return (
-    <SlideCanvas className="justify-between px-20 py-14">
-      {/* Top Meta Bar */}
-      <div className="flex items-center justify-between text-[12px] font-sans font-semibold uppercase tracking-[0.18em] text-[#0f766e]">
-        <span>Mathematik-Leistungskurs</span>
-        <span className="text-[#71717a] font-medium">Spieltheorie &amp; Stochastik</span>
+    <SlideCanvas className="justify-between px-16 py-12">
+      {/* Top Meta Bar (no green label in top-left) */}
+      <div className="flex items-center justify-end text-[12px] font-sans uppercase tracking-[0.16em] text-[#71717a]">
+        <span>Mathematik-Leistungskurs · Spieltheorie &amp; Stochastik</span>
       </div>
 
       {/* Center Hero Title */}
@@ -26,7 +25,7 @@ export const Slide01Title: React.FC<{ step: number }> = () => {
           Mathematische Entscheidungsmodelle
         </div>
 
-        <h1 className="font-serif text-[58px] leading-[1.08] font-semibold tracking-tight text-[#18181b]">
+        <h1 className="font-serif text-[54px] leading-[1.08] font-semibold tracking-tight text-[#18181b]">
           Spieltheorie am Beispiel von Poker
         </h1>
         <p className="mt-5 font-serif text-[26px] leading-snug text-[#3f3f46] font-normal">

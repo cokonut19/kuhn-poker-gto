@@ -6,8 +6,8 @@ import {
   Minimize2,
 } from '../components/Icons';
 
-const SLIDE_WIDTH = 1280;
-const SLIDE_HEIGHT = 720;
+const SLIDE_WIDTH = 1152;
+const SLIDE_HEIGHT = 864;
 
 interface SlideStageProps {
   slideIndex: number;
@@ -27,8 +27,8 @@ interface SlideStageProps {
 }
 
 /**
- * Centered 16:9 viewport scaler with PowerPoint-style click-to-advance,
- * subtle bottom progress hairline, and hover-only control pill.
+ * Centered 4:3 (iPad-optimized) viewport scaler with click/swipe-to-advance,
+ * subtle bottom progress hairline, and hover/touch control pill.
  */
 export const SlideStage: React.FC<SlideStageProps> = ({
   slideIndex,
@@ -47,8 +47,15 @@ export const SlideStage: React.FC<SlideStageProps> = ({
   children,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const [scale, setScale] = useState<number>(1);
   const [controlsVisible, setControlsVisible] = useState<boolean>(false);
+  const [isTouchDevice, setIsTouchDevice] = useState<boolean>(false);
+
+  useEffect(() => {
+    const coarse = window.matchMedia?.('(pointer: coarse)').matches ?? false;
+    setIsTouchDevice(coarse || 'ontouchstart' in window);
+  }, []);
 
   useEffect(() => {
     const el = containerRef.current;
@@ -56,9 +63,9 @@ export const SlideStage: React.FC<SlideStageProps> = ({
 
     const updateScale = () => {
       const rect = el.getBoundingClientRect();
-      const pad = isFullscreen ? 0 : 28;
+      const pad = isFullscreen ? 0 : 20;
       const availW = Math.max(320, rect.width - pad);
-      const availH = Math.max(180, rect.height - pad);
+      const availH = Math.max(240, rect.height - pad);
       setScale(Math.min(availW / SLIDE_WIDTH, availH / SLIDE_HEIGHT));
     };
 
@@ -78,7 +85,7 @@ export const SlideStage: React.FC<SlideStageProps> = ({
   return (
     <div
       ref={containerRef}
-      className="relative w-full h-full bg-[#1c1e22] flex items-center justify-center overflow-hidden"
+      className="relative w-full h-full bg-[#1c1e22] flex items-center justify-center overflow-hidden touch-manipulation"
       onMouseMove={(e) => {
         const bottom =
           containerRef.current?.getBoundingClientRect().bottom ??
@@ -89,8 +96,28 @@ export const SlideStage: React.FC<SlideStageProps> = ({
         }
       }}
       onMouseLeave={() => setControlsVisible(false)}
+      onTouchStart={(e) => {
+        if (e.touches.length !== 1) return;
+        touchStartRef.current = {
+          x: e.touches[0].clientX,
+          y: e.touches[0].clientY,
+        };
+      }}
+      onTouchEnd={(e) => {
+        if (interactive || !touchStartRef.current || e.changedTouches.length !== 1) {
+          touchStartRef.current = null;
+          return;
+        }
+        const dx = e.changedTouches[0].clientX - touchStartRef.current.x;
+        const dy = e.changedTouches[0].clientY - touchStartRef.current.y;
+        touchStartRef.current = null;
+        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+          if (dx < 0) onAdvance();
+          else onRetreat();
+        }
+      }}
     >
-      {/* Scaled 16:9 Slide Canvas */}
+      {/* Scaled 4:3 Slide Canvas */}
       <div
         className={`relative shrink-0 shadow-slide ${
           interactive ? 'cursor-default' : 'cursor-pointer'
@@ -114,14 +141,14 @@ export const SlideStage: React.FC<SlideStageProps> = ({
         </div>
       </div>
 
-      {/* Hover-revealed Minimal Presentation Control Pill */}
+      {/* Hover / Touch Presentation Control Pill */}
       <div
         onClick={(e) => e.stopPropagation()}
         onMouseEnter={() => setControlsVisible(true)}
         className={`fixed bottom-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1 rounded-full bg-[#18181b]/90 text-zinc-100 border border-white/10 px-2.5 py-1.5 shadow-xl backdrop-blur-md text-xs transition-opacity duration-200 ${
           controlsVisible
             ? 'opacity-100 pointer-events-auto'
-            : interactive
+            : interactive || isTouchDevice
             ? 'opacity-80 hover:opacity-100 pointer-events-auto'
             : 'opacity-0 pointer-events-none'
         }`}

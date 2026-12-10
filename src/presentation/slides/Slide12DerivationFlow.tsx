@@ -59,9 +59,9 @@ const ROW_2: readonly FlowNode[] = [
 ];
 
 const NODE_STYLE: Record<FlowNode['tone'], string> = {
-  emerald: 'bg-[#edf7f5] border-[#b7dfd8] border-t-[#0f766e]',
-  gold: 'bg-[#fdf6ea] border-[#ead7b0] border-t-[#b45309]',
-  neutral: 'bg-[#f3f1ec] border-[#d6d3cb] border-t-[#3f3f46]',
+  emerald: 'bg-white border-[#d6d3cb] border-t-[#0f766e]',
+  gold: 'bg-white border-[#d6d3cb] border-t-[#b45309]',
+  neutral: 'bg-white border-[#d6d3cb] border-t-[#3f3f46]',
 };
 
 const NUM_STYLE: Record<FlowNode['tone'], string> = {
@@ -72,7 +72,7 @@ const NUM_STYLE: Record<FlowNode['tone'], string> = {
 
 const FlowCard: React.FC<{ node: FlowNode }> = ({ node }) => (
   <div
-    className={`rounded-lg border border-t-4 px-4 py-3.5 flex flex-col justify-between h-[132px] ${NODE_STYLE[node.tone]}`}
+    className={`rounded-md border border-t-[3px] px-4 py-4 flex flex-col justify-between h-[158px] ${NODE_STYLE[node.tone]}`}
   >
     <div className="flex items-baseline justify-between gap-2">
       <span className="font-serif text-[17px] font-semibold text-[#18181b]">
@@ -112,10 +112,10 @@ const RightArrow: React.FC<{ label: string }> = ({ label }) => (
 export const Slide12DerivationFlow: React.FC<{ step: number }> = ({ step }) => {
   return (
     <SlideFrame subtitle="Wie jedes Prinzip das nächste erzwingt">
-      <div className="my-auto space-y-0">
+      <div className="flex-1 min-h-0 flex flex-col justify-center">
         {/* Row 1: Principles 1 -> 2 -> 3 */}
         <Reveal step={step} at={1}>
-          <div className="grid grid-cols-[1fr_112px_1fr_112px_1fr] items-center">
+          <div className="grid grid-cols-[1fr_96px_1fr_96px_1fr] items-center">
             <FlowCard node={ROW_1[0]} />
             <RightArrow label="Ändert Bet 50/50?" />
             <FlowCard node={ROW_1[1]} />
@@ -126,20 +126,20 @@ export const Slide12DerivationFlow: React.FC<{ step: number }> = ({ step }) => {
 
         {/* Orthogonal Connector from Card 3 (right) -> Card 4 (left) */}
         <Reveal step={step} at={2}>
-          <div className="relative w-full h-[58px]">
+          <div className="relative w-full h-[76px]">
             <svg
-              viewBox="0 0 1152 58"
+              viewBox="0 0 1056 76"
               preserveAspectRatio="none"
               className="w-full h-full block"
               aria-hidden="true"
             >
               <path
-                d="M 997 0 L 997 29 L 155 29 L 155 49"
+                d="M 912 0 L 912 38 L 144 38 L 144 66"
                 fill="none"
                 stroke="#0f766e"
                 strokeWidth="2.2"
               />
-              <polygon points="149,47 155,57 161,47" fill="#0f766e" />
+              <polygon points="138,64 144,74 150,64" fill="#0f766e" />
             </svg>
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
               <span className="bg-[#faf9f6] border border-[#c4e3dc] text-[#0f766e] rounded-full px-3.5 py-0.5 text-[12px] font-medium">
@@ -149,7 +149,7 @@ export const Slide12DerivationFlow: React.FC<{ step: number }> = ({ step }) => {
           </div>
 
           {/* Row 2: Principles 4 -> 5 -> 6 */}
-          <div className="grid grid-cols-[1fr_112px_1fr_112px_1fr] items-center">
+          <div className="grid grid-cols-[1fr_96px_1fr_96px_1fr] items-center">
             <FlowCard node={ROW_2[0]} />
             <RightArrow label="Einzelne Verluste?" />
             <FlowCard node={ROW_2[1]} />
@@ -159,7 +159,7 @@ export const Slide12DerivationFlow: React.FC<{ step: number }> = ({ step }) => {
         </Reveal>
       </div>
 
-      <Reveal step={step} at={3}>
+      <Reveal step={step} at={3} collapse>
         <TransitionCue question="Welche Bedeutung haben diese Prinzipien weit über Kuhn-Poker hinaus?" />
       </Reveal>
     </SlideFrame>

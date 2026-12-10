@@ -2,7 +2,6 @@ import React from 'react';
 import { Latex } from '../Latex';
 import {
   BulletList,
-  FormulaBox,
   Reveal,
   SlideFrame,
   TransitionCue,
@@ -11,10 +10,13 @@ import {
 export const Slide08Nash: React.FC<{ step: number }> = ({ step }) => {
   return (
     <SlideFrame subtitle="John F. Nash (1950)">
-      <div className="space-y-4">
-        {/* Step 1: Definition & Mixed Strategies */}
+      <div className="flex-1 min-h-0 flex flex-col justify-evenly">
+        {/* Step 1: Definition & Mixed Strategies (plain bullets, no box) */}
         <Reveal step={step} at={1}>
-          <FormulaBox tone="emerald" label="Was ist ein Nash-Gleichgewicht?">
+          <div className="space-y-2.5">
+            <h2 className="font-serif text-[20px] font-semibold text-[#18181b]">
+              Was ist ein Nash-Gleichgewicht?
+            </h2>
             <BulletList
               items={[
                 {
@@ -38,17 +40,17 @@ export const Slide08Nash: React.FC<{ step: number }> = ({ step }) => {
                 },
               ]}
             />
-          </FormulaBox>
+          </div>
         </Reveal>
 
         {/* Step 2: Clean Jargon-Free Strategy Tables */}
         <Reveal step={step} at={2}>
-          <div className="grid grid-cols-2 gap-8">
+          <div className="grid grid-cols-2 gap-6">
             <div>
-              <div className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0f766e] mb-2">
+              <div className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0f766e] mb-2">
                 Spieler 1 · Optimale Strategie (α* = 1/3)
               </div>
-              <table className="booktabs-table text-[15px]">
+              <table className="booktabs-table text-[14px]">
                 <thead>
                   <tr>
                     <th>Karte</th>
@@ -92,10 +94,10 @@ export const Slide08Nash: React.FC<{ step: number }> = ({ step }) => {
             </div>
 
             <div>
-              <div className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#b45309] mb-2">
+              <div className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#b45309] mb-2">
                 Spieler 2 · Eindeutige Gleichgewichtsstrategie
               </div>
-              <table className="booktabs-table text-[15px]">
+              <table className="booktabs-table text-[14px]">
                 <thead>
                   <tr>
                     <th>Karte</th>
@@ -141,7 +143,7 @@ export const Slide08Nash: React.FC<{ step: number }> = ({ step }) => {
       </div>
 
       {/* Step 3: Transition */}
-      <Reveal step={step} at={3}>
+      <Reveal step={step} at={3} collapse>
         <TransitionCue question="Und was passiert, wenn ein perfekter Gegner unsere Strategie kennt und gezielt ausnutzen will?" />
       </Reveal>
     </SlideFrame>

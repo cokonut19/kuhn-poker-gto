@@ -1,12 +1,15 @@
 import React from 'react';
-import { BulletList, FormulaBox, Reveal, SlideFrame, TransitionCue } from '../SlidePrimitives';
+import { BulletList, Reveal, SlideFrame, TransitionCue } from '../SlidePrimitives';
 
 export const Slide02GameTheoryIntro: React.FC<{ step: number }> = ({ step }) => {
   return (
     <SlideFrame subtitle="Strategische Entscheidungen unter Unsicherheit">
-      <div className="space-y-5">
+      <div className="flex-1 min-h-0 flex flex-col justify-evenly">
         <Reveal step={step} at={1}>
-          <FormulaBox tone="emerald" label="Was untersucht die Spieltheorie?">
+          <div className="space-y-3">
+            <h2 className="font-serif text-[21px] font-semibold text-[#18181b]">
+              Was untersucht die Spieltheorie?
+            </h2>
             <BulletList
               items={[
                 {
@@ -38,15 +41,15 @@ export const Slide02GameTheoryIntro: React.FC<{ step: number }> = ({ step }) => 
                 },
               ]}
             />
-          </FormulaBox>
+          </div>
         </Reveal>
 
         <Reveal step={step} at={2}>
-          <div className="grid grid-cols-2 gap-6">
-            <div className="bg-white border border-[#e4e2dc] rounded-lg px-6 py-4 space-y-2">
-              <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#52525b]">
+          <div className="border-t border-[#e4e2dc] pt-6 grid grid-cols-2 gap-10">
+            <div className="space-y-2.5">
+              <h3 className="font-serif text-[19px] font-semibold text-[#18181b]">
                 Vollständige Information (z. B. Schach)
-              </div>
+              </h3>
               <BulletList
                 items={[
                   { id: 'full-1', content: 'Alle Figuren und Züge sind für beide offen sichtbar.' },
@@ -55,10 +58,10 @@ export const Slide02GameTheoryIntro: React.FC<{ step: number }> = ({ step }) => 
               />
             </div>
 
-            <div className="bg-[#fdf6ea] border border-[#ead7b0] rounded-lg px-6 py-4 space-y-2">
-              <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#b45309]">
+            <div className="border-l border-[#e4e2dc] pl-10 space-y-2.5">
+              <h3 className="font-serif text-[19px] font-semibold text-[#b45309]">
                 Unvollständige Information (z. B. Poker)
-              </div>
+              </h3>
               <BulletList
                 items={[
                   { id: 'inc-1', content: 'Verdeckte Karten — man kennt das Blatt des Gegners nicht.' },
@@ -70,7 +73,7 @@ export const Slide02GameTheoryIntro: React.FC<{ step: number }> = ({ step }) => 
         </Reveal>
       </div>
 
-      <Reveal step={step} at={3}>
+      <Reveal step={step} at={3} collapse>
         <TransitionCue question="Warum reduzieren wir echtes Poker für die Mathematik auf ein Mini-Modell — und wie sieht es aus?" />
       </Reveal>
     </SlideFrame>

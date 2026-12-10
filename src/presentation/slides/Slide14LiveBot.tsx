@@ -277,7 +277,7 @@ export const Slide14LiveBot: React.FC<{ step: number }> = () => {
 
   return (
     <SlideFrame subtitle="Spiele live gegen das Nash-Gleichgewicht (α* = 1/3)">
-      <div className="grid grid-cols-[1.35fr_0.85fr] gap-6 items-stretch h-[480px]">
+      <div className="grid grid-cols-[1.3fr_0.9fr] gap-6 items-stretch flex-1 min-h-0">
         {/* Left: Matte Emerald Felt Poker Table */}
         <div className="bg-[#144536] border border-[#0c2d23] rounded-xl p-5 text-white flex flex-col justify-between shadow-sm">
           {/* Top: GTO Bot */}

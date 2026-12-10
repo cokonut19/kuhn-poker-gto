@@ -38,15 +38,15 @@ const KELLY_ROWS = [
 export const Slide11Kelly: React.FC<{ step: number }> = ({ step }) => {
   return (
     <SlideFrame subtitle="John L. Kelly Jr. (1956)">
-      <div className="space-y-3.5">
-        {/* Step 1: Formula + Bankroll Inversion + Variable Legend */}
+      <div className="flex-1 min-h-0 flex flex-col justify-evenly">
+        {/* Step 1: Compact FormulaBox + Plain BulletList legend */}
         <Reveal step={step} at={1}>
-          <FormulaBox
-            tone="emerald"
-            label="Kelly-Kriterium · Optimaler Einsatzanteil & nötige Bankroll"
-            className="py-2.5"
-          >
-            <div className="grid grid-cols-[1fr_1.25fr] gap-6 items-center">
+          <div className="grid grid-cols-[1fr_1.25fr] gap-8 items-center">
+            <FormulaBox
+              tone="emerald"
+              label="Kelly-Kriterium · Optimaler Anteil & Bankroll"
+              className="py-2.5"
+            >
               <div className="space-y-1 text-center">
                 <div className="text-[19px]">
                   <Latex tex="f^* = \max\!\left(0,\; \frac{b \cdot p - q}{b}\right)" block />
@@ -55,28 +55,50 @@ export const Slide11Kelly: React.FC<{ step: number }> = ({ step }) => {
                   <Latex tex="\text{Nötige Bankroll: } B = \frac{x}{f^*}" />
                 </div>
               </div>
+            </FormulaBox>
 
-              <div className="border-l border-[#b7dfd8] pl-5 text-[13.5px] space-y-1 text-[#27272a]">
-                <div>
-                  <Latex tex="f^*" /> : optimaler <strong>Kapitalanteil</strong> · <Latex tex="x" /> : Einsatz pro Runde · <Latex tex="B" /> : <strong>Bankroll</strong>
-                </div>
-                <div>
-                  <Latex tex="p" /> : <strong>Gewinnchance</strong> (<Latex tex="q = 1 - p" /> = Verlustchance)
-                </div>
-                <div>
-                  <Latex tex="b" /> : <strong>Netto-Quote</strong> (Reingewinn je <Latex tex="1\,\text{€}" /> Einsatz, unten <Latex tex="b = 1{:}1" />)
-                </div>
-              </div>
-            </div>
-          </FormulaBox>
+            <BulletList
+              size="sm"
+              items={[
+                {
+                  id: 'kelly-v1',
+                  content: (
+                    <>
+                      <Latex tex="f^*" /> : optimaler <strong>Kapitalanteil</strong> ·{' '}
+                      <Latex tex="x" /> : Einsatz pro Runde · <Latex tex="B" /> :{' '}
+                      <strong>Bankroll</strong>
+                    </>
+                  ),
+                },
+                {
+                  id: 'kelly-v2',
+                  content: (
+                    <>
+                      <Latex tex="p" /> : <strong>Gewinnchance</strong> (
+                      <Latex tex="q = 1 - p" /> = Verlustchance)
+                    </>
+                  ),
+                },
+                {
+                  id: 'kelly-v3',
+                  content: (
+                    <>
+                      <Latex tex="b" /> : <strong>Netto-Quote</strong> (Reingewinn je{' '}
+                      <Latex tex="1\,\text{€}" /> Einsatz, unten <Latex tex="b = 1{:}1" />)
+                    </>
+                  ),
+                },
+              ]}
+            />
+          </div>
         </Reveal>
 
-        {/* Step 2: Concrete Bankroll Table for x = 10 € + Practical Rules */}
+        {/* Step 2: Concrete Bankroll Table for x = 10 € + Unboxed Practical Rules */}
         <Reveal step={step} at={2}>
-          <div className="grid grid-cols-[1.28fr_0.92fr] gap-6 items-center">
-            <div className="space-y-1">
-              <div className="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#52525b]">
-                Rechenbeispiel: Du willst x = 10 € pro Runde setzen (Quote 1 : 1)
+          <div className="grid grid-cols-[1.28fr_0.92fr] gap-8 items-start">
+            <div className="space-y-1.5">
+              <div className="text-[14px] font-semibold text-[#18181b]">
+                Rechenbeispiel: Du willst <Latex tex="x = 10\,\text{€}" /> pro Runde setzen (Quote 1 : 1)
               </div>
               <table className="booktabs-table text-[14px]">
                 <thead>
@@ -106,10 +128,10 @@ export const Slide11Kelly: React.FC<{ step: number }> = ({ step }) => {
               </table>
             </div>
 
-            <div className="bg-[#fdf6ea] border border-[#ead7b0] rounded-lg p-4 space-y-2">
-              <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#b45309]">
-                Praxisregel · Bankroll &amp; Börse
-              </div>
+            <div className="border-l border-[#e4e2dc] pl-8 space-y-2.5">
+              <h2 className="font-serif text-[18px] font-semibold text-[#b45309]">
+                Praxisregel: Bankroll &amp; Börse
+              </h2>
               <BulletList
                 size="sm"
                 items={[
@@ -147,7 +169,7 @@ export const Slide11Kelly: React.FC<{ step: number }> = ({ step }) => {
       </div>
 
       {/* Step 3: Transition */}
-      <Reveal step={step} at={3}>
+      <Reveal step={step} at={3} collapse>
         <TransitionCue question="Wie greifen alle diese mathematischen Bausteine am Ende zusammen?" />
       </Reveal>
     </SlideFrame>
