@@ -1,6 +1,6 @@
 import React from 'react';
 import { Latex } from '../Latex';
-import { Reveal, SlideFrame, TransitionCue } from '../SlidePrimitives';
+import { BulletList, Reveal, SlideFrame, TransitionCue } from '../SlidePrimitives';
 
 export const Slide04GameTree: React.FC<{ step: number }> = ({ step }) => {
   const showPlayers = step >= 1;
@@ -184,33 +184,32 @@ export const Slide04GameTree: React.FC<{ step: number }> = ({ step }) => {
 
         {/* Crisp 2-Item Legend as plain bullets, dynamically expanding from step 1 */}
         <Reveal step={step} at={1} collapse>
-          <ul className="border-t border-[#e4e2dc] pt-3.5 pb-1 text-[16px] leading-snug text-[#27272a]">
-            <li className="flex items-start gap-3">
-              <span
-                aria-hidden="true"
-                className="mt-[0.52em] w-1.5 h-1.5 rounded-full bg-[#0f766e] shrink-0"
-              />
-              <span>
-                <strong className="text-[#0f766e]">Zugfolge:</strong> S1 eröffnet (grün), S2 reagiert
-                (gold) — bei <span className="font-mono text-[14px]">Check → Bet</span> entscheidet
-                nochmals S1.
-              </span>
-            </li>
-            <li className="list-none">
-              <Reveal step={step} at={2} collapse collapseMargin={false}>
-                <div className="flex items-start gap-3 pt-2">
-                  <span
-                    aria-hidden="true"
-                    className="mt-[0.52em] w-1.5 h-1.5 rounded-full bg-[#0f766e] shrink-0"
-                  />
-                  <span>
+          <BulletList
+            revealStep={step}
+            className="border-t border-[#e4e2dc] pt-3.5 pb-1 text-[16px]"
+            items={[
+              {
+                id: 'tree-seq',
+                content: (
+                  <>
+                    <strong className="text-[#0f766e]">Zugfolge:</strong> S1 eröffnet (grün), S2
+                    reagiert (gold) — bei <span className="font-mono text-[14px]">Check → Bet</span>{' '}
+                    entscheidet nochmals S1.
+                  </>
+                ),
+              },
+              {
+                id: 'tree-leaves',
+                at: 2,
+                content: (
+                  <>
                     <strong>Endknoten:</strong> Nur 5 Ausgänge mit Netto-Gewinn{' '}
                     <Latex tex="\pm 1" /> (ohne Call) bzw. <Latex tex="\pm 2" /> Chips (nach Call).
-                  </span>
-                </div>
-              </Reveal>
-            </li>
-          </ul>
+                  </>
+                ),
+              },
+            ]}
+          />
         </Reveal>
       </div>
 

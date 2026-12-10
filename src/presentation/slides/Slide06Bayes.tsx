@@ -18,21 +18,7 @@ export const Slide06Bayes: React.FC<{ step: number }> = ({ step }) => {
           <div className="flex items-center gap-8">
             {/* Left Visual: S1 (face-down) -> Bet (+1 Chip) -> S2 (large Queen) */}
             <div className="flex items-center gap-4 shrink-0">
-              <div className="inline-flex flex-col items-center gap-2 shrink-0">
-                <div
-                  className="w-[72px] h-[104px] rounded-lg bg-white border border-[#d4d1c8] p-1.5 shadow-sm flex items-center justify-center"
-                  aria-label="Verdeckte Karte von Spieler 1"
-                >
-                  <div className="w-full h-full rounded-[5px] bg-[#103226] border border-[#0c261d] flex items-center justify-center">
-                    <span className="text-[28px] font-serif font-bold text-[#faf9f6]/90 select-none">
-                      ?
-                    </span>
-                  </div>
-                </div>
-                <span className="text-[12px] font-sans text-[#52525b] font-medium">
-                  Spieler 1
-                </span>
-              </div>
+              <CardBadge hidden label="Spieler 1" size="lg" />
 
               <div className="flex flex-col items-center gap-1 px-1 pb-5">
                 <svg

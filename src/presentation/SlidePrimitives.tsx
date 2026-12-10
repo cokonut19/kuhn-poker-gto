@@ -143,11 +143,13 @@ export const Reveal: React.FC<RevealProps> = ({
 export interface BulletItem {
   id: string;
   content: React.ReactNode;
+  at?: number;
 }
 
 interface BulletListProps {
   items: readonly BulletItem[];
   size?: 'md' | 'sm';
+  revealStep?: number;
   className?: string;
 }
 
@@ -157,21 +159,48 @@ interface BulletListProps {
 export const BulletList: React.FC<BulletListProps> = ({
   items,
   size = 'md',
+  revealStep,
   className = '',
 }) => {
+  const isCollapsible = revealStep !== undefined;
   const sizeCls =
-    size === 'sm' ? 'space-y-1.5 text-[14px]' : 'space-y-2.5 text-[17px]';
+    size === 'sm'
+      ? isCollapsible
+        ? 'text-[14px]'
+        : 'space-y-1.5 text-[14px]'
+      : isCollapsible
+      ? 'text-[17px]'
+      : 'space-y-2.5 text-[17px]';
+
   return (
     <ul className={`leading-snug text-[#27272a] ${sizeCls} ${className}`}>
-      {items.map((item) => (
-        <li key={item.id} className="flex items-start gap-3">
-          <span
-            aria-hidden="true"
-            className="mt-[0.52em] w-1.5 h-1.5 rounded-full bg-[#0f766e] shrink-0"
-          />
-          <span>{item.content}</span>
-        </li>
-      ))}
+      {items.map((item, idx) => {
+        const row = (
+          <span className="flex items-start gap-3">
+            <span
+              aria-hidden="true"
+              className="mt-[0.52em] w-1.5 h-1.5 rounded-full bg-[#0f766e] shrink-0"
+            />
+            <span>{item.content}</span>
+          </span>
+        );
+
+        if (isCollapsible && item.at !== undefined) {
+          return (
+            <li key={item.id} className="list-none">
+              <Reveal step={revealStep} at={item.at} collapse collapseMargin={false}>
+                <div className={idx > 0 ? 'pt-2' : undefined}>{row}</div>
+              </Reveal>
+            </li>
+          );
+        }
+
+        return (
+          <li key={item.id} className={isCollapsible && idx > 0 ? 'pt-2' : undefined}>
+            {row}
+          </li>
+        );
+      })}
     </ul>
   );
 };
@@ -231,9 +260,9 @@ export const FormulaBox: React.FC<FormulaBoxProps> = ({
 );
 
 interface CardBadgeProps {
-  card: 'J' | 'Q' | 'K';
+  card?: 'J' | 'Q' | 'K';
+  hidden?: boolean;
   label?: string;
-  accent?: Tone;
   size?: 'sm' | 'md' | 'lg' | 'xl';
 }
 
@@ -278,15 +307,44 @@ const CARD_DIMS: Record<
 };
 
 /**
- * Authentic poker playing card (J♣, Q♥, K♠) with corner indices and center suit symbol.
+ * Authentic poker playing card (J♣, Q♥, K♠, or face-down) with corner indices and center suit symbol.
  */
 export const CardBadge: React.FC<CardBadgeProps> = ({
   card,
+  hidden = false,
   label,
   size = 'md',
 }) => {
-  const suit = POKER_CARD_SUIT[card];
   const dims = CARD_DIMS[size];
+  const labelEl = label ? (
+    <span
+      className={`font-sans text-[#52525b] font-medium ${
+        size === 'xl' ? 'text-[14px]' : 'text-[12px]'
+      }`}
+    >
+      {label}
+    </span>
+  ) : null;
+
+  if (hidden || !card) {
+    return (
+      <div className="inline-flex flex-col items-center gap-2 shrink-0">
+        <div
+          className={`bg-white border border-[#d4d1c8] p-1.5 shadow-sm flex items-center justify-center ${dims.box}`}
+          aria-label="Verdeckte Pokerkarte"
+        >
+          <div className="w-full h-full rounded-[5px] bg-[#103226] border border-[#0c261d] flex items-center justify-center">
+            <span className="text-[28px] font-serif font-bold text-[#faf9f6]/90 select-none">
+              ?
+            </span>
+          </div>
+        </div>
+        {labelEl}
+      </div>
+    );
+  }
+
+  const suit = POKER_CARD_SUIT[card];
 
   return (
     <div className="inline-flex flex-col items-center gap-2 shrink-0">
@@ -320,15 +378,7 @@ export const CardBadge: React.FC<CardBadgeProps> = ({
         </div>
       </div>
 
-      {label && (
-        <span
-          className={`font-sans text-[#52525b] font-medium ${
-            size === 'xl' ? 'text-[14px]' : 'text-[12px]'
-          }`}
-        >
-          {label}
-        </span>
-      )}
+      {labelEl}
     </div>
   );
 };

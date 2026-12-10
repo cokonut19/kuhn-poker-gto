@@ -25,9 +25,9 @@ export const Slide03Rules: React.FC<{ step: number }> = ({ step }) => {
           <div className="flex items-center justify-center gap-12 py-2">
             <CardBadge card="J" label="Bube (niedrigste)" size="xl" />
             <span className="text-[#52525b] font-serif text-[38px] font-semibold pb-6">&lt;</span>
-            <CardBadge card="Q" label="Dame (mittlere)" size="xl" accent="gold" />
+            <CardBadge card="Q" label="Dame (mittlere)" size="xl" />
             <span className="text-[#52525b] font-serif text-[38px] font-semibold pb-6">&lt;</span>
-            <CardBadge card="K" label="König (höchste)" size="xl" accent="emerald" />
+            <CardBadge card="K" label="König (höchste)" size="xl" />
           </div>
         </Reveal>
 

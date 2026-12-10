@@ -1,4 +1,5 @@
 import React from 'react';
+import { NASH_P1_VALUE } from '../../engine/kuhn';
 import { Latex } from '../Latex';
 import {
   BulletList,
@@ -8,10 +9,15 @@ import {
   TransitionCue,
 } from '../SlidePrimitives';
 
-const MU = -1 / 18;
 const SIGMA = Math.sqrt(593) / 18;
 const Z95 = 1.96;
 const THRESHOLD_N = 2279;
+
+function toSvgPath(points: ReadonlyArray<{ x: number; y: number }>): string {
+  return points
+    .map((p, idx) => `${idx === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`)
+    .join(' ');
+}
 
 const LlnConvergenceChart: React.FC = () => {
   const width = 1020;
@@ -35,16 +41,12 @@ const LlnConvergenceChart: React.FC = () => {
   for (let i = 0; i <= sampleCount; i++) {
     const n = Math.pow(10, 1 + (i / sampleCount) * 3);
     const margin = (Z95 * SIGMA) / Math.sqrt(n);
-    upperPoints.push({ x: xScale(n), y: yScale(MU + margin) });
-    lowerPoints.push({ x: xScale(n), y: yScale(MU - margin) });
+    upperPoints.push({ x: xScale(n), y: yScale(NASH_P1_VALUE + margin) });
+    lowerPoints.push({ x: xScale(n), y: yScale(NASH_P1_VALUE - margin) });
   }
 
-  const upperPath = upperPoints
-    .map((p, idx) => `${idx === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`)
-    .join(' ');
-  const lowerPath = lowerPoints
-    .map((p, idx) => `${idx === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`)
-    .join(' ');
+  const upperPath = toSvgPath(upperPoints);
+  const lowerPath = toSvgPath(lowerPoints);
   const polygonPoints = [
     ...upperPoints.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`),
     ...[...lowerPoints].reverse().map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`),
@@ -52,7 +54,7 @@ const LlnConvergenceChart: React.FC = () => {
 
   const yTicks = [0.8, 0.4, 0, -0.4, -0.8];
   const xTicks = [10, 100, 1000, 10000];
-  const muY = yScale(MU);
+  const muY = yScale(NASH_P1_VALUE);
   const zeroY = yScale(0);
   const thresholdX = xScale(THRESHOLD_N);
 
@@ -60,8 +62,8 @@ const LlnConvergenceChart: React.FC = () => {
     const margin = (Z95 * SIGMA) / Math.sqrt(n);
     const x = xScale(n);
     return [
-      { key: `${n}-hi`, x, y: yScale(MU + margin) },
-      { key: `${n}-lo`, x, y: yScale(MU - margin) },
+      { key: `${n}-hi`, x, y: yScale(NASH_P1_VALUE + margin) },
+      { key: `${n}-lo`, x, y: yScale(NASH_P1_VALUE - margin) },
     ];
   });
 
